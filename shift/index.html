@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>จัดกะ Picker อัตโนมัติ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Noto+Serif+Thai:wght@600&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+/* VOICE: a plant-floor tool, calm and exact — the newspaper graphics desk applied to a rota
+   IDEA: the wall roster sheet pinned by the dock — one big grid you can read from a step back
+   PICTURE: the month grid itself, coloured by shift, with the daily headcount rail on top
+   COLOUR and TYPE: white, ink #121212, slate #2e6f8e for night, red #e3120b for CDO/alerts, pale #e3ecf0 for mornings; Source Serif 4 / Noto Serif Thai titles, Inter / Noto Sans Thai body
+   LAYOUT: red tab + title, then upload → rules → run in one column; results band: checks, headcount table, grid, changes */
+:root{color-scheme:light dark;--c31b:light-dark(#c7d2fe,#3730a3);--c31t:light-dark(#312e81,#e0e7ff);--c01b:light-dark(#fef3c7,#4a3410);--c01t:light-dark(#92400e,#fde68a);--c07b:light-dark(#cffafe,#11424f);--c07t:light-dark(#155e75,#a5f3fc);--calb:light-dark(#7c3aed,#7c3aed);--calt:#fff;--we:light-dark(#f1f5f9,#16232b);--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#5b6670,#9fb0ba);--line:light-dark(#d5dde2,#2a3a44);--pan:light-dark(#e3ecf0,#18262e);--red:#e3120b;--sl:#2e6f8e;--slt:light-dark(#2e6f8e,#5aa3c4);--m:light-dark(#dbe8ee,#24404d);--s7:light-dark(#fde3e0,#4a2421);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;margin-bottom:14px}
+h1{font:600 clamp(32px,5vw,48px)/1.08 "Source Serif 4","Noto Serif Thai",serif;margin:0 0 10px;text-wrap:balance}
+h2{font:600 24px/1.2 "Source Serif 4","Noto Serif Thai",serif;margin:0 0 12px}
+.lead{max-width:68ch;color:var(--mut);margin:0}
+.panel{background:var(--pan);padding:20px;border-top:3px solid var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
+input,select,button{font:inherit;font-size:16px}
+input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px}
+input:focus-visible,select:focus-visible,button:focus-visible,.drop:focus-within{outline:3px solid var(--slt);outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+@media(max-width:480px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+.drop{display:flex;flex-wrap:wrap;align-items:center;gap:14px;border:2px dashed var(--line);padding:22px;background:var(--bg);cursor:pointer}
+.drop.on{border-color:var(--slt)}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.btn{min-height:44px;padding:10px 20px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;border-radius:2px}
+.btn.red{background:var(--red);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;padding:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border:1px solid var(--line);background:var(--bg);font-size:14px;cursor:pointer}
+.chip input{width:18px;height:18px;accent-color:var(--sl)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink);margin-bottom:24px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.stat b{display:block;font:600 clamp(28px,4vw,40px)/1.1 "Source Serif 4","Noto Serif Thai",serif}
+.stat span{font-size:14px;color:var(--mut)}
+.good{color:var(--ok)}.bad{color:var(--red)}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:0;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
+.cov th,.cov td{padding:6px 6px;min-width:34px}
+.cov th:first-child,.cov td:first-child,.ros th:first-child,.ros td:first-child{position:sticky;left:0;background:var(--bg);text-align:left;padding:4px 10px;z-index:1;min-width:120px}
+.cov{border-collapse:separate;border-spacing:0}.cov tr:nth-child(even) td{background:var(--we)}.cov td{border-right:0}.cov .short{background:#ef4444!important;color:#fff;font-weight:700;border-radius:6px}
+.cov .hol{color:#e11d48;font-weight:700}.cov tr.tot td{font-weight:700;border-top:2px solid var(--line)}.cov tr.tot[data-k]{cursor:pointer}.cov tr.tot[data-k]:hover td{background:var(--we)}.tg{border:0;background:none;color:inherit;font:inherit;width:24px;min-height:28px;margin-right:4px;cursor:pointer;border-radius:4px}.tg:focus-visible{outline:2px solid var(--slt)}.cov tr.sub td{color:var(--mut);font-size:12px;padding-top:3px;padding-bottom:3px}.cov tr.sub td:first-child{padding-left:26px;font-size:12.5px}.cov tr.sub:nth-child(even) td,.cov tr.sub td{background:var(--bg)}
+.ros{border-collapse:separate;border-spacing:3px;font-size:12.5px}.ros th,.ros td{border:0}.ros th{font-weight:600;color:var(--mut);padding:4px 2px;border-radius:6px;font-size:12px}.ros th.we{background:var(--we);color:var(--ink)}.ros th.hol{color:#e11d48;background:light-dark(#ffe4e6,#3f1820)}.ros td{width:36px;min-width:36px;height:34px;font-weight:600;border-radius:7px;transition:transform .08s}.ros td[data-d]:hover{transform:scale(1.08)}.ros td.od{min-width:62px;font-size:12px;font-weight:500;padding:0 6px;color:var(--mut);background:var(--we)}.ros .d0{min-width:40px;opacity:.75;box-shadow:4px 0 0 -1px var(--bg),6px 0 0 -1px var(--line)}.ros td.nm{min-width:230px;max-width:280px;white-space:normal;line-height:1.25;font-weight:400;font-size:13px;padding:4px 10px}.ros td.nm .hint{font-size:12px}
+.v31{background:var(--c31b);color:var(--c31t)}.v01{background:var(--c01b);color:var(--c01t)}.v07{background:var(--c07b);color:var(--c07t)}
+.voff{background:#0b0b0c;color:#fff;font-size:11px;letter-spacing:.02em;box-shadow:inset 0 0 0 1px light-dark(transparent,#7c8794)}.voff.mv{color:#ff4d4f}.vcdo{background:#f43f5e;color:#fff}.val{background:var(--calb);color:var(--calt)}.vsh{background:light-dark(#e2e8f0,#2a3a44);color:light-dark(#334155,#e2e8f0)}
+.chg{box-shadow:inset 0 0 0 2px var(--ink)}
+.ros td[data-d]{cursor:pointer}.ros td[data-d]:focus-visible{outline:3px solid var(--slt);outline-offset:-3px}
+.man{box-shadow:inset 0 0 0 2px #f59e0b,0 0 0 1px #f59e0b}.err{box-shadow:inset 0 0 0 2px #ef4444,0 0 0 2px #ef4444}
+.pop{position:absolute;z-index:20;background:var(--bg);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px;width:min(300px,92vw)}
+.popb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.popb button{min-height:44px;border:1px solid var(--line);font:600 15px Inter,"Noto Sans Thai",sans-serif;cursor:pointer;color:inherit;border-radius:2px}
+.popb .voff,.popb .vcdo,.popb .val{color:#fff}.popb .voff{font-size:13px}.popb button{border:0}.popb button:disabled{opacity:.3;cursor:not-allowed}.popb .clr{background:var(--bg);font-weight:500;font-size:13px;border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:10px 0 16px}.legend i{display:inline-block;width:26px;height:18px;vertical-align:-4px;margin-right:6px;border-radius:5px}
+.list{margin:0;padding-left:20px}.list li{margin:4px 0}
+.msg{padding:12px 14px;border-left:4px solid var(--red);background:var(--pan);margin:12px 0}
+.msg.ok{border-color:var(--ok)}
+.bar{height:6px;background:var(--line);margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--sl);transition:width .2s}
+@media(prefers-reduced-motion:reduce){.bar i,.ros td{transition:none}.ros td[data-d]:hover{transform:none}}
+.hide{display:none!important}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0 12px}.mcard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}.mcard.on{border-color:var(--slt);box-shadow:0 0 0 2px var(--slt)}.mcard h3{margin:0 0 4px;font:600 22px/1.2 "Source Serif 4","Noto Serif Thai",serif}.mcard .hint{margin:2px 0 0}.vers{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}.vers li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.vers li.cur{font-weight:600}.vers .btn.sm{min-height:32px;padding:4px 10px;font-size:13px}.btn.warn{border-color:#dc2626;color:#dc2626}
+.sd{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}.skey{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:0 0 8px;color:light-dark(#dc2626,#f87171);font-size:14px}.ski{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;border:1px solid light-dark(#fecaca,#5b2626);border-radius:8px;overflow:hidden;background:light-dark(#fff5f5,#2a1515)}.ski b{background:light-dark(#fee2e2,#3f1c1c);text-align:center;padding:8px 0;font-weight:700}.ski span{padding:8px 10px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes fl{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px #f59e0b}}.flash{animation:fl 1s 2}@media(prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid #f59e0b}}
+.hist th,.hist td{padding:8px 10px;text-align:left;font-size:14px}.hist .acts{display:flex;gap:6px}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+</style></head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<span class="tab">O2O · Picker</span>
+<h1>จัดกะ Picker อัตโนมัติ</h1>
+<p class="lead">อัปโหลดไฟล์ตารางกะ เลือกชีทของเดือน แล้วกดจัดกะ ระบบจะจัดกะทั้งเดือนตามกฎด้านล่าง และส่งไฟล์ Excel เดิมกลับมาพร้อมกะที่จัดแล้ว รูปภาพ สี และชีทอื่นอยู่ครบ ไฟล์ประมวลผลในเครื่องของคุณเท่านั้น</p>
+</div></header>
+
+<section class="band" id="savedBand" style="padding-bottom:0"><div class="wrap">
+ <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">ตารางกะที่ทำไว้</h2><span class="hint">เลือกเดือนเพื่อดูหรือแก้ไข · เก็บในเบราว์เซอร์ของเครื่องนี้</span></div>
+ <div class="months" id="months"></div>
+ <details id="histBox"><summary>ประวัติการบันทึกทั้งหมด (ทุกเวอร์ชัน)</summary>
+  <p class="hint">ล่าสุด 40 รายการ · "ดู" และ "แก้ต่อ" ได้โดยไม่ต้องอัปโหลดไฟล์ · ถ้าจะจัดกะใหม่หรือดาวน์โหลดไฟล์เดิม ต้องอัปโหลดไฟล์ก่อน</p>
+  <div id="hist"></div><p class="hint" id="histMsg" role="status"></p>
+ </details>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+ <div class="panel">
+  <h2>1. ไฟล์และเดือน</h2>
+  <label class="drop" id="drop" for="file"><input type="file" id="file" accept=".xlsx"><span class="btn ghost" aria-hidden="true">เลือกไฟล์ .xlsx</span><span id="fname">หรือลากไฟล์มาวางตรงนี้</span></label>
+  <div id="sheetBox" class="hide">
+   <label for="sheet">ชีทที่จะจัด</label><select id="sheet"></select>
+   <div class="nums">
+    <div><label for="month">เดือน</label><select id="month"></select></div>
+    <div><label for="year">ปี (ค.ศ.)</label><input type="number" id="year" min="2024" max="2100"></div>
+    <div><label for="kw">ตำแหน่งที่จัด</label><input type="text" id="kw" value="Picker"></div>
+   </div>
+   <label for="prev">ชีทเดือนก่อน (ใช้นับวันทำงานต่อเนื่อง)</label><select id="prev"></select>
+   <p class="hint">ถ้าไม่มีชีทเดือนก่อน ระบบนับย้อนตามปฏิทิน โดยถือว่าแต่ละคนหยุดตรงวันหยุดประจำ</p>
+   <p class="hint" id="found"></p>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>2. กฎการจัดกะ</h2>
+  <div class="nums">
+   <div><label for="night">กะดึก 31 / วัน</label><input type="number" id="night" min="0" value="23"></div>
+   <div><label for="s07">กะ 07 / วัน</label><input type="number" id="s07" min="0" value="3"></div>
+   <div><label for="thai07">คนไทยในกะ 07 อย่างน้อย</label><input type="number" id="thai07" min="0" value="1"></div>
+   <div><label for="mornCrit">กะเช้า 01 วันก่อน/หลังนักขัต</label><input type="number" id="mornCrit" min="0" value="8"></div>
+   <div id="cdoBox"><label for="cdo">CDO ต่อวันนักขัต (ขั้นต่ำ)</label><input type="number" id="cdo" min="0" value="3"></div>
+   <div><label for="maxRun">ทำงานติดกันสูงสุด (วัน)</label><input type="number" id="maxRun" min="1" max="12" value="6"></div>
+  </div>
+  <label for="offMode">วิธีลง OFF</label>
+  <select id="offMode"><option value="auto">ลง OFF ใหม่ตามวันหยุดประจำ (คอลัมน์ OFF)</option><option value="sheet">ใช้ OFF ที่ลงไว้ในชีท (ไม่ย้าย)</option></select>
+  <p class="hint" id="offHint">ระบบลบ OFF และ OFF-CDO เดิม แล้วลงใหม่ทุกสัปดาห์ตามคอลัมน์ OFF</p>
+  <label class="chip" style="margin-top:14px;width:fit-content"><input type="checkbox" id="autoCdo">ให้ระบบลง CDO ให้อัตโนมัติ</label>
+  <p class="hint">ไม่ติ๊ก = ใช้เฉพาะ CDO ที่กรอกไว้ในชีทหรือแก้เองบนหน้าเว็บ</p>
+  <div class="row" style="margin-top:6px"><label class="chip"><input type="checkbox" id="cdoOver" checked>วันนักขัต ถ้ากะ 01 เกิน</label><input type="number" id="cdoOverN" min="1" value="8" style="width:80px" aria-label="จำนวนคนกะ 01"><span class="hint" style="margin:0">คน ให้คนที่เกินได้ CDO อัตโนมัติ</span></div>
+  <label for="hol">วันนักขัต / CDO ของเดือนนี้</label><input type="text" id="hol" placeholder="เช่น 5, 31" inputmode="numeric">
+  <p class="hint">ถ้าแถวบนของชีทมีคำว่า "CDO" ระบบจะเติมวันที่ให้เอง</p><p class="hint bad hide" id="holWarn">ยังไม่ได้ใส่วันนักขัต ถ้าไม่ใส่ ระบบจะไม่ลง CDO และไม่ตรวจกฎวัน CDO ห้าม OFF</p>
+  <label>คนที่สลับกะ 07 กับ 31 สัปดาห์ละกะ</label>
+  <div class="chips" id="alts"><span class="hint">เลือกไฟล์ก่อน</span></div>
+  <label>ไม่ต้องจัด (คงกะเดิมไว้)</label>
+  <div class="chips" id="excl"><span class="hint">เลือกไฟล์ก่อน</span></div>
+  <p class="hint">ระบบติ๊กคนที่ใช้กะอื่นที่ไม่ใช่ 01, 07, 31 เป็นหลักไว้ให้ คนกลุ่มนี้ไม่ถูกนับในยอดคนต่อกะ</p>
+ </div>
+</div>
+<div class="wrap" style="margin-top:20px">
+ <div class="msg ok hide" id="savedBar"><div class="row"><span id="savedTxt"></span><button class="btn" id="openSaved">เปิดล่าสุดเพื่อแก้ต่อ</button></div></div>
+ <div class="row"><button class="btn red" id="run" disabled>จัดกะทั้งเดือน</button><button class="btn ghost" id="asis" disabled>ไม่ต้องจัด (ใช้ตารางที่จัดเองแล้ว · ทุกตำแหน่ง)</button><span id="status" class="hint" role="status"></span></div>
+ <div class="bar hide" id="bar"><i></i></div>
+ <details style="margin-top:16px"><summary>กฎที่ระบบใช้</summary><ul class="list">
+  <li>วิธีลง OFF มี 2 แบบ: (1) ลงใหม่ตามวันหยุดประจำในคอลัมน์ OFF โดยลบ OFF และ OFF-CDO เดิมก่อน (2) ใช้ OFF และ OFF-CDO ที่ลงไว้ในชีทโดยไม่ย้าย ถ้าใครยังไม่มี OFF ในชีทเลย ระบบจะลงให้ตามคอลัมน์ OFF ส่วน AL, CDO และลาไม่ถูกแตะทั้งสองแบบ</li>
+  <li>รอบปกติ: หยุด → กะ 01 สองวัน → กะ 31 จนถึงวันหยุดถัดไป · ไม่โดดกะ: ไม่มีใครออกกะ 31 แล้วต้องเข้า 01 หรือ 07 วันรุ่งขึ้น และไม่มีกะ 31 วันเดียวโดด ๆ ก่อนวันหยุด</li>
+  <li>กะ 07 วันละตามจำนวนที่ตั้ง โดยมีคนไทยตามขั้นต่ำ (คนไทยคือตำแหน่งที่ไม่มีคำว่า AEC)</li>
+  <li>CDO: ค่าเริ่มต้นระบบไม่ลง CDO ให้ ใช้เฉพาะที่กรอกไว้ ยกเว้นวันนักขัตที่กะ 01 เกินจำนวนที่ตั้ง (8) คนที่เกินจะได้ CDO อัตโนมัติ โดยเลือกคนที่ทำงานติดกันเกินกฎหรือถูกเลื่อน OFF ก่อน ถ้าติ๊ก "ให้ระบบลง CDO ให้อัตโนมัติ" ระบบจะลง CDO ตรงวันนักขัตตามจำนวนที่ตั้ง · วันนักขัตห้ามมีใคร OFF ทุกกรณี</li>
+  <li>คนที่วันหยุดประจำตรงวันนักขัต ระบบเลื่อน OFF ไปวันอื่นไม่เกิน ±3 วัน (ถ้าติ๊กลง CDO อัตโนมัติ คนกลุ่มนี้ได้ CDO ในวันนักขัตด้วย)</li>
+  <li>เลื่อน OFF ได้เฉพาะสัปดาห์ที่มีวันนักขัต (ไม่เกิน ±3 วันจากวันนักขัต) และเฉพาะคนที่ได้ CDO วันนั้น OFF สัปดาห์อื่นอยู่ตรงวันหยุดประจำตามคอลัมน์ OFF เสมอ</li>
+  <li>ไม่มีใครทำงานติดกันเกินจำนวนวันที่ตั้ง นับต่อจากเดือนก่อน (ใช้ชีทเดือนก่อน ถ้าไม่มีให้นับตามปฏิทินโดยถือว่าหยุดตรงวันหยุดประจำ) และนับต่อไปถึงวันหยุดประจำวันแรกของเดือนถัดไป</li>
+ </ul></details>
+</div></section>
+
+<section class="band hide" id="out" style="border-top:1px solid var(--line)"><div class="wrap">
+ <div class="msg hide" id="viewBar"><div class="row"><span id="viewTxt"></span><button class="btn ghost" id="backEdit">แก้ต่อ</button></div></div>
+ <h2 id="outTitle">ผลการจัดกะ</h2>
+ <div class="stats" id="stats"></div>
+ <div id="msgs"></div>
+ <div class="row" style="margin:8px 0 8px"><button class="btn red" id="dl">ดาวน์โหลดไฟล์เดิมพร้อมกะ</button><span id="dlmsg" class="hint" role="status"></span></div>
+ <div class="row" style="margin:0 0 22px"><button class="btn" id="ex">Export ตารางกะ (.xlsx)</button><button class="btn ghost" id="cp">คัดลอกตาราง</button><span id="exmsg" class="hint" role="status"></span></div>
+ <p class="hint" style="margin:-12px 0 22px">ไฟล์เดิมพร้อมกะ = ไฟล์ที่อัปโหลดทั้งเล่ม ลงกะในชีทที่เลือก · Export = ไฟล์ใหม่ มีเฉพาะตารางกะ รหัส ชื่อ-สกุล และแถวสรุปที่เป็นสูตร</p>
+ <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">คนต่อกะ รายวัน</h2><div class="row hide" id="covCtl"><button class="btn ghost sm" id="expAll">ขยายทั้งหมด</button><button class="btn ghost sm" id="colAll">ย่อทั้งหมด</button></div></div>
+ <div class="scroll"><table class="cov" id="cov"></table></div>
+ <h2 style="margin-top:28px">ตารางกะทั้งเดือน</h2>
+ <div class="legend"><span><i class="v31"></i>31 ดึก</span><span><i class="v01"></i>01 เช้า</span><span><i class="v07"></i>07</span><span><i class="vcdo"></i>CDO</span><span><i class="voff" style="font:600 10px/18px sans-serif;text-align:center;font-style:normal">OFF</i>OFF</span><span><i class="val"></i>ลา</span><span><i class="man"></i>แก้เอง</span><span><i class="err"></i>ผิดกฎพัก</span><span><i class="voff mv" style="font:600 10px/18px sans-serif;text-align:center;font-style:normal">OFF</i>OFF ที่เลื่อน (ไม่ตรงวันหยุดประจำ)</span></div>
+ <p class="hint" style="margin:-6px 0 10px">แตะช่องวันที่ 1–31 ในตารางนี้เพื่อแก้กะทีละวัน (ช่องชื่อ หยุดประจำ และวันสุดท้ายของเดือนก่อน แก้ไม่ได้) · ระบบนับคนต่อกะและตรวจกฎใหม่ทันที · กด "บันทึก" ครั้งแรก หลังจากนั้นแก้แล้วระบบบันทึกให้อัตโนมัติ</p>
+ <div class="scroll"><table class="ros" id="ros"></table></div>
+ <div class="row" style="margin-top:12px"><button class="btn red" id="save">บันทึก</button><button class="btn ghost hide" id="saveNew">บันทึกเป็นเวอร์ชันใหม่</button><span id="saveMsg" class="hint" role="status"></span></div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="rerun">จัดกะใหม่ (คงช่องที่แก้เอง)</button><button class="btn ghost" id="clearMan">ล้างที่แก้เองแล้วจัดใหม่</button></div>
+ <h2 style="margin-top:28px">สิ่งที่ระบบจัดให้</h2>
+ <ul class="list" id="chgs"></ul>
+ <h2 style="margin-top:28px">เวลากะ</h2>
+ <div class="skey" id="shiftKey"></div>
+</div></section>
+<div id="pop" class="pop hide" role="dialog" aria-label="แก้กะ"><div id="popT" class="hint" style="margin:0 0 6px"></div><div class="popb">
+<button data-v="01" class="v01">01</button><button data-v="07" class="v07">07</button><button data-v="31" class="v31">31</button><button data-v="OFF" class="voff">OFF</button><button data-v="CDO" class="vcdo">CDO</button><button data-v="AL" class="val">AL</button><button data-v="ลา" class="val">ลา</button><button data-v="__clear" class="clr">ไม่ล็อก</button></div></div>
+<script>{
+/* ===== Shift engine (no DOM) ===== */
+const ENG=(()=>{
+const DOWS=['mon','tue','wed','thu','fri','sat','sun'];
+const isShift=v=>/^\d{1,2}$/.test(v);
+const colNum=s=>{let n=0;for(const ch of s)n=n*26+ch.charCodeAt(0)-64;return n};
+const colLet=n=>{let s='';while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-1-m)/26}return s};
+const dec=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(+c)).replace(/&amp;/g,'&');
+const enc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+async function openBook(zip){
+  const wb=await zip.file('xl/workbook.xml').async('string');
+  const rels=await zip.file('xl/_rels/workbook.xml.rels').async('string');
+  const rmap={};for(const m of rels.matchAll(/<Relationship [^>]*>/g)){const id=/Id="([^"]+)"/.exec(m[0]),t=/Target="([^"]+)"/.exec(m[0]);if(id&&t)rmap[id[1]]=t[1].replace(/^\/?xl\//,'').replace(/^\//,'')}
+  const sheets=[];for(const m of wb.matchAll(/<sheet [^>]*>/g)){const n=/name="([^"]+)"/.exec(m[0]),id=/r:id="([^"]+)"/.exec(m[0]),st=/state="([^"]+)"/.exec(m[0]);sheets.push({name:dec(n[1]),path:'xl/'+rmap[id[1]],hidden:!!st&&st[1]!=='visible'})}
+  let sst=[];const sf=zip.file('xl/sharedStrings.xml');
+  if(sf){const x=await sf.async('string');sst=[...x.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m=>dec([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(t=>t[1]).join('')))}
+  return {sheets,sst};
+}
+function readVals(xml,sst){
+  const vals={};
+  for(const m of xml.matchAll(/<c r="([A-Z]+)(\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+    const body=m[4];if(!body)continue;const t=/t="(\w+)"/.exec(m[3]);let v=null;
+    if(t&&t[1]==='inlineStr'){v=[...body.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>x[1]).join('');v=dec(v)}
+    else{const vv=/<v>([\s\S]*?)<\/v>/.exec(body);if(!vv)continue;v=dec(vv[1]);if(t&&t[1]==='s')v=sst[+v]??''}
+    if(/^<f/.test(body)&&!t)v=v;
+    vals[m[1]+m[2]]=String(v).trim();
+  }
+  return vals;
+}
+function layout(vals,keyword){
+  const at=(c,r)=>vals[colLet(c)+r]??'';
+  let hr=0,cc=0;
+  for(const ref in vals){if(/^code$/i.test(vals[ref])){const r=+ref.replace(/[A-Z]+/,'');if(!hr||r<hr){hr=r;cc=colNum(ref.replace(/\d+/,''))}}}
+  if(!hr)throw new Error('ไม่พบหัวคอลัมน์ "Code" ในชีทนี้');
+  const find=re=>{for(let c=1;c<80;c++)if(re.test(at(c,hr)))return c;return 0};
+  const L={hr,code:cc,name:find(/^name$/i),pos:find(/^position$/i),nick:find(/^nickname$/i),off:find(/^off$/i)};
+  const dr=hr+1;let c1=0;for(let c=1;c<90;c++)if(at(c,dr)==='1'&&at(c+1,dr)==='2'){c1=c;break}
+  if(!c1)throw new Error('ไม่พบแถววันที่ 1, 2, 3… ใต้หัวตาราง');
+  L.dayRow=dr;L.c1=c1;L.c0=/^\d+$/.test(at(c1-1,dr))?c1-1:0;
+  let n=0;while(/^\d+$/.test(at(c1+n,dr))&&+at(c1+n,dr)===n+1)n++;L.cols=n;
+  const kw=(keyword||'').toLowerCase();L.rows=[];
+  for(let r=dr+1;r<400;r++){const p=at(L.pos,r);if(p&&(!kw||p.toLowerCase().includes(kw))&&at(L.code,r))L.rows.push(r)}
+  L.at=at;return L;
+}
+function people(vals,L,nDays,prevPeople){
+  return L.rows.map(r=>{
+    const at=c=>L.at(c,r);const pos=at(L.pos);const od=DOWS.indexOf(at(L.off).slice(0,3).toLowerCase());
+    const fixed={},sheetOff={};for(let d=1;d<=nDays;d++){const v=at(L.c1+d-1);if(v&&!isShift(v)){if(/^off/i.test(v))sheetOff[d]=v.toUpperCase();else fixed[d]=v}}
+    const p={row:r,code:at(L.code),name:at(L.name),nick:at(L.nick),label:at(L.nick)||at(L.name),pos,thai:!/aec/i.test(pos),offDow:od,fixed,sheetOff,day0:L.c0?at(L.c0):'',orig:{}};
+    for(let d=1;d<=nDays;d++)p.orig[d]=at(L.c1+d-1);
+    const pv=prevPeople&&prevPeople[p.code];p.tail=pv||null;return p;
+  });
+}
+const REST=v=>v&&!isShift(v);
+function carryIn(p,dow1){ // consecutive work days ending at the last day of the previous month
+  const known=!!(p.tail&&p.tail.length);
+  const seq=(p.tail||[]).slice();if(p.day0)seq.push(p.day0);
+  let n=0;for(let i=seq.length-1;i>=0;i--){const v=seq[i];if(!v)break;if(REST(v)){p.cinSrc=known?'sheet':'day0';return n}n++}
+  if(known){p.cinSrc='sheet';return n}
+  // no previous-month sheet: assume the person rested on the regular weekly day off (calendar)
+  p.cinSrc='calendar';if(p.offDow<0)return n;
+  const startBack=seq.length; // days already counted from known cells (day0)
+  let back=startBack;
+  while(back<7){const w=((dow1-1-back)%7+7)%7;if(w===p.offDow)break;n++;back++}
+  return n;
+}
+function makeCtx(P,nDays,dow1,holidays,prm){
+  const dow=d=>(dow1+d-1)%7;
+  const H=new Set(holidays.filter(h=>h>=1&&h<=nDays));
+  const crit=new Set();for(const h of H){if(h-1>=1&&!H.has(h-1))crit.add(h-1);if(h+1<=nDays&&!H.has(h+1))crit.add(h+1)}
+  P.forEach(p=>{p.cin=carryIn(p,dow1);const od=p.offDow<0?6:p.offDow;let k=0;while(dow(nDays+1+k)!==od&&k<7)k++;p.nextGap=k});
+  return {P,nDays,dow,H,crit,prm};
+}
+// ---- initial rest layout
+function initialRest(ctx){
+  const {P,nDays,dow,H,prm}=ctx;const rest=P.map(()=>({}));const notes=[];const comp=[];
+  P.forEach((p,i)=>{p.keep={};p.holOff=false;const useSheet=prm.offMode==='sheet'&&Object.keys(p.sheetOff).length>0;p.offSrc=useSheet?'sheet':'auto';
+    for(let d=1;d<=nDays;d++){if(p.fixed[d]){rest[i][d]=p.fixed[d];if(H.has(d)&&dow(d)===p.offDow&&!useSheet)comp.push({i,h:d,fx:1})}
+      else if(useSheet){if(p.sheetOff[d]){rest[i][d]=p.sheetOff[d];p.keep[d]=1;if(H.has(d))comp.push({i,h:d})}}
+      else if(dow(d)===p.offDow&&!(p.lockShift&&p.lockShift[d])){rest[i][d]='OFF';if(H.has(d))comp.push({i,h:d})}}});
+  const cdoCount=P.map(()=>0);const holCdo={};
+  // OFF on a holiday (auto mode): that day becomes CDO, OFF moves to a nearby day (optimizer refines)
+  const holMoved=[];
+  for(const c of comp){const p=P[c.i];delete p.keep[c.h];
+    if(!c.fx){if(prm.autoCdo){rest[c.i][c.h]='CDO';cdoCount[c.i]++}else delete rest[c.i][c.h]}
+    p.holOff=true;
+    let best=0,bw=-1;
+    for(const k of [-1,1,-2,2,-3,3]){const d=c.h+k;if(d<1||d>nDays||rest[c.i][d]||H.has(d))continue;
+      const w=P.reduce((s,_,j)=>s+(rest[j][d]?0:1),0);if(w>bw){bw=w;best=d}}
+    if(best)rest[c.i][best]='OFF';holMoved.push({i:c.i,h:c.h,to:best});
+  }
+  for(const h of (prm.autoCdo?[...H]:[]).sort((a,b)=>a-b)){
+    const have=P.reduce((s,_,i)=>s+(rest[i][h]==='CDO'?1:0),0);const need=Math.max(0,prm.cdo-have);
+    let cand=P.map((p,i)=>i).filter(i=>!rest[i][h]&&!P[i].alt);
+    cand.sort((a,b)=>cdoCount[a]-cdoCount[b]||(P[a].thai-P[b].thai)||a-b);
+    const t=cand.filter(i=>P[i].thai),a=cand.filter(i=>!P[i].thai);const pick=[];
+    while(pick.length<need&&(t.length||a.length)){const src=(pick.length%2===0&&a.length)||!t.length?a:t;pick.push(src.shift())}
+    pick.forEach(i=>{rest[i][h]='CDO';cdoCount[i]++});holCdo[h]=P.map((_,i)=>i).filter(i=>rest[i][h]==='CDO');
+  }
+  for(const h of H)holCdo[h]=P.map((_,i)=>i).filter(i=>rest[i][h]==='CDO');
+  return {rest,holCdo,comp,holMoved};
+}
+function lawOK(ctx,i,r){
+  const p=ctx.P[i];let run=p.cin;let mx=0;
+  for(let d=1;d<=ctx.nDays;d++){run=r[d]?0:run+1;if(run>ctx.prm.maxRun)return false}
+  return run+p.nextGap<=ctx.prm.maxRun;
+}
+// ---- build shifts from rest layout
+function build(ctx,rest){
+  const {P,nDays,prm}=ctx;const N=P.length;const g=P.map(p=>{const a=new Array(nDays+2);a[0]=p.day0||'';return a});
+  P.forEach((p,i)=>{
+    let pos=0,alt=(p.day0==='31')?'31':'07';
+    for(let d=1;d<=nDays;d++){
+      const rv=rest[i][d];
+      if(rv){g[i][d]=rv;if(/off|cdo/i.test(rv)){if(pos>0&&p.alt)alt=alt==='07'?'31':'07';pos=0}else pos++;continue}
+      pos++;const prev=g[i][d-1];let v;
+      if(p.lockShift&&p.lockShift[d]){g[i][d]=p.lockShift[d];continue}
+      if(p.alt){v=alt;if(prev==='31')v='31'}
+      else if(prev==='31')v='31';else if(pos<=2)v='01';else v='31';
+      g[i][d]=v;
+    }
+  });
+  const LK=(i,d)=>!!(P[i].lockShift&&P[i].lockShift[d]);
+  const cntN=d=>{let n=0;for(let i=0;i<N;i++)if(g[i][d]==='31')n++;return n};
+  const tot31=i=>{let n=0;for(let d=1;d<=nDays;d++)if(g[i][d]==='31')n++;return n};
+  const thaiMorn=d=>{let n=0;for(let i=0;i<N;i++)if(P[i].thai&&(g[i][d]==='01'||g[i][d]==='07'))n++;return n};
+  for(let it=0;it<400;it++){let ch=false;
+    for(let d=1;d<=nDays;d++){const n=cntN(d);
+      if(n>prm.night){let best=-1,bv=-1;for(let i=0;i<N;i++){if(P[i].alt||LK(i,d)||g[i][d]!=='31'||g[i][d-1]==='31')continue;const v=tot31(i);if(v>bv){bv=v;best=i}}if(best>=0){g[best][d]='01';ch=true}}
+      else if(n<prm.night){const tm=thaiMorn(d);let best=-1,bk=null;for(let i=0;i<N;i++){if(P[i].alt||LK(i,d)||g[i][d]!=='01')continue;const nx=g[i][d+1];if(d<nDays&&(nx==='01'||nx==='07'))continue;const k=[(P[i].thai&&tm<=1)?1:0,tot31(i)];if(!bk||k[0]<bk[0]||(k[0]===bk[0]&&k[1]<bk[1])){bk=k;best=i}}if(best>=0){g[best][d]='31';ch=true}}
+    }
+    if(!ch)break}
+  // no shift jumping: avoid a lone night between a morning/rest and a rest day
+  const isRest=v=>!!v&&!isShift(v);
+  for(let it=0;it<200;it++){let ch=false;
+    for(let i=0;i<N;i++){if(P[i].alt)continue;
+      for(let d=1;d<nDays;d++){
+        if(g[i][d]!=='31'||LK(i,d)||g[i][d-1]==='31'||!isRest(g[i][d+1]))continue;
+        // find a replacement night: someone on 01 today whose tomorrow is already 31 (extends a night block)
+        let best=-1,bv=1e9;
+        for(let j=0;j<N;j++){if(j===i||P[j].alt||LK(j,d)||g[j][d]!=='01'||g[j][d+1]!=='31')continue;const v=tot31(j);if(v<bv){bv=v;best=j}}
+        if(best<0)continue;
+        g[i][d]='01';g[best][d]='31';ch=true;
+      }}
+    if(!ch)break}
+  const c7=new Array(N).fill(0);
+  for(let d=1;d<=nDays;d++){
+    let on=[];for(let i=0;i<N;i++)if(g[i][d]==='07')on.push(i);
+    const thaiOn=()=>on.filter(i=>P[i].thai).length;
+    while(on.length>prm.s07){const dr=on.filter(i=>!P[i].alt&&!LK(i,d)&&!(P[i].thai&&thaiOn()<=prm.thai07)).sort((a,b)=>c7[b]-c7[a]);if(!dr.length)break;g[dr[0]][d]='01';on=on.filter(x=>x!==dr[0])}
+    const add=th=>{let best=-1;for(let i=0;i<N;i++){if(P[i].alt||LK(i,d)||g[i][d]!=='01'||g[i][d-1]==='31'||(th&&!P[i].thai))continue;if(best<0||c7[i]<c7[best])best=i}return best};
+    let guard=0;while(thaiOn()<prm.thai07&&guard++<10){if(on.length>=prm.s07){const dr=on.filter(i=>!P[i].alt&&!LK(i,d)&&!P[i].thai).sort((a,b)=>c7[b]-c7[a]);if(!dr.length)break;g[dr[0]][d]='01';on=on.filter(x=>x!==dr[0])}const i=add(true);if(i<0)break;g[i][d]='07';on.push(i)}
+    while(on.length<prm.s07){const i=add(false);if(i<0)break;g[i][d]='07';on.push(i)}
+    on.forEach(i=>c7[i]++);
+  }
+  return g;
+}
+function evaluate(ctx,rest,g){
+  const {P,nDays,prm,crit}=ctx;const N=P.length;let bad=0;const days=[];
+  for(let i=0;i<N;i++){if(!lawOK(ctx,i,rest[i]))bad+=1000;for(let d=1;d<=nDays;d++)if(g[i][d-1]==='31'&&(g[i][d]==='01'||g[i][d]==='07'))bad+=1000}
+  let mn=99,def=0,sum=0;
+  for(let d=1;d<=nDays;d++){const c={n:0,m:0,s:0,t:0,off:0,cdo:0,al:0};
+    for(let i=0;i<N;i++){const v=g[i][d];if(v==='31')c.n++;else if(v==='01')c.m++;else if(v==='07'){c.s++;if(P[i].thai)c.t++}else if(/^off/i.test(v))c.off++;else if(/cdo/i.test(v))c.cdo++;else if(!isShift(v))c.al++}
+    c.work=c.n+c.m+c.s;days.push(c);
+    bad+=Math.max(0,prm.night-c.n)*50+Math.max(0,prm.s07-c.s)*50+Math.max(0,prm.thai07-c.t)*50;
+    if(crit.has(d))bad+=Math.max(0,prm.mornCrit-c.m)*50;
+    mn=Math.min(mn,c.m);def+=Math.max(0,prm.mornCrit-c.m);sum+=c.m}
+  const avg=sum/nDays;let v=0;days.forEach(c=>v+=(c.m-avg)**2);
+  let lone=0;for(let i=0;i<N;i++)for(let d=1;d<nDays;d++)if(g[i][d]==='31'&&g[i][d-1]!=='31'&&g[i][d+1]&&!isShift(g[i][d+1])&&!P[i].alt)lone++;
+  let oh=0;for(const h of ctx.H)for(let i=0;i<N;i++)if(/^off/i.test(g[i][h]||''))oh++;bad+=oh*1000;
+  return {key:[-bad,-oh,-lone,mn,-def,-v],days,bad,oh,lone};
+}
+const better=(a,b)=>{for(let k=0;k<a.length;k++){if(a[k]>b[k]+1e-9)return true;if(a[k]<b[k]-1e-9)return false}return false};
+async function solve(ctx,onProgress){
+  const {P,nDays}=ctx;const init=initialRest(ctx);let rest=init.rest;
+  let g=build(ctx,rest),ev=evaluate(ctx,rest,g);const moves=[];
+  // surplus mornings on a holiday -> give that many CDO, people whose OFF was moved off the holiday first
+  const extra={};
+  if(ctx.prm.cdoOver>0){
+    const cdoN=P.map((_,i)=>Object.values(rest[i]).filter(v=>v==='CDO').length);
+    for(const h of [...ctx.H].sort((a,b)=>a-b)){
+      for(let it=0;it<6;it++){
+        const m01=P.reduce((s,_,i)=>s+(g[i][h]==='01'?1:0),0);let k=m01-ctx.prm.cdoOver;if(k<=0)break;
+        const cand=P.map((_,i)=>i).filter(i=>!rest[i][h]&&!(P[i].alt&&!(P[i].holOff&&ctx.dow(h)===P[i].offDow))&&!(P[i].lockShift&&P[i].lockShift[h]));
+        const pr=i=>(P[i].holOff&&ctx.dow(h)===P[i].offDow)?0:!lawOK(ctx,i,rest[i])?1:2;
+        cand.sort((a,b)=>pr(a)-pr(b)||cdoN[a]-cdoN[b]||((g[a][h]==='01')?0:1)-((g[b][h]==='01')?0:1)||a-b);
+        if(!cand.length)break;
+        const take=[];const t=cand.filter(i=>pr(i)<2),rest2=cand.filter(i=>pr(i)===2);
+        while(take.length<k&&t.length)take.push(t.shift());
+        let lastThai=null;while(take.length<k&&rest2.length){let j=rest2.findIndex(i=>P[i].thai!==lastThai);if(j<0)j=0;const i=rest2.splice(j,1)[0];take.push(i);lastThai=P[i].thai}
+        take.forEach(i=>{rest[i][h]='CDO';cdoN[i]++;(extra[h]=extra[h]||[]).push(i)});
+        g=build(ctx,rest);
+      }
+    }
+    ev=evaluate(ctx,rest,g);
+  }
+  const movable=P.map((p,i)=>i).filter(i=>P[i].holOff||Object.values(rest[i]).some(v=>v==='CDO'));
+  for(let round=0;round<40;round++){
+    let cand=null;
+    for(const i of movable){
+      const hs=[...ctx.H].filter(h=>rest[i][h]==='CDO'||(P[i].holOff&&ctx.dow(h)===P[i].offDow));
+      for(const ds of Object.keys(rest[i])){const d=+ds;if(rest[i][d]!=='OFF'||P[i].fixed[d]||P[i].keep[d])continue;
+        const h=hs.find(h=>Math.abs(d-h)<=3);if(h===undefined)continue; // only the OFF in the holiday week
+        for(let nd=Math.max(1,h-3);nd<=Math.min(nDays,h+3);nd++){
+          if(nd===d||rest[i][nd]||ctx.H.has(nd))continue;
+          const t=rest.map(x=>Object.assign({},x));delete t[i][d];t[i][nd]='OFF';
+          if(!lawOK(ctx,i,t[i])&&lawOK(ctx,i,rest[i]))continue;
+          const tg=build(ctx,t),te=evaluate(ctx,t,tg);
+          if(better(te.key,ev.key)&&(!cand||better(te.key,cand.ev.key)))cand={t,tg,ev:te,i,d,nd};
+        }}
+      if(onProgress)await onProgress(round);
+    }
+    if(!cand)break;rest=cand.t;g=cand.tg;ev=cand.ev;moves.push({i:cand.i,from:cand.d,to:cand.nd});
+  }
+  const law=P.map((p,i)=>i).filter(i=>!lawOK(ctx,i,rest[i]));
+  const stillHol=[];for(const h of ctx.H)P.forEach((p,i)=>{if(/^off/i.test(g[i][h]||''))stillHol.push({i,h})});
+  for(const h of ctx.H)init.holCdo[h]=P.map((_,i)=>i).filter(i=>g[i][h]==='CDO');
+  return {rest,g,ev,moves,holCdo:init.holCdo,comp:init.comp,holMoved:init.holMoved,law,stillHol,extra};
+}
+// ---- write back into sheet XML
+function writeSheet(xml,L,P,g,nDays,dow1){
+  const edits={};
+  P.forEach((p,i)=>{for(let d=1;d<=nDays;d++)edits[colLet(L.c1+d-1)+p.row]=g[i][d]});
+  const NM=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+  for(let d=1;d<=nDays;d++)edits[colLet(L.c1+d-1)+L.hr]=NM[(dow1+d-1)%7];
+  if(L.c0)edits[colLet(L.c0)+L.hr]=NM[(dow1+6)%7];
+  const byRow={};for(const ref in edits){const r=+ref.replace(/[A-Z]+/,'');(byRow[r]=byRow[r]||{})[ref]=edits[ref]}
+  return xml.replace(/<row r="(\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g,(all,rn,attr,body)=>{
+    const ed=byRow[+rn];if(!ed)return all;body=body||'';
+    for(const ref in ed){
+      const cell=`<c r="${ref}"$S t="inlineStr"><is><t>${enc(ed[ref])}</t></is></c>`;
+      const re=new RegExp(`<c r="${ref}"((?: [a-zA-Z:]+="[^"]*")*?)\\s*(?:/>|>[\\s\\S]*?</c>)`);
+      const m=re.exec(body);
+      if(m){const s=/ s="\d+"/.exec(m[1]);body=body.slice(0,m.index)+cell.replace('$S',s?s[0]:'')+body.slice(m.index+m[0].length)}
+      else{const cn=colNum(ref.replace(/\d+/,''));let ins=body.length;for(const c of body.matchAll(/<c r="([A-Z]+)\d+"/g)){if(colNum(c[1])>cn){ins=c.index;break}}body=body.slice(0,ins)+cell.replace('$S','')+body.slice(ins)}
+    }
+    return `<row r="${rn}"${attr}>${body}</row>`;
+  });
+}
+return {openBook,readVals,layout,people,makeCtx,solve,writeSheet,colLet,isShift,DOWS,evaluate,lawOK};
+})();
+if(typeof module!=='undefined')module.exports=ENG;
+/* OFF cells black with white text; moved OFF cells black with red text (conditional formatting) */
+function styleOff(sheetXml,stylesXml,range,moved){
+  const dxW='<dxf><font><b/><color rgb="FFFFFFFF"/></font><fill><patternFill patternType="solid"><fgColor rgb="FF000000"/><bgColor rgb="FF000000"/></patternFill></fill></dxf>';
+  const dxR='<dxf><font><b/><color rgb="FFFF3B30"/></font><fill><patternFill patternType="solid"><fgColor rgb="FF000000"/><bgColor rgb="FF000000"/></patternFill></fill></dxf>';
+  const addDxf=d=>{let id;
+    if(/<dxfs[^>]*\/>/.test(stylesXml)){stylesXml=stylesXml.replace(/<dxfs[^>]*\/>/,'<dxfs count="1">'+d+'</dxfs>');id=0}
+    else if(/<dxfs/.test(stylesXml)){const n=(stylesXml.match(/<dxfs[^>]*>([\s\S]*?)<\/dxfs>/)[1].match(/<dxf>|<dxf\/>/g)||[]).length;id=n;
+      stylesXml=stylesXml.replace(/<dxfs([^>]*)>([\s\S]*?)<\/dxfs>/,(a,at,b)=>`<dxfs${/count=/.test(at)?at.replace(/count="\d+"/,'count="'+(n+1)+'"'):at+' count="'+(n+1)+'"'}>${b}${d}</dxfs>`)}
+    else{stylesXml=stylesXml.replace('</styleSheet>','<dxfs count="1">'+d+'</dxfs></styleSheet>');id=0}
+    return id};
+  const idW=addDxf(dxW);
+  const first=range.split(':')[0];
+  const insertCf=cf=>{const m=/<conditionalFormatting[\s>]/.exec(sheetXml)||/<(dataValidations|hyperlinks|printOptions|pageMargins|pageSetup|headerFooter|drawing|legacyDrawing|tableParts|extLst)[\s>]/.exec(sheetXml);
+    sheetXml=m?sheetXml.slice(0,m.index)+cf+sheetXml.slice(m.index):sheetXml.replace('</worksheet>',cf+'</worksheet>')};
+  const re=/(<cfRule[^>]*text="OFF"[^>]*dxfId=")\d+(")|(<cfRule[^>]*dxfId=")\d+("[^>]*text="OFF")/g;
+  if(re.test(sheetXml))sheetXml=sheetXml.replace(re,(a,p1,p2,p3,p4)=>p1?p1+idW+p2:p3+idW+p4);
+  else{sheetXml=sheetXml.replace(/(<cfRule[^>]*priority=")(\d+)/g,(a,p,n)=>p+(+n+1));
+    insertCf(`<conditionalFormatting sqref="${range}"><cfRule type="containsText" dxfId="${idW}" priority="1" operator="containsText" text="OFF"><formula>NOT(ISERROR(SEARCH("OFF",${first})))</formula></cfRule></conditionalFormatting>`)}
+  if(moved&&moved.length){
+    const idR=addDxf(dxR);
+    sheetXml=sheetXml.replace(/(<cfRule[^>]*priority=")(\d+)/g,(a,p,n)=>p+(+n+1));
+    const tl=moved.slice().sort()[0];
+    insertCf(`<conditionalFormatting sqref="${moved.join(' ')}"><cfRule type="containsText" dxfId="${idR}" priority="1" stopIfTrue="1" operator="containsText" text="OFF"><formula>NOT(ISERROR(SEARCH("OFF",${moved[0]})))</formula></cfRule></conditionalFormatting>`);
+  }
+  return {sheetXml,stylesXml};
+}
+if(typeof module!=='undefined')module.exports=styleOff;
+/* standalone roster workbook — grouped, gridded, print-ready (JSZip only) */
+async function buildExport(o){ // o:{P,g,nd,dow1,title,holidays:Set,isMv(i,d),groupOf(i),sheetName,type}
+  const {P,g,nd,dow1}=o;const DTH=['จ','อ','พ','พฤ','ศ','ส','อา'],DFULL=['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์','อาทิตย์'];
+  const x=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const col=n=>{let s='';while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-1-m)/26}return s};
+  const isShift=v=>/^\d{1,2}$/.test(v);
+  const F0=6;const lastC=F0+nd-1;
+  // styles: 1 hdr,2 text,3 center,4 OFF,5 OFF moved,6 31,7 01,8 07,9 CDO,10 AL,11 hdr holiday,12 title,13 total,14 hdr weekend,15 group band,16 other shift,17 sum label,18 legend text
+  const st=v=>v==='31'?6:v==='01'?7:v==='07'?8:/^off/i.test(v)?4:/cdo/i.test(v)?9:isShift(v)?16:v?10:3;
+  const t=(r,c,v,s)=>`<c r="${col(c)}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  const n=(r,c,v,s)=>`<c r="${col(c)}${r}" s="${s}"><v>${v}</v></c>`;
+  const rows=[],merges=[];
+  // row 1 title
+  rows.push(`<row r="1" ht="26" customHeight="1">${t(1,1,o.title,12)}</row>`);merges.push(`A1:${col(lastC)}1`);
+  // row 2 legend
+  const leg=[['31','31 ดึก'],['01','01 เช้า'],['07','07'],['09','กะอื่น'],['OFF','OFF'],['CDO','CDO'],['AL','AL / ลา']];
+  let lr=[],c=1;lr.push(t(2,c,'สี:',18));c=F0;
+  leg.forEach(([v,lab])=>{lr.push(t(2,c,v,st(v)));lr.push(t(2,c+1,lab,18));merges.push(`${col(c+1)}2:${col(c+2)}2`);c+=3});
+  lr.push(t(2,c,'OFF',5));lr.push(t(2,c+1,'OFF ที่เลื่อน',18));merges.push(`${col(c+1)}2:${col(c+3)}2`);
+  rows.push(`<row r="2" ht="20" customHeight="1">${lr.join('')}</row>`);
+  const SD=o.shiftDesc||{};const usedC=[...new Set(g.flatMap(a=>a.slice(1,nd+1)).filter(v=>/^\d{1,2}$/.test(v)))];
+  const keyList=[...[...new Set([...Object.keys(SD),...usedC])].sort().map(c=>[c,SD[c]||'ยังไม่ระบุเวลา']),['OFF','วันหยุดประจำสัปดาห์'],['CDO','วันหยุดพิเศษ']];
+  // row 3 header
+  const H=3;let h=[t(H,1,'ลำดับ',1),t(H,2,'รหัส',1),t(H,3,'ชื่อ-สกุล (ชื่อเล่น)',1),t(H,4,'กลุ่ม',1),t(H,5,'หยุดประจำ',1)];
+  for(let d=1;d<=nd;d++){const w=(dow1+d-1)%7;h.push(t(H,F0+d-1,`${d}\n${DTH[w]}`,o.holidays.has(d)?11:w>=5?14:1))}
+  rows.push(`<row r="${H}" ht="32" customHeight="1">${h.join('')}</row>`);
+  // body grouped
+  const ORDER=['Section','Supv.','Admin','Picker','Loader','อื่นๆ'];
+  const gi=P.map((_,i)=>o.groupOf?o.groupOf(i):'');
+  const groups=[...new Set(gi)].sort((a,b)=>{const ia=ORDER.indexOf(a),ib=ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
+  let r=H+1,no=0;const r0=r;
+  for(const gname of groups){
+    const idx=P.map((_,i)=>i).filter(i=>gi[i]===gname);
+    if(groups.length>1||gname){rows.push(`<row r="${r}" ht="20" customHeight="1">${t(r,1,`${gname||'พนักงาน'} · ${idx.length} คน`,15)}${Array.from({length:lastC-1},(_,k)=>`<c r="${col(k+2)}${r}" s="15"/>`).join('')}</row>`);merges.push(`A${r}:${col(lastC)}${r}`);r++}
+    for(const i of idx){const p=P[i];no++;
+      const nm=(p.name||p.label||'')+(p.nick?` (${p.nick})`:'');
+      const cs=[n(r,1,no,3),t(r,2,p.code,3),t(r,3,nm,2),t(r,4,gname,3),t(r,5,p.offDow>=0?DFULL[p.offDow]:'',3)];
+      for(let d=1;d<=nd;d++){const v=g[i][d]||'';cs.push(t(r,F0+d-1,v,o.isMv(i,d)?5:st(v)))}
+      rows.push(`<row r="${r}" ht="20" customHeight="1">${cs.join('')}</row>`);r++}
+  }
+  const rN=r-1;r++;
+  // summary
+  const codes=[...new Set(g.flatMap(a=>a.slice(1,nd+1)).filter(isShift))].sort();
+  const cnt=(d,f)=>P.reduce((s,_,i)=>s+(f(g[i][d]||'')?1:0),0);
+  const sumRow=(lab,crit,f,sty)=>{const cs=[t(r,1,lab,17)];for(let k=2;k<F0;k++)cs.push(`<c r="${col(k)}${r}" s="17"/>`);merges.push(`A${r}:${col(F0-1)}${r}`);
+    for(let d=1;d<=nd;d++){const L=col(F0+d-1);cs.push(`<c r="${L}${r}" s="${sty}"><f>${x(crit(L))}</f><v>${cnt(d,f)}</v></c>`)}
+    rows.push(`<row r="${r}" ht="20" customHeight="1">${cs.join('')}</row>`);r++};
+  rows.push(`<row r="${r}" ht="20" customHeight="1">${t(r,1,'สรุปจำนวนคนต่อวัน',12)}</row>`);r++;
+  codes.forEach(cd=>sumRow('กะ '+cd+(SD[cd]?` (${SD[cd]})`:''),L=>`COUNTIF(${L}${r0}:${L}${rN},"${cd}")`,v=>v===cd,3));
+  const firstSum=r-codes.length;
+  sumRow('มาทำงาน',L=>codes.length?`SUM(${L}${firstSum}:${L}${r-1})`:'0',v=>isShift(v),13);
+  sumRow('OFF',L=>`COUNTIF(${L}${r0}:${L}${rN},"OFF*")`,v=>/^off/i.test(v),3);
+  sumRow('CDO',L=>`COUNTIF(${L}${r0}:${L}${rN},"CDO")`,v=>/^cdo$/i.test(v),3);
+  sumRow('AL / ลา',L=>`COUNTA(${L}${r0}:${L}${rN})-${L}${firstSum+codes.length}-${L}${firstSum+codes.length+1}-${L}${firstSum+codes.length+2}`,v=>!!v&&!isShift(v)&&!/^off|^cdo$/i.test(v),3);
+  r++;rows.push(`<row r="${r}" ht="22" customHeight="1">${t(r,2,'เวลากะ',20)}</row>`);r++;
+  rows.push(`<row r="${r}" ht="20" customHeight="1">${t(r,2,'รหัส',21)}${t(r,3,'เวลา / ความหมาย',21)}</row>`);r++;
+  keyList.forEach(([c,d])=>{rows.push(`<row r="${r}" ht="20" customHeight="1">${t(r,2,c,22)}${t(r,3,d,19)}</row>`);r++});
+  const cols=`<cols><col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="10.5" customWidth="1"/><col min="3" max="3" width="30" customWidth="1"/><col min="4" max="4" width="8.5" customWidth="1"/><col min="5" max="5" width="9" customWidth="1"/><col min="${F0}" max="${lastC}" width="5.4" customWidth="1"/></cols>`;
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" zoomScale="90" zoomScaleNormal="90"><pane xSplit="${F0-1}" ySplit="${H}" topLeftCell="${col(F0)}${H+1}" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="20"/>${cols}<sheetData>${rows.join('')}</sheetData><mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells><pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  const fill=c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const font=(b,c,sz)=>`<font>${b?'<b/>':''}<sz val="${sz||11}"/>${c?`<color rgb="FF${c}"/>`:''}<name val="Tahoma"/></font>`;
+  const fonts=[font(0),font(1),font(1,'FFFFFF'),font(1,'FF4D4F'),font(1,'E11D48'),font(1,'',14),font(1,'312E81'),font(1,'92400E'),font(1,'155E75'),font(1,'334155'),font(0,'475569',10),font(1,'DC2626'),font(0,'DC2626'),font(1,'DC2626',13)];
+  const fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>',fill('0B0B0C'),fill('C7D2FE'),fill('FEF3C7'),fill('CFFAFE'),fill('F43F5E'),fill('E3ECF0'),fill('7C3AED'),fill('CBD5E1'),fill('334155'),fill('E2E8F0'),fill('F1F5F9'),fill('FFF5F5'),fill('FEE2E2')];
+  const B='<border><left style="thin"><color rgb="FFD0D7DE"/></left><right style="thin"><color rgb="FFD0D7DE"/></right><top style="thin"><color rgb="FFD0D7DE"/></top><bottom style="thin"><color rgb="FFD0D7DE"/></bottom><diagonal/></border>';
+  const ac='<alignment horizontal="center" vertical="center" shrinkToFit="1"/>',al='<alignment vertical="center"/>',aw='<alignment horizontal="center" vertical="center" wrapText="1"/>';
+  const xf=(f,fi,b,a)=>`<xf numFmtId="0" fontId="${f}" fillId="${fi}" borderId="${b}" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${a}</xf>`;
+  const xfs=[
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>',
+    xf(1,7,1,aw),xf(0,0,1,al),xf(0,0,1,ac),xf(2,2,1,ac),xf(3,2,1,ac),xf(6,3,1,ac),xf(7,4,1,ac),xf(8,5,1,ac),xf(2,6,1,ac),xf(2,8,1,ac),
+    xf(4,7,1,aw),xf(5,0,0,al),xf(1,12,1,ac),xf(1,9,1,aw),xf(2,10,1,'<alignment horizontal="left" vertical="center" indent="1"/>'),xf(9,11,1,ac),xf(1,12,1,al),xf(10,0,0,al),xf(12,13,1,'<alignment vertical="center" indent="1"/>'),xf(13,0,0,al),xf(11,14,1,ac),xf(11,13,1,ac)];
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${B}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sn=String(o.sheetName||'Roster').replace(/[\\\/\?\*\[\]:]/g,'').slice(0,31)||'Roster';
+  const z=new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  z.file('xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${x(sn)}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'${x(sn).replace(/'/g,"''")}'!$1:$${H}</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`);
+  z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  z.file('xl/styles.xml',styles);z.file('xl/worksheets/sheet1.xml',sheet);
+  return z.generateAsync({type:o.type||'blob',compression:'DEFLATE'});
+}
+if(typeof module!=='undefined')module.exports=buildExport;
+const SHIFT={'01':'05.00–14.00','03':'06.00–15.00','05':'07.00–15.00','07':'08.00–17.00','09':'09.00–18.00','11':'10.00–19.00','13':'11.00–20.00','15':'12.00–21.00','19':'14.00–23.00','31':'20.00–05.00','33':'21.00–06.00','47':'04.00–13.00'};
+const sdesc=c=>SHIFT[c]||'ยังไม่ระบุเวลา';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MTH=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const DTH=['จ','อ','พ','พฤ','ศ','ส','อา'];const MAB=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+let S={manual:{},zip:null,book:null,fileName:'',vals:null,L:null,P:null,res:null,ctx:null,sheet:null,xml:null};
+const store={get(k,d){try{const v=localStorage.getItem('ocs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ocs.'+k,JSON.stringify(v))}catch(e){}}};
+$('month').innerHTML=MTH.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+['night','s07','thai07','mornCrit','cdo','maxRun','kw','offMode','cdoOverN'].forEach(id=>{const v=store.get(id,null);if(v!=null)$(id).value=v});
+$('autoCdo').checked=store.get('autoCdo',false);$('cdoOver').checked=store.get('cdoOver',true);$('cdoOver').addEventListener('change',()=>store.set('cdoOver',$('cdoOver').checked));const syncCdo=()=>{$('cdoBox').classList.toggle('hide',!$('autoCdo').checked)};syncCdo();$('autoCdo').addEventListener('change',()=>{store.set('autoCdo',$('autoCdo').checked);syncCdo()});
+const offHints={auto:'ระบบลบ OFF และ OFF-CDO เดิม แล้วลงใหม่ทุกสัปดาห์ตามคอลัมน์ OFF',sheet:'ใช้ OFF ที่ลงไว้ในชีทโดยไม่ย้าย ใครยังไม่มี OFF ในชีทเลย ระบบจะลงให้ตามคอลัมน์ OFF'};
+const setOffHint=()=>{$('offHint').textContent=offHints[$('offMode').value]+(S.P0?` · ในชีทมีคนที่ลง OFF ไว้แล้ว ${S.P0.filter(p=>Object.keys(p.sheetOff).length).length}/${S.P0.length} คน`:'')};setOffHint();
+const setStatus=t=>$('status').textContent=t;
+
+async function loadFile(f){
+  if(!f)return;setStatus('กำลังเปิดไฟล์…');
+  try{
+    S.zip=await JSZip.loadAsync(f);S.book=await ENG.openBook(S.zip);S.fileName=f.name||'OCS.xlsx';
+    $('fname').textContent=f.name;
+    const opts=S.book.sheets.map((s,i)=>`<option value="${i}">${esc(s.name)}${s.hidden?' (ซ่อน)':''}</option>`).join('');
+    $('sheet').innerHTML=opts;$('prev').innerHTML='<option value="">— ไม่ใช้ —</option>'+opts;
+    const vis=S.book.sheets.map((s,i)=>({s,i})).filter(x=>!x.s.hidden);
+    const pick=vis.find(x=>x.s.name==='จัด')||vis[0];$('sheet').value=pick.i;
+    $('sheetBox').classList.remove('hide');await onSheet();renderHist();
+  }catch(e){setStatus('เปิดไฟล์ไม่ได้: '+e.message)}
+}
+async function onSheet(){
+  const sh=S.book.sheets[+$('sheet').value];S.sheet=sh;
+  S.xml=await S.zip.file(sh.path).async('string');S.vals=ENG.readVals(S.xml,S.book.sst);
+  // month guess: title text or sheet name
+  let m=-1,y=0;const txt=Object.values(S.vals).find(v=>/schedule/i.test(v))||'';
+  let mm=/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s_]*(\d{4})/i.exec(txt)||/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*(\d{2})/i.exec(sh.name);
+  if(mm){m=MON.findIndex(x=>x.toLowerCase()===mm[1].slice(0,3).toLowerCase());y=+mm[2];if(y<100)y+=2000}
+  if(m<0){const d=new Date();m=(d.getMonth()+1)%12;y=d.getFullYear()+(m===0?1:0)}
+  $('month').value=m;$('year').value=y;await refresh(true);
+}
+function guessPrev(){
+  const m=+$('month').value,y=+$('year').value;const pm=(m+11)%12,py=pm===11?y-1:y;
+  const want=(MON[pm]+String(py).slice(2)).toLowerCase();
+  const i=S.book.sheets.findIndex(s=>s.name.toLowerCase().replace(/\s+/g,'')===want);
+  $('prev').value=i>=0?i:'';
+}
+async function refresh(guess){
+  try{
+    S.L=ENG.layout(S.vals,$('kw').value.trim());
+    let note='';
+    if(guess){ // check title month against the OFF pattern already in the sheet
+      const PP=ENG.people(S.vals,S.L,S.L.cols,null);let tot=0;const sc=[0,0,0,0,0,0,0];
+      PP.forEach(p=>{if(p.offDow<0)return;for(const d in p.sheetOff){if(!/^off$/i.test(p.sheetOff[d]))continue;tot++;for(let w=0;w<7;w++)if((w+(+d)-1)%7===p.offDow)sc[w]++}});
+      const m0=+$('month').value,y0=+$('year').value,t=(new Date(y0,m0,1).getDay()+6)%7;
+      const best=sc.indexOf(Math.max(...sc));
+      if(tot>=10&&best!==t&&sc[best]>=sc[t]*1.5+2){
+        for(const k of [1,-1,2,-2,3,-3]){const dt=new Date(y0,m0+k,1);if((dt.getDay()+6)%7===best){$('month').value=dt.getMonth();$('year').value=dt.getFullYear();
+          note=`หัวชีทเขียน ${MTH[m0]} ${y0} แต่ OFF ที่ลงไว้ในชีทตรงกับ ${MTH[dt.getMonth()]} ${dt.getFullYear()} ระบบเลือกเดือนนี้ให้ (เปลี่ยนได้)`;break}}
+      }
+      guessPrev();
+    }
+    const m=+$('month').value,y=+$('year').value,nd=new Date(y,m+1,0).getDate();
+    // holidays from header rows containing CDO
+    if(guess){const hs=[];for(let d=1;d<=Math.min(nd,S.L.cols);d++){for(let r=1;r<S.L.hr;r++){if(/cdo/i.test(S.L.at(S.L.c1+d-1,r))){hs.push(d);break}}}$('hol').value=hs.length?hs.join(', '):store.get(`hol.${m}.${y}`,'')}
+    const P=ENG.people(S.vals,S.L,Math.min(nd,S.L.cols),null);
+    const saved=store.get('alts',['00117044']);
+    $('alts').innerHTML=P.length?P.map(p=>`<label class="chip"><input type="checkbox" value="${esc(p.code)}" ${saved.includes(p.code)?'checked':''}>${esc(p.label)}</label>`).join(''):'<span class="hint">ไม่พบพนักงานตามตำแหน่งนี้</span>';
+    const isOther=p=>{const v=Object.values(p.orig).filter(x=>ENG.isShift(x));return v.length>=3&&v.filter(x=>!['01','07','31'].includes(x)).length/v.length>0.5};
+    const ex=store.get('excl.'+S.sheet.name,null);
+    $('excl').innerHTML=P.length?P.map(p=>`<label class="chip"><input type="checkbox" value="${esc(p.code)}" ${(ex?ex.includes(p.code):isOther(p))?'checked':''}>${esc(p.label)}</label>`).join(''):'<span class="hint">—</span>';
+    $('found').innerHTML=esc(`พบ ${P.length} คน · วันที่ 1 อยู่คอลัมน์ ${ENG.colLet(S.L.c1)} · ${MTH[m]} ${y} มี ${nd} วัน`)+(note?`<br><b class="bad">${esc(note)}</b>`:'');
+    holWarn();
+    S.P0=P;setOffHint();showSaved();
+    $('run').disabled=!P.length;setStatus('');$('asis').disabled=!P.length;
+  }catch(e){$('found').textContent=e.message;$('run').disabled=true}
+}
+async function prevTails(nd){
+  const v=$('prev').value;if(v==='')return null;
+  const sh=S.book.sheets[+v];const pv=ENG.readVals(await S.zip.file(sh.path).async('string'),S.book.sst);
+  let PL;try{PL=ENG.layout(pv,'')}catch(e){return null}
+  const m=+$('month').value,y=+$('year').value;const pdays=new Date(y,m,0).getDate();
+  const out={};for(const r of PL.rows){const a=[];for(let d=1;d<=Math.min(pdays,PL.cols);d++)a.push(PL.at(PL.c1+d-1,r));out[PL.at(PL.code,r)]=(S.L.c0?a.slice(0,-1):a).slice(-8)}
+  return out;
+}
+async function run(){
+  const keepId=S.restore?String(S.restore.at):(S.keepSave?S.saveId:null);S.keepSave=false;
+  S.viewOnly=false;S.offline=false;S.asIs=false;try{S.L=ENG.layout(S.vals,$('kw').value.trim())}catch(e){}  $('run').disabled=true;$('bar').classList.remove('hide');const bar=$('bar').firstElementChild;bar.style.width='5%';setStatus('กำลังจัดกะ…');
+  try{
+    const prm={};['night','s07','thai07','mornCrit','cdo','maxRun'].forEach(k=>{prm[k]=Math.max(0,parseInt($(k).value)||0);store.set(k,prm[k])});store.set('kw',$('kw').value);prm.offMode=$('offMode').value;store.set('offMode',prm.offMode);prm.autoCdo=$('autoCdo').checked;prm.cdoOver=$('cdoOver').checked?Math.max(1,parseInt($('cdoOverN').value)||8):0;store.set('cdoOverN',$('cdoOverN').value);
+    const m=+$('month').value,y=+$('year').value,nd=Math.min(new Date(y,m+1,0).getDate(),S.L.cols);
+    const dow1=(new Date(y,m,1).getDay()+6)%7;
+    const hol=$('hol').value.split(/[^\d]+/).filter(Boolean).map(Number);
+    store.set(`hol.${m}.${y}`,hol.join(', '));
+    const tails=await prevTails(nd);
+    const excl=[...$('excl').querySelectorAll('input:checked')].map(x=>x.value);store.set('excl.'+S.sheet.name,excl);
+    const P=ENG.people(S.vals,S.L,nd,tails).filter(p=>!excl.includes(p.code));
+    const alts=[...$('alts').querySelectorAll('input:checked')].map(x=>x.value);store.set('alts',alts);
+    P.forEach(p=>p.alt=alts.includes(p.code));
+    const mk=`${S.sheet.name}|${m}|${y}`;if(S.manualKey!==mk){S.manual={};S.manualKey=mk}
+    P.forEach(p=>{const mm=S.manual[p.code]||{};p.lockShift={};for(const d in mm){const v=mm[d];if(ENG.isShift(v))p.lockShift[d]=v;else p.fixed[d]=v}});
+    const ctx=ENG.makeCtx(P,nd,dow1,hol,prm);
+    let k=0;const res=await ENG.solve(ctx,async()=>{k++;bar.style.width=Math.min(95,5+k*1.5)+'%';await new Promise(r=>setTimeout(r,0))});
+    Object.assign(S,{P,res,ctx,m,y,nd,dow1,hol,hasPrev:!!tails,saveId:keepId});if(S.restore){const sv=S.restore;S.restore=null;P.forEach((p,i)=>{const a=sv.grid[p.code];if(a)for(let d=1;d<=nd;d++)if(a[d-1])res.g[i][d]=a[d-1]});const rest=P.map((p,i)=>{const o={};for(let d=1;d<=nd;d++){const v=res.g[i][d];if(v&&!ENG.isShift(v))o[d]=v}return o});res.ev=ENG.evaluate(ctx,rest,res.g);res.law=P.map((p,i)=>i).filter(i=>!ENG.lawOK(ctx,i,rest[i]));S.dirty=false;S.savedAt=(idx().find(e=>String(e.id)===String(sv.at))||{}).at||sv.at}else{S.dirty=Object.keys(S.manual).length>0}
+    bar.style.width='100%';render();setStatus('จัดเสร็จแล้ว');
+    $('out').classList.remove('hide');$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }catch(e){setStatus('จัดไม่สำเร็จ: '+e.message);console.error(e)}
+  $('run').disabled=false;setTimeout(()=>$('bar').classList.add('hide'),600);
+}
+function render(){
+  const {P,res,ctx,nd,dow1,m,y}=S;const prm=ctx.prm;const days=res.ev.days;
+  const hol=ctx.H,crit=ctx.crit;
+  const short=d=>{const c=days[d-1];const r=[];if(c.n<prm.night)r.push('ดึก');if(c.s<prm.s07)r.push('07');if(c.t<prm.thai07)r.push('คนไทย 07');if(crit.has(d)&&c.m<prm.mornCrit)r.push('เช้า');return r};
+  const shortDays=[];if(!S.asIs)for(let d=1;d<=nd;d++)if(short(d).length)shortDays.push(d);
+  const minM=Math.min(...days.map(c=>c.m));
+  $('outTitle').textContent=`ผลการจัดกะ ${MTH[m]} ${y} · ${P.length} คน`;
+  $('stats').innerHTML=[
+    [res.law.length?`${res.law.length} คน`:'ผ่าน',`ทำงานติดกันไม่เกิน ${prm.maxRun} วัน`,res.law.length?'bad':'good'],
+    (S.asIs?['—','ไม่ตรวจขั้นต่ำต่อกะ (รวมทุกตำแหน่ง)','']:[shortDays.length?`${shortDays.length} วัน`:'ครบ','ทุกวันได้ตามขั้นต่ำ',shortDays.length?'bad':'good']),
+    [`${minM}–${Math.max(...days.map(c=>c.m))}`,'กะเช้า 01 ต่อวัน',''],
+    S.asIs?[String(P.reduce((s,p,i)=>{let k=0;for(let d=1;d<=nd;d++)if(/^off$/i.test(res.g[i][d]||'')&&p.offDow>=0&&(dow1+d-1)%7!==p.offDow)k++;return s+k},0)),'OFF ไม่ตรงวันหยุดประจำ','']:[String(res.moves.length),'OFF ที่เลื่อน','']].map(([b,s,c])=>`<div class="stat"><b class="${c}">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const msgs=[];
+  if(S.asIs)msgs.unshift(`<div class="msg ok">ใช้ตารางตามที่จัดไว้ในชีท รวมทุกตำแหน่ง ${P.length} คน ระบบไม่ได้จัดใหม่ · ตรวจเฉพาะกฎรายคน (ทำงานติดกัน, โดดกะ, วัน CDO ห้าม OFF) ไม่ตรวจจำนวนคนขั้นต่ำต่อกะ</div>`);
+  if(!hol.size&&!S.viewOnly&&!S.asIs)msgs.push('<div class="msg">ไม่ได้ใส่วันนักขัต ระบบจึงไม่ลง CDO และไม่ตรวจกฎ "วัน CDO ห้าม OFF" ถ้าเดือนนี้มีวันนักขัต ให้ใส่วันที่แล้วจัดใหม่</div>');
+  if(!S.hasPrev)msgs.push(`<div class="msg ok">ไม่มีชีทเดือนก่อน ระบบนับวันทำงานต่อเนื่องย้อนไปตามปฏิทิน โดยถือว่าเดือนก่อนแต่ละคนหยุดตรงวันหยุดประจำ${S.L&&S.L.c0?' (ใช้กะวันสุดท้ายของเดือนก่อนจากชีทนี้ด้วย)':''}</div>`);
+  if(res.law.length)msgs.push(`<div class="msg">ทำงานติดกันเกิน ${prm.maxRun} วัน: ${res.law.map(i=>esc(P[i].label)).join(', ')} นับรวมช่วงต่อจากเดือนก่อนและต่อไปถึงวันหยุดประจำวันแรกของเดือนถัดไป ${prm.offMode==='sheet'?'เกิดจาก OFF ที่ลงไว้ในชีท ลองแก้ OFF ของคนเหล่านี้ หรือเปลี่ยนวิธีลง OFF เป็นแบบลงใหม่ตามวันหยุดประจำ':(prm.autoCdo?'ส่วนใหญ่เกิดจากวันลาที่กรอกไว้ในชีท ควรตรวจช่องของคนเหล่านี้':'ถ้าเกิดจากการเลื่อน OFF ออกจากวันนักขัต ให้กรอก CDO ให้คนนั้นในวันนักขัต (แตะช่องแล้วเลือก CDO) แล้วกดจัดกะใหม่')}</div>`);
+  const restErr=[];P.forEach((p,i)=>{for(let d=1;d<=nd;d++)if(res.g[i][d-1]==='31'&&(res.g[i][d]==='01'||res.g[i][d]==='07'))restErr.push(`${esc(p.label)} วันที่ ${d}`)});
+  const offHol=[];P.forEach((p,i)=>{for(const h of hol)if(/^off/i.test(res.g[i][h]||''))offHol.push(`${esc(p.label)} วันที่ ${h}`)});
+  if(offHol.length)msgs.push(`<div class="msg">วัน CDO ห้าม OFF: ${offHol.join(', ')}</div>`);
+  const lone=[];P.forEach((p,i)=>{if(p.alt)return;for(let d=1;d<nd;d++){const v=res.g[i][d],nx=res.g[i][d+1];if(v==='31'&&res.g[i][d-1]!=='31'&&nx&&!ENG.isShift(nx))lone.push(`${esc(p.label)} วันที่ ${d}`)}});
+  if(lone.length)msgs.push(`<div class="msg">กะดึกวันเดียวโดด ๆ (โดดกะ): ${lone.join(', ')} · หาคนสลับแทนไม่ได้ ลองแก้เองหรือจัดใหม่</div>`);
+  if(restErr.length)msgs.push(`<div class="msg">ออกกะดึกแล้วเข้ากะเช้าวันรุ่งขึ้น: ${restErr.join(', ')}</div>`);
+  const nMan=Object.values(S.manual).reduce((s,o)=>s+Object.keys(o).length,0);
+  if(nMan)msgs.push(`<div class="msg ok">แก้เอง ${nMan} ช่อง (กรอบสีเหลือง) · กด "จัดกะใหม่" ถ้าต้องการให้ระบบจัดส่วนที่เหลือรอบช่องที่แก้</div>`);
+  if(shortDays.length)msgs.push(`<div class="msg">วันที่ยังไม่ถึงขั้นต่ำ: ${shortDays.map(d=>`${d} (${short(d).join(', ')})`).join(' · ')} คนมาทำงานไม่พอ ลองลด CDO หรือเลื่อนวันลา</div>`);
+  if(!res.law.length&&!shortDays.length&&!restErr.length&&!offHol.length)msgs.push('<div class="msg ok">ผ่านทุกกฎ ตรวจตารางด้านล่างแล้วกดดาวน์โหลดได้เลย</div>');
+  $('msgs').innerHTML=msgs.join('');
+  const dh=d=>{const w=(dow1+d-1)%7;return `<th class="${hol.has(d)?'hol':w>=5?'we':''}">${d}<br>${DTH[w]}</th>`};
+  let h='<tr><th>วันที่</th>';for(let d=1;d<=nd;d++)h+=dh(d);h+='</tr>';
+  const rowc=(lab,f,need)=>{let s=`<tr><td>${lab}</td>`;for(let d=1;d<=nd;d++){const v=f(days[d-1]);const n=need(d);s+=`<td class="${n!=null&&v<n?'short':''}">${v}</td>`}return s+'</tr>'};
+  if(S.asIs){const codes=[...new Set(res.g.flatMap(a=>a.slice(1,nd+1)).filter(v=>ENG.isShift(v)))].sort();
+    const cnt=(d,f)=>P.reduce((s,_,i)=>s+(f(res.g[i][d]||'')?1:0),0);
+    const closed=new Set(codes);
+    const rw=(lab,f,k,ds)=>{const op=k&&!closed.has(k);let s=`<tr class="tot"${k?` data-k="${esc(k)}"`:''}><td>${k?`<button class="tg" aria-expanded="${op}" aria-label="ย่อหรือขยาย ${esc(lab)}">${op?'▾':'▸'}</button>`:''}${esc(lab)}${ds?` <span class="sd">${esc(ds)}</span>`:''}</td>`;for(let d=1;d<=nd;d++)s+=`<td>${cnt(d,f)}</td>`;return s+'</tr>'};
+    const G=['Section','Supv.','Admin','Picker','Loader','อื่นๆ'];
+    const grp=p=>{const t=(p.pos||'').toLowerCase();return /section|manager/.test(t)?'Section':/supervisor|supv/.test(t)?'Supv.':/admin|customer service|\bcs\b/.test(t)?'Admin':/picker/.test(t)?'Picker':/loader/.test(t)?'Loader':'อื่นๆ'};
+    const gi=P.map(grp);
+    const sub=(f,k)=>G.map(g=>{const vals=[];let any=0;for(let d=1;d<=nd;d++){let k=0;P.forEach((p,i)=>{if(gi[i]===g&&f(res.g[i][d]||''))k++});vals.push(k);any+=k}
+      return any?`<tr class="sub${closed.has(k)?' hide':''}" data-p="${esc(k)}"><td>${esc(g)}</td>${vals.map(v=>`<td>${v||'·'}</td>`).join('')}</tr>`:''}).join('');
+    const work=v=>ENG.isShift(v);
+    h+=codes.map(c=>rw('กะ '+c,v=>v===c,c,sdesc(c))+sub(v=>v===c,c)).join('')+rw('มาทำงาน',work,'work')+sub(work,'work')+rw('OFF',v=>/^off/i.test(v))+rw('CDO',v=>/cdo/i.test(v))+rw('ลา',v=>!!v&&!ENG.isShift(v)&&!/^off|cdo/i.test(v));
+  }else h+=rowc(`กะ 31 <span class="sd">${esc(sdesc('31'))}</span>`,c=>c.n,()=>prm.night)+rowc(`กะ 01 <span class="sd">${esc(sdesc('01'))}</span>`,c=>c.m,d=>crit.has(d)?prm.mornCrit:null)+rowc(`กะ 07 <span class="sd">${esc(sdesc('07'))}</span>`,c=>c.s,()=>prm.s07)+rowc('คนไทยใน 07',c=>c.t,()=>prm.thai07)+rowc('มาทำงาน',c=>c.work,()=>null)+rowc('OFF',c=>c.off,()=>null)+rowc('CDO',c=>c.cdo,()=>null)+rowc('ลา',c=>c.al,()=>null);
+  $('cov').innerHTML=h;
+  {const used=[...new Set(res.g.flatMap(a=>a.slice(1,nd+1)).filter(v=>ENG.isShift(v)))];const all=[...new Set([...Object.keys(SHIFT),...used])].sort();
+   $('shiftKey').innerHTML=[...all.map(c=>[c,sdesc(c)]),['OFF','วันหยุดประจำสัปดาห์'],['CDO','วันหยุดพิเศษ']].map(([c,t])=>`<div class="ski"><b>${esc(c)}</b><span>${esc(t)}</span></div>`).join('');}$('covCtl').classList.toggle('hide',!S.asIs);
+  const isMv=(i,d)=>/^off$/i.test(res.g[i][d])&&P[i].offDow>=0&&(dow1+d-1)%7!==P[i].offDow;
+  const cls=v=>v==='31'?'v31':v==='01'?'v01':v==='07'?'v07':/^off/i.test(v)?'voff':/cdo/i.test(v)?'vcdo':ENG.isShift(v)?'vsh':v?'val':'';
+  const DFULL=['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์','อาทิตย์'];const pLast=new Date(y,m,0).getDate();const PM=MAB[(m+11)%12];
+  let r=`<tr><th>ชื่อ-สกุล · รหัส</th><th>หยุด<br>ประจำ</th><th class="d0">${pLast}<br>${PM}</th>`;for(let d=1;d<=nd;d++)r+=dh(d);r+='</tr>';
+  P.forEach((p,i)=>{r+=`<tr><td class="nm"><b>${esc(p.name||p.label)}</b>${p.nick?' · '+esc(p.nick):''}<br><span class="hint">${esc(p.code)}${S.asIs?' · '+esc(p.pos):(p.thai?'':' · AEC')}</span></td>`;{const v0=day0Of(p);r+=`<td class="od">${p.offDow>=0?DFULL[p.offDow]:'—'}</td><td class="d0 ${v0?cls(v0):''}">${esc(v0)}</td>`}for(let d=1;d<=nd;d++){const v=res.g[i][d];const man=S.manual[p.code]&&S.manual[p.code][d]!=null;const er=(res.g[i][d-1]==='31'&&(v==='01'||v==='07'))||(hol.has(d)&&/^off/i.test(v));r+=`<td data-i="${i}" data-d="${d}" tabindex="0" class="${cls(v)}${isMv(i,d)?' mv':''}${man?' man':''}${er?' err':''}">${esc(v)}</td>`}r+='</tr>'});
+  $('ros').innerHTML=r;
+  const L=[];
+  if(!prm.autoCdo)L.unshift(`<li>ไม่ได้ลง CDO อัตโนมัติ${prm.cdoOver?` (ยกเว้นวันนักขัตที่กะ 01 เกิน ${prm.cdoOver} คน)`:''} · CDO อื่นมาจากที่กรอกไว้เอง</li>`);
+  for(const h of Object.keys(res.holCdo))L.push(`<li>CDO วันที่ ${h} รวม: ${res.holCdo[h].map(i=>esc(P[i].label)).join(', ')||'—'}</li>`);
+  if(res.extra)for(const h in res.extra)L.push(`<li>วันที่ ${h} กะ 01 เกิน ${prm.cdoOver} คน → ให้ CDO อัตโนมัติ: ${res.extra[h].map(i=>esc(P[i].label)).join(', ')}</li>`);
+  if(res.holMoved.length){const fin=c=>{for(let k=-3;k<=3;k++){const d=c.h+k;if(k&&d>=1&&d<=nd&&isMv(c.i,d))return d}return 0};
+    L.push(`<li>OFF ตรงวันนักขัต → ${prm.autoCdo?'เปลี่ยนเป็น CDO และ':''}เลื่อน OFF: ${res.holMoved.map(c=>{const d=fin(c);return `${esc(P[c.i].label)} (${c.h}${d?' → OFF '+d:' · ไม่มีที่ลง OFF'})`}).join(', ')}</li>`)}
+  if(res.stillHol.length)L.push(`<li>OFF ยังตรงวัน CDO (หาที่เลื่อนไม่ได้ ต้องแก้เอง): ${res.stillHol.map(c=>`${esc(P[c.i].label)} (วันที่ ${c.h})`).join(', ')}</li>`);
+  if(res.moves.length)L.push(`<li>เลื่อน OFF: ${res.moves.map(x=>`${esc(P[x.i].label)} ${x.from} → ${x.to}`).join(', ')}</li>`);
+  if(prm.offMode==='sheet'){const fb=P.filter(p=>p.offSrc==='auto');L.unshift(`<li>ใช้ OFF ที่ลงไว้ในชีท${fb.length?` · ลง OFF ให้ใหม่ตามคอลัมน์ OFF เพราะยังไม่มีในชีท: ${fb.map(p=>esc(p.label)).join(', ')}`:''}</li>`)}else L.unshift('<li>ลง OFF ใหม่ตามวันหยุดประจำในคอลัมน์ OFF</li>');
+  if(S.asIs){L.length=0;const byPos={};P.forEach(p=>{const k=p.pos||'-';byPos[k]=(byPos[k]||0)+1});L.push(`<li>ไม่ได้จัดใหม่ ใช้ตารางในชีทตามที่จัดไว้ · ${Object.entries(byPos).map(([k,v])=>`${esc(k)} ${v} คน`).join(', ')}</li>`)}
+  L.push('<li>แถวชื่อวันในหัวตาราง (MON, TUE…) ปรับให้ตรงกับเดือนที่เลือก</li>');
+  $('chgs').innerHTML=L.join('');
+  $('dlmsg').textContent='';$('exmsg').textContent='';saveStatus();renderMonths();
+  const vo=!!S.viewOnly,off=!!S.offline;$('viewBar').classList.toggle('hide',!vo&&!off);
+  if(off)$('viewTxt').textContent=`กำลังแก้ตารางที่บันทึกเมื่อ ${fmtT(S.viewInfo?+S.savedAt||S.viewAt:S.savedAt)} · ชีท ${S.sheet.name} · แก้ บันทึก Export และคัดลอกได้ · ถ้าจะจัดกะใหม่หรือดาวน์โหลดไฟล์เดิม ให้อัปโหลดไฟล์ด้านบน`;
+  if(vo)$('viewTxt').textContent=`กำลังดูตารางที่บันทึกเมื่อ ${fmtT(S.viewAt)} · ชีท ${S.viewInfo.sheet} (ดูอย่างเดียว · Export และคัดลอกได้)`;
+  const canEdit=vo&&S.book&&S.book.sheets.some(s=>s.name===S.viewInfo.sheet);
+  $('backEdit').disabled=false;
+  if(vo)$('viewTxt').textContent+=' · กด "แก้ต่อ" เพื่อแก้ตารางนี้';
+  ['dl','rerun','clearMan','save'].forEach(id=>$(id).classList.toggle('hide',vo||(off&&id!=='save')));
+  if(S.asIs&&!vo&&!off){['rerun','clearMan'].forEach(id=>$(id).classList.add('hide'))}$('backEdit').classList.toggle('hide',off);
+}
+let dlNS={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}};
+async function download(){
+  const t=$('dlmsg');
+  if(!dlNS){t.textContent='ดาวน์โหลดได้เมื่อเปิดหน้านี้ใน claude.ai';return}
+  try{
+    t.textContent='กำลังสร้างไฟล์…';
+    const out=ENG.writeSheet(S.xml,S.L,S.P,S.res.g,S.nd,S.dow1);
+    const z=S.zip;const orig=S.xml;
+    const stx=await z.file('xl/styles.xml').async('string');
+    const rs=S.P.map(p=>p.row);const rng=ENG.colLet(S.L.c1)+Math.min(...rs)+':'+ENG.colLet(S.L.c1+S.nd-1)+Math.max(...rs);
+    const mv=[];S.P.forEach((p,i)=>{for(let d=1;d<=S.nd;d++)if(/^off$/i.test(S.res.g[i][d])&&p.offDow>=0&&(S.dow1+d-1)%7!==p.offDow)mv.push(ENG.colLet(S.L.c1+d-1)+p.row)});
+    const so=styleOff(out,stx,rng,mv);z.file(S.sheet.path,so.sheetXml);z.file('xl/styles.xml',so.stylesXml);
+    const wbx=await z.file('xl/workbook.xml').async('string');
+    const wb2=/fullCalcOnLoad/.test(wbx)?wbx:wbx.replace(/<calcPr([^>]*?)\/>/,'<calcPr$1 fullCalcOnLoad="1"/>');
+    z.file('xl/workbook.xml',wb2);
+    const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'});
+    z.file(S.sheet.path,orig);z.file('xl/workbook.xml',wbx);z.file('xl/styles.xml',stx);
+    const name=S.fileName.replace(/\.xlsx$/i,'')+`_จัดกะ_${MON[S.m]}${String(S.y).slice(2)}.xlsx`;
+    await dlNS.save({filename:name,data:blob});t.textContent='บันทึกแล้ว: '+name;
+  }catch(e){t.textContent=e&&e.code==='declined'?'ยกเลิกการดาวน์โหลด':'ดาวน์โหลดไม่สำเร็จ: '+(e&&e.message||e)}
+}
+$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+const dz=$('drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');loadFile(e.dataTransfer.files[0])});
+$('sheet').addEventListener('change',onSheet);
+$('month').addEventListener('change',()=>refresh(true));$('year').addEventListener('change',()=>refresh(true));
+$('kw').addEventListener('change',()=>refresh(false));
+$('offMode').addEventListener('change',()=>{setOffHint();store.set('offMode',$('offMode').value)});$('run').addEventListener('click',run);$('dl').addEventListener('click',download);
+if(window.claude&&claude.use)claude.use('downloads').then(ns=>{if(ns)dlNS=ns}).catch(()=>{});
+
+const day0Of=p=>p.day0||(p.tail&&p.tail.length?p.tail[p.tail.length-1]:'')||'';
+const isMvS=(i,d)=>/^off$/i.test(S.res.g[i][d])&&S.P[i].offDow>=0&&(S.dow1+d-1)%7!==S.P[i].offDow;
+async function exportRoster(){
+  const t=$('exmsg');
+  if(!dlNS){t.textContent='ดาวน์โหลดได้เมื่อเปิดหน้านี้ใน claude.ai · ใช้ปุ่มคัดลอกตารางแทนได้';return}
+  try{t.textContent='กำลังสร้างไฟล์…';
+    const scope=S.asIs?'ทุกตำแหน่ง':(((S.viewOnly||S.offline)?S.kwView:$('kw').value)||'Picker');
+    const blob=await buildExport({P:S.P,g:S.res.g,nd:S.nd,dow1:S.dow1,holidays:S.ctx.H,isMv:isMvS,groupOf:i=>grpOf(S.P[i]),shiftDesc:SHIFT,title:`ตารางกะ O2O ${scope} · ${MTH[S.m]} ${S.y}`,sheetName:`${MON[S.m]}${String(S.y).slice(2)}`});
+    const name=`ตารางกะ_${scope}_${MON[S.m]}${String(S.y).slice(2)}.xlsx`;
+    await dlNS.save({filename:name,data:blob});t.textContent='บันทึกแล้ว: '+name;
+  }catch(e){t.textContent=e&&e.code==='declined'?'ยกเลิกการดาวน์โหลด':'Export ไม่สำเร็จ: '+(e&&e.message||e)}
+}
+async function copyRoster(){
+  const DEN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const head=['ลำดับ','รหัส','ชื่อ-สกุล','ชื่อเล่น','ตำแหน่ง','หยุดประจำ','สิ้นเดือนก่อน'];for(let d=1;d<=S.nd;d++)head.push(String(d));
+  const lines=[head.join('\t')];
+  S.P.forEach((p,i)=>{const a=[i+1,p.code,p.name,p.nick,p.pos,p.offDow>=0?DEN[p.offDow]:'',day0Of(p)];for(let d=1;d<=S.nd;d++)a.push(S.res.g[i][d]||'');lines.push(a.join('\t'))});
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('exmsg').textContent='คัดลอกแล้ว วางใน Excel หรือ Google Sheets ได้เลย (สีไม่ติดไปด้วย)'}
+  catch(e){$('exmsg').textContent='คัดลอกไม่ได้ในเบราว์เซอร์นี้ ใช้ปุ่ม Export แทน'}
+}
+$('ex').addEventListener('click',exportRoster);$('cp').addEventListener('click',copyRoster);
+
+const pop=$('pop');let popAt=null;
+function openPop(td){const i=+td.dataset.i,d=+td.dataset.d;popAt={i,d,td};
+  pop.querySelectorAll('.xtra').forEach(b=>b.remove());
+  if(S.asIs){const base=['01','07','31'];const codes=[...new Set(S.res.g.flatMap(a=>a.slice(1,S.nd+1)).filter(v=>ENG.isShift(v)&&!base.includes(v)))].sort();const box=pop.querySelector('.popb');const clr=box.querySelector('.clr');codes.forEach(c=>{const b=document.createElement('button');b.dataset.v=c;b.className='vsh xtra';b.textContent=c;box.insertBefore(b,clr)})}
+  pop.querySelectorAll('button[data-v]').forEach(b=>{const v=b.dataset.v;if(ENG.isShift(v))b.title='กะ '+v+' '+sdesc(v)});
+  const p=S.P[i];const isH=S.ctx.H.has(d);$('popT').textContent=`${p.label} · วันที่ ${d}${isH?' · วัน CDO ห้าม OFF':''}`;pop.querySelector('button[data-v="OFF"]').disabled=isH;pop.classList.remove('hide');
+  const r=td.getBoundingClientRect();const pw=pop.offsetWidth,ph=pop.offsetHeight;
+  let x=r.left+window.scrollX+r.width/2-pw/2,y=r.bottom+window.scrollY+6;
+  x=Math.max(8+window.scrollX,Math.min(x,window.scrollX+document.documentElement.clientWidth-pw-8));
+  if(r.bottom+ph+12>window.innerHeight&&r.top>ph+12)y=r.top+window.scrollY-ph-6;
+  pop.style.left=x+'px';pop.style.top=y+'px';const b=pop.querySelector('button');if(b)b.focus();}
+function closePop(){pop.classList.add('hide');popAt=null}
+function recheck(){const {ctx,P}=S;const g=S.res.g;
+  const rest=P.map((p,i)=>{const o={};for(let d=1;d<=S.nd;d++){const v=g[i][d];if(v&&!ENG.isShift(v))o[d]=v}return o});
+  S.res.ev=ENG.evaluate(ctx,rest,g);S.res.law=P.map((p,i)=>i).filter(i=>!ENG.lawOK(ctx,i,rest[i]));render()}
+function applyEdit(v){if(!popAt)return;const {i,d}=popAt;const p=S.P[i];
+  if(v==='__clear'){if(S.manual[p.code])delete S.manual[p.code][d]}
+  else{(S.manual[p.code]=S.manual[p.code]||{})[d]=v;S.res.g[i][d]=v}
+  S.dirty=true;closePop();recheck();autoSave();const td=document.querySelector(`#ros td[data-i="${i}"][data-d="${d}"]`);if(td)td.focus()}
+$('ros').addEventListener('click',e=>{if(S.viewOnly){if(e.target.closest('td[data-d]'))viewNotice();return}const td=e.target.closest('td[data-d]');if(td){e.stopPropagation();openPop(td)}});
+$('ros').addEventListener('keydown',e=>{if(S.viewOnly){if(e.key==='Enter'||e.key===' '){e.preventDefault();viewNotice()}return}const td=e.target.closest('td[data-d]');if(td&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPop(td)}});
+pop.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-v]');if(b)applyEdit(b.dataset.v)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popAt){const td=popAt.td;closePop();td.focus()}});
+document.addEventListener('click',()=>{if(popAt)closePop()});
+$('rerun').addEventListener('click',()=>{S.keepSave=true;run()});
+$('clearMan').addEventListener('click',()=>{S.manual={};run()});
+
+const curKey=()=>({sheet:S.sheet?S.sheet.name:'',m:+$('month').value,y:+$('year').value,kw:$('kw').value.trim()});
+const sameKey=(e,k)=>e.sheet===k.sheet&&e.m===k.m&&e.y===k.y&&(e.kw||'').toLowerCase()===k.kw.toLowerCase();
+const fmtT=t=>{const d=new Date(t);return d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
+const idx=()=>store.get('saves',[]);
+function latestFor(k){return idx().find(e=>sameKey(e,k))}
+function showSaved(){const e=S.sheet&&latestFor(curKey());const b=$('savedBar');
+  if(e){b.classList.remove('hide');$('savedTxt').textContent=`มีตารางที่บันทึกไว้ของชีทและเดือนนี้ · ล่าสุด ${fmtT(e.at)} · แก้เอง ${e.man} ช่อง`;$('openSaved').dataset.id=e.id}
+  else b.classList.add('hide')}
+function saveStatus(){const t=$('saveMsg');if(!t)return;const unsaved=!S.saveId&&S.res;t.textContent=S.viewOnly?'':unsaved?'ยังไม่ได้บันทึก · กด "บันทึก" ครั้งแรก หลังจากนั้นแก้แล้วระบบบันทึกให้อัตโนมัติ':S.dirty?'กำลังบันทึก…':(S.savedAt?'บันทึกอัตโนมัติแล้ว · '+fmtT(S.savedAt):'');t.className='hint'+(unsaved?' bad':'');$('saveNew').classList.toggle('hide',S.viewOnly||!S.saveId)}
+function buildPayload(){
+  const P=S.P.map(p=>({code:p.code,name:p.name,nick:p.nick,label:p.label,pos:p.pos,thai:p.thai,offDow:p.offDow,day0:day0Of(p),alt:!!p.alt}));
+  const payload={v:1,sheet:S.sheet.name,m:S.m,y:S.y,kw:(S.asIs?'ทุกตำแหน่ง':S.offline?(S.kwView||''):$('kw').value.trim()),asIs:!!S.asIs,nd:S.nd,dow1:S.dow1,hol:[...S.ctx.H],prm:S.ctx.prm,P,grid:S.res.g.map(a=>a.slice(0,S.nd+1)),manual:S.manual,file:S.fileName};
+  const man=Object.values(S.manual).reduce((s,o)=>s+Object.keys(o).length,0);return {payload,man,n:P.length}}
+function writeSave(id,isNew){const {payload,man,n}=buildPayload();store.set('save.'+id,payload);
+  if(!store.get('save.'+id,null)){$('saveMsg').textContent='บันทึกไม่ได้ในเบราว์เซอร์นี้ ให้ดาวน์โหลดไฟล์เก็บไว้แทน';return false}
+  const now=Date.now();let list=idx().filter(e=>String(e.id)!==String(id));
+  list.unshift({id:String(id),at:now,sheet:payload.sheet,m:S.m,y:S.y,kw:payload.kw,n,man,file:S.fileName});
+  while(list.length>40){const old=list.pop();try{localStorage.removeItem('ocs.save.'+old.id)}catch(e){}}
+  store.set('saves',list);S.saveId=String(id);S.savedAt=now;S.dirty=false;saveStatus();showSaved();renderHist();return true}
+function saveNow(){if(!S.res||S.viewOnly)return;const ex=S.saveId&&idx().some(e=>String(e.id)===S.saveId);writeSave(ex?S.saveId:String(Date.now()),!ex)}
+function saveAsNew(){if(!S.res||S.viewOnly)return;writeSave(String(Date.now()),true)}
+let autoT=null;function autoSave(){if(!S.saveId||S.viewOnly||!idx().some(e=>String(e.id)===S.saveId))return;clearTimeout(autoT);autoT=setTimeout(()=>writeSave(S.saveId,false),400)}
+function loadPayload(id){return store.get('save.'+id,null)}
+function viewSave(id,opt){const sv=loadPayload(id);if(!sv)return;
+  const P=sv.P.map(p=>Object.assign({fixed:{},sheetOff:{},orig:{},tail:null},p));
+  const g=sv.grid.map(a=>a.slice());const ctx=ENG.makeCtx(P,sv.nd,sv.dow1,sv.hol,sv.prm);
+  const rest=P.map((p,i)=>{const o={};for(let d=1;d<=sv.nd;d++){const v=g[i][d];if(v&&!ENG.isShift(v))o[d]=v}return o});
+  const res={g,ev:ENG.evaluate(ctx,rest,g),law:P.map((p,i)=>i).filter(i=>!ENG.lawOK(ctx,i,rest[i])),moves:[],holCdo:{},comp:[],holMoved:[],stillHol:[]};
+  ctx.H.forEach(h=>res.holCdo[h]=P.map((_,i)=>i).filter(i=>g[i][h]==='CDO'));
+  Object.assign(S,{P,res,ctx,m:sv.m,y:sv.y,nd:sv.nd,dow1:sv.dow1,hasPrev:true,manual:JSON.parse(JSON.stringify(sv.manual||{})),viewOnly:true,viewInfo:sv,viewAt:+id,dirty:false,kwView:sv.kw,asIs:!!sv.asIs,offline:false,savedAt:(idx().find(e=>String(e.id)===String(id))||{}).at||+id,saveId:String(id)});
+  render();$('out').classList.remove('hide');if(!(opt&&opt.noScroll))$('out').scrollIntoView({behavior:'auto'});renderMonths()}
+function editSave(id){const sv=loadPayload(id);if(!sv)return;
+  const si=S.book?S.book.sheets.findIndex(s=>s.name===sv.sheet):-1;if(si<0){editOffline(id);return}
+  $('sheet').value=si;onSheet().then(()=>{$('month').value=sv.m;$('year').value=sv.y;$('kw').value=sv.kw;refresh(false).then(()=>{
+    S.manual=JSON.parse(JSON.stringify(sv.manual||{}));S.manualKey=`${sv.sheet}|${sv.m}|${sv.y}`;
+    const grid={};sv.P.forEach((p,i)=>grid[p.code]=sv.grid[i].slice(1));S.restore={grid,at:+id};run()})})}
+function alertMsg(t){$('histMsg').textContent=t}
+function delSave(id){try{localStorage.removeItem('ocs.save.'+id)}catch(e){}store.set('saves',idx().filter(e=>e.id!==id));renderHist();showSaved()}
+function renderHist(){renderMonths();const list=idx();const box=$('hist');
+  if(!list.length){box.innerHTML='<p class="hint">ยังไม่มีตารางที่บันทึกในเครื่องนี้</p>';return}
+  box.innerHTML='<div class="scroll"><table class="hist"><tr><th>เดือน</th><th>ชีท</th><th>บันทึกเมื่อ</th><th>คน</th><th>แก้เอง</th><th></th></tr>'+list.map(e=>`<tr><td>${esc(MTH[e.m])} ${e.y}</td><td>${esc(e.sheet)}${e.kw?' · '+esc(e.kw):''}</td><td>${esc(fmtT(e.at))}</td><td>${e.n}</td><td>${e.man}</td><td class="acts"><button class="btn ghost sm" data-act="view" data-id="${e.id}">ดู</button><button class="btn ghost sm" data-act="edit" data-id="${e.id}">แก้ต่อ</button><button class="btn ghost sm" data-act="del" data-id="${e.id}">ลบ</button></td></tr>`).join('')+'</table></div>'}
+$('hist').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=b.dataset.id;
+  if(b.dataset.act==='view')viewSave(id);else if(b.dataset.act==='edit')editSave(id);
+  else if(b.dataset.act==='del'){if(b.dataset.sure){delSave(id)}else{b.dataset.sure='1';b.textContent='ยืนยันลบ';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='ลบ'}},3000)}}});
+$('save').addEventListener('click',saveNow);
+$('openSaved').addEventListener('click',e=>editSave(e.target.dataset.id));
+$('backEdit').addEventListener('click',()=>{const id=String(S.viewAt);editSave(id)});
+renderHist();
+{const l=monthGroups();if(l.length)viewSave(l[0].latest.id,{noScroll:true})}
+window.addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
+
+function holWarn(){const e=$('holWarn');if(!e)return;e.classList.toggle('hide',!!$('hol').value.trim())}
+$('hol').addEventListener('input',holWarn);
+
+function viewNotice(){const b=$('viewBar');b.classList.remove('hide');b.scrollIntoView({behavior:'smooth',block:'center'});b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}
+function setOpen(k,op){const tr=$('cov').querySelector(`tr.tot[data-k="${CSS.escape(k)}"]`);if(!tr)return;const b=tr.querySelector('.tg');b.textContent=op?'▾':'▸';b.setAttribute('aria-expanded',op);
+  $('cov').querySelectorAll(`tr.sub[data-p="${CSS.escape(k)}"]`).forEach(r=>r.classList.toggle('hide',!op));
+}
+$('cov').addEventListener('click',e=>{const tr=e.target.closest('tr.tot[data-k]');
+  if(tr){const k=tr.dataset.k;setOpen(k,tr.querySelector('.tg').getAttribute('aria-expanded')!=='true');return}
+  $('exmsg').textContent='ตารางนี้เป็นยอดสรุป แก้ไม่ได้ · แก้กะได้ที่ "ตารางกะทั้งเดือน" ด้านล่าง'});
+$('expAll').addEventListener('click',()=>$('cov').querySelectorAll('tr.tot[data-k]').forEach(t=>setOpen(t.dataset.k,true)));
+$('colAll').addEventListener('click',()=>$('cov').querySelectorAll('tr.tot[data-k]').forEach(t=>setOpen(t.dataset.k,false)));
+
+function editOffline(id){viewSave(id);const sv=S.viewInfo;
+  Object.assign(S,{viewOnly:false,offline:true,sheet:{name:sv.sheet},fileName:sv.file||'OCS.xlsx',manualKey:`${sv.sheet}|${sv.m}|${sv.y}`,dirty:false,saveId:String(id)});
+  render()}
+
+async function useAsIs(){
+  $('asis').disabled=true;setStatus('กำลังดึงตารางในชีท…');
+  try{
+    const prm={};['night','s07','thai07','mornCrit','cdo','maxRun'].forEach(k=>{prm[k]=Math.max(0,parseInt($(k).value)||0)});prm.offMode='sheet';prm.autoCdo=false;prm.cdoOver=0;
+    const m=+$('month').value,y=+$('year').value;
+    const L=ENG.layout(S.vals,'');const nd=Math.min(new Date(y,m+1,0).getDate(),L.cols);const dow1=(new Date(y,m,1).getDay()+6)%7;
+    const hol=$('hol').value.split(/[^\d]+/).filter(Boolean).map(Number);
+    S.L=L;const tails=await prevTails(nd);
+    const P=ENG.people(S.vals,L,nd,tails);
+    const mk=`${S.sheet.name}|${m}|${y}|asis`;if(S.manualKey!==mk){S.manual={};S.manualKey=mk}
+    const g=P.map(p=>{const a=[p.day0||''];for(let d=1;d<=nd;d++){const mm=S.manual[p.code];a[d]=(mm&&mm[d]!=null)?mm[d]:(p.orig[d]||'')}return a});
+    const ctx=ENG.makeCtx(P,nd,dow1,hol,prm);
+    const rest=P.map((p,i)=>{const o={};for(let d=1;d<=nd;d++){const v=g[i][d];if(v&&!ENG.isShift(v))o[d]=v}return o});
+    const res={g,ev:ENG.evaluate(ctx,rest,g),law:P.map((p,i)=>i).filter(i=>!ENG.lawOK(ctx,i,rest[i])),moves:[],holCdo:{},comp:[],holMoved:[],stillHol:[],extra:{}};
+    ctx.H.forEach(h=>res.holCdo[h]=P.map((_,i)=>i).filter(i=>g[i][h]==='CDO'));
+    Object.assign(S,{P,res,ctx,m,y,nd,dow1,hol,hasPrev:!!tails,asIs:true,viewOnly:false,offline:false,dirty:false,savedAt:null,saveId:null});
+    render();setStatus('ดึงตารางในชีทแล้ว (ไม่ได้จัดใหม่)');$('out').classList.remove('hide');$('out').scrollIntoView({behavior:'auto'});
+  }catch(e){setStatus('ดึงตารางไม่สำเร็จ: '+e.message)}
+  $('asis').disabled=false;
+}
+$('asis').addEventListener('click',useAsIs);
+
+function grpOf(p){const t=(p.pos||'').toLowerCase();return /section|manager/.test(t)?'Section':/supervisor|supv/.test(t)?'Supv.':/admin|customer service|\bcs\b/.test(t)?'Admin':/picker/.test(t)?'Picker':/loader/.test(t)?'Loader':'อื่นๆ'}
+
+function monthGroups(){const map=new Map();
+  for(const e of idx()){const k=`${e.y}|${e.m}|${e.sheet}|${e.kw||''}`;if(!map.has(k))map.set(k,{latest:e,n:0});map.get(k).n++}
+  return [...map.values()].sort((a,b)=>(b.latest.y-a.latest.y)||(b.latest.m-a.latest.m)||(b.latest.at-a.latest.at))}
+function renderMonths(){const box=$('months');if(!box)return;const gs=monthGroups();
+  if(!gs.length){box.innerHTML='<p class="hint" style="margin:0">ยังไม่มีตารางกะที่บันทึกไว้ · อัปโหลดไฟล์ด้านล่าง จัดกะ แล้วกด "บันทึก" ตารางจะมาแสดงตรงนี้</p>';return}
+  const cur=String(S.saveId||'');const L=idx();const keyOf=x=>`${x.y}|${x.m}|${x.sheet}|${x.kw||''}`;
+  box.innerHTML=gs.map(({latest:e,n})=>{const k=keyOf(e);const vers=L.filter(x=>keyOf(x)===k);const on=vers.some(x=>String(x.id)===cur);const open=S.openVers===k;
+    const vl=open?`<ul class="vers">${vers.map((x,j)=>`<li class="${String(x.id)===cur?'cur':''}"><span>${j===0?'ล่าสุด · ':''}${esc(fmtT(x.at))} · แก้เอง ${x.man}</span><span class="row"><button class="btn ghost sm" data-mact="view" data-id="${x.id}">ดู</button><button class="btn ghost sm" data-mact="edit" data-id="${x.id}">แก้ไข</button><button class="btn ghost sm del" data-mact="del" data-id="${x.id}">ลบ</button></span></li>`).join('')}</ul>`:'';
+    return `<div class="mcard${on?' on':''}"><h3>${esc(MTH[e.m])} ${e.y}</h3><div class="hint">ชีท ${esc(e.sheet)} · ${esc(e.kw||'Picker')} · ${e.n} คน</div><div class="hint">บันทึกล่าสุด ${esc(fmtT(e.at))}</div><div class="row" style="margin-top:10px"><button class="btn sm" data-mact="view" data-id="${e.id}">ดู</button><button class="btn ghost sm" data-mact="edit" data-id="${e.id}">แก้ไข</button><button class="btn ghost sm" data-mact="vers" data-k="${esc(k)}" aria-expanded="${open}">${n} เวอร์ชัน ${open?'▴':'▾'}</button></div>${vl}</div>`}).join('')}
+$('months').addEventListener('click',e=>{const b=e.target.closest('button[data-mact]');if(!b)return;const a=b.dataset.mact,id=b.dataset.id;
+  if(a==='view')viewSave(id);else if(a==='edit')editSave(id);
+  else if(a==='vers'){S.openVers=S.openVers===b.dataset.k?null:b.dataset.k;renderMonths()}
+  else if(a==='del'){if(b.dataset.sure){delSave(id);if(S.saveId===String(id)){S.saveId=null;saveStatus()}}else{b.dataset.sure='1';b.textContent='ยืนยันลบ';b.classList.add('warn');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='ลบ';b.classList.remove('warn')}},3000)}}});
+$('saveNew').addEventListener('click',saveAsNew);
+}</script></body></html>
