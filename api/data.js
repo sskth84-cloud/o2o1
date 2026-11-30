@@ -2,6 +2,7 @@ const Redis = require('ioredis');
 const KEY = 'o2o-data';
 const CHUNK = 250000; // ตัวอักษรต่อชิ้น (กันเกินขีดจำกัดขนาดคำสั่งของ Redis ฟรี)
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const SID = /^\d{6,16}$/;
 
 async function setBig(r, key, val) {
   const parts = [];
@@ -152,6 +153,33 @@ module.exports = async (req, res) => {
         }
         return res.status(200).json({ ok: true, updatedAt, days: saved, skipped });
       }
+      if (q.k === 'shift') {
+        // ตารางกะ Picker: รายการเวอร์ชัน (o2o-s:idx) + ตารางแต่ละเวอร์ชัน (o2o-s:<id>) เก็บล่าสุด 60 เวอร์ชัน
+        let list = [];
+        try { list = JSON.parse(await r.get('o2o-s:idx') || '[]'); } catch (e) { list = []; }
+        if (b.check === true) return res.status(200).json({ ok: true });
+        if (b.del != null) {
+          const id = String(b.del);
+          if (!SID.test(id)) return res.status(400).json({ error: 'รหัสเวอร์ชันไม่ถูกต้อง' });
+          await delBig(r, 'o2o-s:' + id);
+          list = list.filter((e) => String(e.id) !== id);
+          await r.set('o2o-s:idx', JSON.stringify(list));
+          return res.status(200).json({ ok: true, updatedAt, list });
+        }
+        const p = b.put || {};
+        const e = p.entry || {};
+        const id = String(e.id || '');
+        if (!SID.test(id) || !p.payload || typeof p.payload !== 'object' || !Array.isArray(p.payload.grid)) {
+          return res.status(400).json({ error: 'ไม่พบข้อมูลตารางกะ' });
+        }
+        const en = { id, at: Number(e.at) || Date.now(), sheet: String(e.sheet || '').slice(0, 60), m: Number(e.m) || 0, y: Number(e.y) || 0, kw: String(e.kw || '').slice(0, 60), n: Number(e.n) || 0, man: Number(e.man) || 0, file: String(e.file || '').slice(0, 120) };
+        await setBig(r, 'o2o-s:' + id, JSON.stringify(p.payload));
+        list = [en].concat(list.filter((x) => String(x.id) !== id));
+        for (const old of list.slice(60)) await delBig(r, 'o2o-s:' + old.id);
+        list = list.slice(0, 60);
+        await r.set('o2o-s:idx', JSON.stringify(list));
+        return res.status(200).json({ ok: true, updatedAt, list });
+      }
       if (!b.sheets || typeof b.sheets !== 'object') {
         return res.status(400).json({ error: 'ไม่พบข้อมูลชีต' });
       }
@@ -192,6 +220,18 @@ module.exports = async (req, res) => {
         if (m) metas.push(JSON.parse(m));
       }
       return res.status(200).json({ days: metas });
+    }
+    if (q.k === 'shift') {
+      if (q.id) {
+        if (!SID.test(String(q.id))) return res.status(400).json({ error: 'รหัสเวอร์ชันไม่ถูกต้อง' });
+        const v = await getBig(r, 'o2o-s:' + q.id);
+        if (!v) return res.status(404).json({ error: 'ไม่พบตารางกะนี้' });
+        res.setHeader('Content-Type', 'application/json');
+        return res.status(200).send(v);
+      }
+      let list = [];
+      try { list = JSON.parse(await r.get('o2o-s:idx') || '[]'); } catch (e) { list = []; }
+      return res.status(200).json({ list });
     }
     const v = await getBig(r, KEY);
     if (!v) return res.status(404).json({ error: 'ยังไม่มีข้อมูลที่อัปโหลด' });
