@@ -94,7 +94,7 @@ module.exports = async (req, res) => {
         if (b.replace === true) cur = {};
         for (const d of Object.keys(b.days)) {
           if (!DATE.test(d) || !Array.isArray(b.days[d])) continue;
-          const nw = b.days[d].slice(0, 500).map(a => Array.isArray(a) ? a.slice(0, 10) : []);
+          const nw = b.days[d].slice(0, 500).map(a => Array.isArray(a) ? a.slice(0, 12) : []);
           cur[d] = nw;
         }
         const keep = Object.keys(cur).sort().slice(-62), out = {};
