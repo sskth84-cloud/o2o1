@@ -153,6 +153,22 @@ module.exports = async (req, res) => {
         }
         return res.status(200).json({ ok: true, updatedAt, days: saved, skipped });
       }
+      if (q.k === 'load') {
+        // Loading result (iWMS): สรุปต่อวันจัดส่ง ต่อ Loader = [ชื่อ, จำนวนออเดอร์, เวลาแรก, เวลาสุดท้าย] เก็บ 62 วัน
+        let cur = {};
+        try { const v = await getBig(r, 'o2o-l'); if (v) cur = JSON.parse(v).days || {}; } catch (e) { cur = {}; }
+        if (!b.days || typeof b.days !== 'object') return res.status(400).json({ error: 'ไม่พบข้อมูล Loading' });
+        for (const k of Object.keys(b.days)) {
+          if (!DATE.test(k) || !b.days[k] || typeof b.days[k] !== 'object') continue;
+          const m = {};
+          for (const id of Object.keys(b.days[k]).slice(0, 500)) { const a = b.days[k][id]; if (Array.isArray(a)) m[String(id).slice(0, 20)] = a.slice(0, 4); }
+          cur[k] = m;
+        }
+        const keep = Object.keys(cur).sort().slice(-62), out = {};
+        keep.forEach((k) => { out[k] = cur[k]; });
+        await setBig(r, 'o2o-l', JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), days: out }));
+        return res.status(200).json({ ok: true, updatedAt, n: keep.length });
+      }
       if (q.k === 'oj') {
         // Order Journey: ข้อมูลชุดเดียว อัปใหม่ = แทนที่ทั้งหมด
         if (b.clear === true) { await delBig(r, 'o2o-j'); return res.status(200).json({ ok: true, updatedAt }); }
@@ -227,6 +243,12 @@ module.exports = async (req, res) => {
         if (m) metas.push(JSON.parse(m));
       }
       return res.status(200).json({ days: metas });
+    }
+    if (q.k === 'load') {
+      const v = await getBig(r, 'o2o-l');
+      if (!v) return res.status(404).json({ error: 'ยังไม่มีข้อมูล Loading' });
+      res.setHeader('Content-Type', 'application/json');
+      return res.status(200).send(v);
     }
     if (q.k === 'oj') {
       const v = await getBig(r, 'o2o-j');
