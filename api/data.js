@@ -169,6 +169,12 @@ module.exports = async (req, res) => {
         await setBig(r, 'o2o-l', JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), days: out }));
         return res.status(200).json({ ok: true, updatedAt, n: keep.length });
       }
+      if (q.k === 'tpin') {
+        // ลำดับ Trip ที่กำหนดเอง (Monitor by Trip) ใช้ร่วมกันทุกเครื่อง
+        const v = String(b.v || '').slice(0, 500);
+        await r.set('o2o-tp', JSON.stringify({ v, updatedAt }));
+        return res.status(200).json({ ok: true, v, updatedAt });
+      }
       if (q.k === 'oj') {
         // Order Journey: ข้อมูลชุดเดียว อัปใหม่ = แทนที่ทั้งหมด
         if (b.clear === true) { await delBig(r, 'o2o-j'); return res.status(200).json({ ok: true, updatedAt }); }
@@ -249,6 +255,11 @@ module.exports = async (req, res) => {
       if (!v) return res.status(404).json({ error: 'ยังไม่มีข้อมูล Loading' });
       res.setHeader('Content-Type', 'application/json');
       return res.status(200).send(v);
+    }
+    if (q.k === 'tpin') {
+      const v = await r.get('o2o-tp');
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json(v ? JSON.parse(v) : { v: '', updatedAt: null });
     }
     if (q.k === 'oj') {
       const v = await getBig(r, 'o2o-j');
