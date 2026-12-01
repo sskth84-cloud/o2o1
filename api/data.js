@@ -179,8 +179,18 @@ module.exports = async (req, res) => {
       if (q.k === 'ptk') {
         // สถานะงานจัดรายออเดอร์จาก pick-task (ชุดล่าสุดชุดเดียว)
         if (!b.m || typeof b.m !== 'object') return res.status(400).json({ error: 'ไม่พบข้อมูล pick-task' });
-        await setBig(r, 'o2o-pt', JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), m: b.m }));
+        await setBig(r, 'o2o-pt', JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), m: b.m, fit: b.fit && typeof b.fit === 'object' ? b.fit : null }));
         return res.status(200).json({ ok: true, updatedAt, n: Object.keys(b.m).length });
+      }
+      if (q.k === 'odsz') {
+        // ขนาดออเดอร์จาก OrderDetailExport: { order: [บรรทัด, MU, จำนวนแผนก] } รวมกับของเดิม เก็บล่าสุด 8000 ออเดอร์
+        if (!b.m || typeof b.m !== 'object') return res.status(400).json({ error: 'ไม่พบข้อมูลขนาดออเดอร์' });
+        let cur = {};
+        try { const v = await getBig(r, 'o2o-z'); if (v) cur = JSON.parse(v).m || {}; } catch (e) { cur = {}; }
+        Object.keys(b.m).forEach((k) => { delete cur[k]; cur[k] = b.m[k]; });
+        const ks = Object.keys(cur); if (ks.length > 8000) ks.slice(0, ks.length - 8000).forEach((k) => { delete cur[k]; });
+        await setBig(r, 'o2o-z', JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), m: cur }));
+        return res.status(200).json({ ok: true, updatedAt, n: Object.keys(cur).length });
       }
       if (q.k === 'tpin') {
         // ลำดับ Trip ที่กำหนดเอง (Monitor by Trip) ใช้ร่วมกันทุกเครื่อง
@@ -276,6 +286,13 @@ module.exports = async (req, res) => {
     }
     if (q.k === 'ptk') {
       const v = await getBig(r, 'o2o-pt');
+      res.setHeader('Cache-Control', 'no-store');
+      if (!v) return res.status(200).json({ m: null, updatedAt: null });
+      res.setHeader('Content-Type', 'application/json');
+      return res.status(200).send(v);
+    }
+    if (q.k === 'odsz') {
+      const v = await getBig(r, 'o2o-z');
       res.setHeader('Cache-Control', 'no-store');
       if (!v) return res.status(200).json({ m: null, updatedAt: null });
       res.setHeader('Content-Type', 'application/json');
