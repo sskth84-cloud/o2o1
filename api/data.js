@@ -153,6 +153,13 @@ module.exports = async (req, res) => {
         }
         return res.status(200).json({ ok: true, updatedAt, days: saved, skipped });
       }
+      if (q.k === 'oj') {
+        // Order Journey: ข้อมูลชุดเดียว อัปใหม่ = แทนที่ทั้งหมด
+        if (b.clear === true) { await delBig(r, 'o2o-j'); return res.status(200).json({ ok: true, updatedAt }); }
+        if (!b.data || typeof b.data !== 'object' || !b.data.o) return res.status(400).json({ error: 'ไม่พบข้อมูล Order Journey' });
+        const parts = await setBig(r, 'o2o-j', JSON.stringify({ updatedAt, data: b.data }));
+        return res.status(200).json({ ok: true, updatedAt, parts });
+      }
       if (q.k === 'shift') {
         // ตารางกะ Picker: รายการเวอร์ชัน (o2o-s:idx) + ตารางแต่ละเวอร์ชัน (o2o-s:<id>) เก็บล่าสุด 60 เวอร์ชัน
         let list = [];
@@ -220,6 +227,12 @@ module.exports = async (req, res) => {
         if (m) metas.push(JSON.parse(m));
       }
       return res.status(200).json({ days: metas });
+    }
+    if (q.k === 'oj') {
+      const v = await getBig(r, 'o2o-j');
+      if (!v) return res.status(404).json({ error: 'ยังไม่มีข้อมูล Order Journey' });
+      res.setHeader('Content-Type', 'application/json');
+      return res.status(200).send(v);
     }
     if (q.k === 'shift') {
       if (q.id) {
