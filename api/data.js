@@ -169,6 +169,13 @@ module.exports = async (req, res) => {
         await setBig(r, 'o2o-l', JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), days: out }));
         return res.status(200).json({ ok: true, updatedAt, n: keep.length });
       }
+      if (q.k === 'vip') {
+        // รายชื่อลูกค้า VIP + ข้อความกำกับ ใช้ร่วมกันทุกเครื่อง
+        if (!Array.isArray(b.list)) return res.status(400).json({ error: 'ไม่พบรายชื่อ' });
+        const list = b.list.slice(0, 500).map((x) => ({ k: String((x && x.k) || '').slice(0, 120), n: String((x && x.n) || '').slice(0, 200) })).filter((x) => x.k);
+        await r.set('o2o-vip', JSON.stringify({ list, updatedAt }));
+        return res.status(200).json({ ok: true, updatedAt, n: list.length });
+      }
       if (q.k === 'tpin') {
         // ลำดับ Trip ที่กำหนดเอง (Monitor by Trip) ใช้ร่วมกันทุกเครื่อง
         const v = String(b.v || '').slice(0, 500);
@@ -255,6 +262,11 @@ module.exports = async (req, res) => {
       if (!v) return res.status(404).json({ error: 'ยังไม่มีข้อมูล Loading' });
       res.setHeader('Content-Type', 'application/json');
       return res.status(200).send(v);
+    }
+    if (q.k === 'vip') {
+      const v = await r.get('o2o-vip');
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json(v ? JSON.parse(v) : { list: [], updatedAt: null });
     }
     if (q.k === 'tpin') {
       const v = await r.get('o2o-tp');
