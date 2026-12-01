@@ -176,6 +176,12 @@ module.exports = async (req, res) => {
         await r.set('o2o-vip', JSON.stringify({ list, updatedAt }));
         return res.status(200).json({ ok: true, updatedAt, n: list.length });
       }
+      if (q.k === 'ptk') {
+        // สถานะงานจัดรายออเดอร์จาก pick-task (ชุดล่าสุดชุดเดียว)
+        if (!b.m || typeof b.m !== 'object') return res.status(400).json({ error: 'ไม่พบข้อมูล pick-task' });
+        await setBig(r, 'o2o-pt', JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), m: b.m }));
+        return res.status(200).json({ ok: true, updatedAt, n: Object.keys(b.m).length });
+      }
       if (q.k === 'tpin') {
         // ลำดับ Trip ที่กำหนดเอง (Monitor by Trip) ใช้ร่วมกันทุกเครื่อง
         const v = String(b.v || '').slice(0, 500);
@@ -267,6 +273,13 @@ module.exports = async (req, res) => {
       const v = await r.get('o2o-vip');
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json(v ? JSON.parse(v) : { list: [], updatedAt: null });
+    }
+    if (q.k === 'ptk') {
+      const v = await getBig(r, 'o2o-pt');
+      res.setHeader('Cache-Control', 'no-store');
+      if (!v) return res.status(200).json({ m: null, updatedAt: null });
+      res.setHeader('Content-Type', 'application/json');
+      return res.status(200).send(v);
     }
     if (q.k === 'tpin') {
       const v = await r.get('o2o-tp');
