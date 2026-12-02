@@ -192,6 +192,15 @@ module.exports = async (req, res) => {
         await setBig(r, 'o2o-z', JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), m: cur }));
         return res.status(200).json({ ok: true, updatedAt, n: Object.keys(cur).length });
       }
+      if (q.k === 'staff') {
+        // ทะเบียนพนักงาน (เข้าใหม่ / ลาออก) ใช้กับตารางกะ
+        if (!Array.isArray(b.list)) return res.status(400).json({ error: 'ไม่พบรายชื่อ' });
+        const T = (v, n) => String(v == null ? '' : v).slice(0, n);
+        const D = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '');
+        const list = b.list.slice(0, 800).map((x) => ({ code: T(x.code, 30).trim(), name: T(x.name, 120), nick: T(x.nick, 60), pos: T(x.pos, 80), thai: x.thai !== false, offDow: Number.isInteger(+x.offDow) ? Math.max(-1, Math.min(6, +x.offDow)) : -1, mobile: T(x.mobile, 30), start: D(x.start), end: D(x.end) })).filter((x) => x.code);
+        await setBig(r, 'o2o-staff', JSON.stringify({ list, updatedAt }));
+        return res.status(200).json({ ok: true, updatedAt, n: list.length });
+      }
       if (q.k === 'tpin') {
         // ลำดับ Trip ที่กำหนดเอง (Monitor by Trip) ใช้ร่วมกันทุกเครื่อง
         const v = String(b.v || '').slice(0, 500);
@@ -295,6 +304,13 @@ module.exports = async (req, res) => {
       const v = await getBig(r, 'o2o-z');
       res.setHeader('Cache-Control', 'no-store');
       if (!v) return res.status(200).json({ m: null, updatedAt: null });
+      res.setHeader('Content-Type', 'application/json');
+      return res.status(200).send(v);
+    }
+    if (q.k === 'staff') {
+      const v = await getBig(r, 'o2o-staff');
+      res.setHeader('Cache-Control', 'no-store');
+      if (!v) return res.status(200).json({ list: [], updatedAt: null });
       res.setHeader('Content-Type', 'application/json');
       return res.status(200).send(v);
     }
