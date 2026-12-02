@@ -247,6 +247,15 @@ module.exports = async (req, res) => {
       const parts = await setBig(r, KEY, JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), sheets: b.sheets }));
       return res.status(200).json({ ok: true, updatedAt, parts });
     }
+    // อ่านข้อมูล: เปิดให้ดูได้โดยไม่ใส่รหัสเฉพาะตารางกะ (Staff), Order Journey และลำดับ Trip
+    // ที่เหลือ (ทะเบียนพนักงาน, VIP, รายชื่อลูกค้า, Productivity ฯลฯ) ต้องส่งรหัส Operation มาใน header x-o2o-pw
+    const OPEN_READ = new Set(['shift', 'oj', 'tpin']);
+    if (!OPEN_READ.has(String(q.k || ''))) {
+      const pw = req.headers['x-o2o-pw'];
+      if (!process.env.UPLOAD_PASSWORD || !pw || pw !== process.env.UPLOAD_PASSWORD) {
+        return res.status(401).json({ error: 'ต้องเข้าแบบ Operation (ใส่รหัส) ก่อนดูข้อมูลนี้', locked: true });
+      }
+    }
     if (q.k === 'oos') {
       const v = await getBig(r, 'o2o-o');
       if (!v) return res.status(404).json({ error: 'ยังไม่มีข้อมูล OOS' });
@@ -323,7 +332,26 @@ module.exports = async (req, res) => {
       const v = await getBig(r, 'o2o-j');
       if (!v) return res.status(404).json({ error: 'ยังไม่มีข้อมูล Order Journey' });
       res.setHeader('Content-Type', 'application/json');
-      return res.status(200).send(v);
+      res.setHeader('Cache-Control', 'no-store');
+      const okPw = process.env.UPLOAD_PASSWORD && req.headers['x-o2o-pw'] === process.env.UPLOAD_PASSWORD;
+      if (okPw) return res.status(200).send(v);
+      // ไม่ได้ใส่รหัส: ซ่อนชื่อลูกค้าและหมายเหตุ (อาจมีที่อยู่/เบอร์โทร)
+      try {
+        const j = JSON.parse(v);
+        const O = j && j.data && j.data.o;
+        if (O && typeof O === 'object') {
+          for (const k of Object.keys(O)) {
+            const o = O[k];
+            if (!o || typeof o !== 'object') continue;
+            if (o.cust) o.cust = 'ลูกค้า (ซ่อนชื่อ)';
+            if (o.rem) o.rem = '';
+          }
+        }
+        if (j) j.masked = true;
+        return res.status(200).json(j);
+      } catch (e) {
+        return res.status(500).json({ error: 'อ่านข้อมูล Order Journey ไม่ได้' });
+      }
     }
     if (q.k === 'shift') {
       if (q.id) {
