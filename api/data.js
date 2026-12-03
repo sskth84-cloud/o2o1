@@ -133,15 +133,14 @@ module.exports = async (req, res) => {
           if (b.replace !== true) {
             try {
               const em = JSON.parse(await r.get(P + ':m:' + d) || 'null');
-              // ไฟล์สำรอง outbound-management (src=obm): OrderExport ทับได้เสมอ และถ้าผู้ใช้ยืนยันใช้ไฟล์สำรองแทน OrderExport ก็ทับได้
-              if (em && em.src !== 'obm' && S.src !== 'obm' && Number(em.o) > Number(S.o || 0)) { skipped.push(d); continue; }
+              if (em && Number(em.o) > Number(S.o || 0)) { skipped.push(d); continue; }
             } catch (e) { /* ไม่มีข้อมูลเดิม */ }
           }
           await setBig(r, P + ':' + d, JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), S, out: rec.out, ox: rec.ox, fx: rec.fx }));
           const pdl = Array.isArray(S.pd) ? S.pd : [];
           let pv = 0;
           for (const x of pdl) pv += Number(x && x.ou) || 0;
-          await r.set(P + ':m:' + d, JSON.stringify({ d, o: S.o || 0, cm: S.cm || 0, cx: S.cx || 0, sales: S.sales || 0, col: S.col || 0, pn: pdl.length, pv: Math.round(pv), updatedAt, fileName: String(b.fileName || ''), names: !!rec.out, src: S.src === 'obm' ? 'obm' : '' }));
+          await r.set(P + ':m:' + d, JSON.stringify({ d, o: S.o || 0, cm: S.cm || 0, cx: S.cx || 0, sales: S.sales || 0, col: S.col || 0, pn: pdl.length, pv: Math.round(pv), updatedAt, fileName: String(b.fileName || ''), names: !!rec.out }));
           await r.sadd(P + ':idx', d);
           saved.push(d);
         }
@@ -201,6 +200,26 @@ module.exports = async (req, res) => {
         const list = b.list.slice(0, 800).map((x) => ({ code: T(x.code, 30).trim(), name: T(x.name, 120), nick: T(x.nick, 60), pos: T(x.pos, 80), thai: x.thai !== false, offDow: Number.isInteger(+x.offDow) ? Math.max(-1, Math.min(6, +x.offDow)) : -1, mobile: T(x.mobile, 30), start: D(x.start), end: D(x.end) })).filter((x) => x.code);
         await setBig(r, 'o2o-staff', JSON.stringify({ list, updatedAt }));
         return res.status(200).json({ ok: true, updatedAt, n: list.length });
+      }
+      if (q.k === 'otr') {
+        // เลข Trip / รถ / อำเภอ รายออเดอร์ จากไฟล์ Daily Sales (order-….csv) เก็บทีละวัน (วันซ้ำ = แทนที่) เก็บ 14 วันล่าสุด
+        if (!b.days || typeof b.days !== 'object') return res.status(400).json({ error: 'ไม่พบข้อมูล Trip' });
+        let cur = {};
+        try { cur = JSON.parse((await getBig(r, 'o2o-tr')) || '{}').days || {}; } catch (e) { cur = {}; }
+        for (const d of Object.keys(b.days)) {
+          if (!DATE.test(d) || !b.days[d] || typeof b.days[d] !== 'object') continue;
+          // เก็บเฉพาะคอลัมน์ที่ใช้: เลข Trip, ทะเบียนรถ, อำเภอ (ไม่เก็บชื่อลูกค้า)
+          const m = {};
+          for (const o of Object.keys(b.days[d])) {
+            const v = b.days[d][o];
+            if (Array.isArray(v) && v[0]) m[String(o).slice(0, 30)] = [String(v[0]).slice(0, 40), String(v[1] || '').slice(0, 40), String(v[2] || '').slice(0, 60)];
+          }
+          cur[d] = m;
+        }
+        const keep = Object.keys(cur).sort().slice(-14), out = {};
+        keep.forEach((d) => { out[d] = cur[d]; });
+        await setBig(r, 'o2o-tr', JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), days: out }));
+        return res.status(200).json({ ok: true, updatedAt, days: keep });
       }
       if (q.k === 'tpin') {
         // ลำดับ Trip ที่กำหนดเอง (Monitor by Trip) ใช้ร่วมกันทุกเครื่อง
@@ -321,6 +340,13 @@ module.exports = async (req, res) => {
       const v = await getBig(r, 'o2o-staff');
       res.setHeader('Cache-Control', 'no-store');
       if (!v) return res.status(200).json({ list: [], updatedAt: null });
+      res.setHeader('Content-Type', 'application/json');
+      return res.status(200).send(v);
+    }
+    if (q.k === 'otr') {
+      const v = await getBig(r, 'o2o-tr');
+      res.setHeader('Cache-Control', 'no-store');
+      if (!v) return res.status(200).json({ days: null, updatedAt: null });
       res.setHeader('Content-Type', 'application/json');
       return res.status(200).send(v);
     }
