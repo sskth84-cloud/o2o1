@@ -133,14 +133,15 @@ module.exports = async (req, res) => {
           if (b.replace !== true) {
             try {
               const em = JSON.parse(await r.get(P + ':m:' + d) || 'null');
-              if (em && Number(em.o) > Number(S.o || 0)) { skipped.push(d); continue; }
+              // ไฟล์สำรอง outbound-management (src=obm): OrderExport ทับได้เสมอ และถ้าผู้ใช้ยืนยันใช้ไฟล์สำรองแทน OrderExport ก็ทับได้
+              if (em && em.src !== 'obm' && S.src !== 'obm' && Number(em.o) > Number(S.o || 0)) { skipped.push(d); continue; }
             } catch (e) { /* ไม่มีข้อมูลเดิม */ }
           }
           await setBig(r, P + ':' + d, JSON.stringify({ updatedAt, fileName: String(b.fileName || ''), S, out: rec.out, ox: rec.ox, fx: rec.fx }));
           const pdl = Array.isArray(S.pd) ? S.pd : [];
           let pv = 0;
           for (const x of pdl) pv += Number(x && x.ou) || 0;
-          await r.set(P + ':m:' + d, JSON.stringify({ d, o: S.o || 0, cm: S.cm || 0, cx: S.cx || 0, sales: S.sales || 0, col: S.col || 0, pn: pdl.length, pv: Math.round(pv), updatedAt, fileName: String(b.fileName || ''), names: !!rec.out }));
+          await r.set(P + ':m:' + d, JSON.stringify({ d, o: S.o || 0, cm: S.cm || 0, cx: S.cx || 0, sales: S.sales || 0, col: S.col || 0, pn: pdl.length, pv: Math.round(pv), updatedAt, fileName: String(b.fileName || ''), names: !!rec.out, src: S.src === 'obm' ? 'obm' : '' }));
           await r.sadd(P + ':idx', d);
           saved.push(d);
         }
