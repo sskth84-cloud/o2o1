@@ -1254,7 +1254,16 @@ init();loadShared();dyMetaLoad();dxMetaLoad();osLoad();prLoad();drvLoad();
 /* ตารางกะ picker: ใช้ตารางจากหน้า "จัดกะ Picker" (บันทึกบนเว็บ) แทนชีตในไฟล์ o2o_Report ถ้ามี */
 (function(){
 var VR={aoa:null,t:0,id:null,lab:''},MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
-window.VRS=VR;var _sh=sh;sh=function(n){if(VR.aoa&&String(n).trim()==='ตารางกะ picker')return VR.aoa;return _sh(n)};
+window.VRS=VR;var _sh=sh,NC={src:null,out:null};
+function norm(a){if(!a||!a.length)return a;var hr=-1;for(var i=0;i<Math.min(a.length,10);i++){var r=a[i]||[];if(r.some(function(x){return String(x==null?'':x).trim()==='รหัส'}))hr=i}if(hr<0)return a;if(NC.src===a)return NC.out;
+ var H=a[hr],ci=function(re){for(var j=0;j<H.length;j++)if(re.test(String(H[j]==null?'':H[j]).trim()))return j;return -1},cC=ci(/^รหัส$/),cN=ci(/^ชื่อ/),cG=ci(/^(กลุ่ม|ตำแหน่ง)/),cO=ci(/^หยุด/),dc={};
+ H.forEach(function(x,j){var m=String(x==null?'':x).trim().match(/^(\d{1,2})(\s|$)/);if(m&&j>cC)dc[+m[1]]=j});
+ var TM=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],tt=String((a[0]||[])[0]||''),m=-1,y=new Date().getFullYear();TM.forEach(function(t,k){if(tt.indexOf(t)>=0)m=k});var ym=tt.match(/(25|20)\d\d/g);if(ym){y=+ym[ym.length-1];if(y>2400)y-=543}if(m<0)m=new Date().getMonth();
+ var nd=new Date(Date.UTC(y,m+1,0)).getUTCDate(),TD={'จันทร์':0,'อังคาร':1,'พุธ':2,'พฤหัส':3,'พฤหัสบดี':3,'ศุกร์':4,'เสาร์':5,'อาทิตย์':6},P=[],G=[];
+ for(var i=hr+1;i<a.length;i++){var r=a[i]||[],cd=String(r[cC]==null?'':r[cC]).trim();if(!/^\d{3,}$/.test(cd))continue;var nm=String(r[cN]||'').trim(),nk='',mm=nm.match(/^(.*?)\s*\(([^)]*)\)\s*$/);if(mm){nm=mm[1];nk=mm[2]}
+  var od=cO>=0?TD[String(r[cO]||'').trim()]:undefined,g=[''];for(var d=1;d<=nd;d++)g.push(dc[d]!=null&&r[dc[d]]!=null?String(r[dc[d]]).trim():'');var ps=cG>=0?String(r[cG]||'').trim():'';if(ps&&!/^AEC/i.test(ps)&&!/[\u0E00-\u0E7F]/.test(nm)&&/[A-Za-z]/.test(nm))ps='AEC-'+ps;P.push({code:cd,name:nm,nick:nk,pos:ps,offDow:od==null?-1:od});G.push(g)}
+ NC.src=a;NC.out=P.length?build({nd:nd,y:y,m:m,P:P,grid:G}):a;return NC.out}
+sh=function(n){if(String(n).trim()==='ตารางกะ picker'){if(VR.aoa)return VR.aoa;return norm(_sh(n))}return _sh(n)};
 function build(p){var nd=p.nd,y=p.y,m=p.m,pl=new Date(Date.UTC(y,m,0)).getUTCDate(),h=['No.','Code','Name','Position','Nickname','Mobile','OFF',DW[new Date(Date.UTC(y,m,0)).getUTCDay()]],r5=[null,null,null,null,null,null,null,pl];
  for(var d=1;d<=nd;d++){h.push(DW[new Date(Date.UTC(y,m,d)).getUTCDay()]);r5.push(d)}
  var a=[['Work shift schedule of O2O_'+MO[m]+' '+y+' (จากหน้าจัดกะ)'],[],[],[],h,r5];
