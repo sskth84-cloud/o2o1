@@ -96,7 +96,21 @@ body.hn #v .note,body.hn #v p.pd{display:none}.ms{width:1400px;background:#fff;c
 .ms-s{display:block;font-size:11px;color:#6b7f95;font-weight:400}.ms-f{margin:8px 0 0;font-size:12px;color:#4d6580}.ms-ft{margin:12px 0 0;font-size:11px;color:#6b7f95;text-align:center}
 .ms-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ms-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ms-g5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
 .ms-p{background:#f2f8fe;border-radius:8px;padding:8px 10px}.ms-p small{display:block;color:#4d6580;font-size:12px}.ms-pv b{font-size:26px}.ms-pv span{font-size:12px;color:#4d6580}
-@media print{@page{size:A4 landscape;margin:6mm}body *{visibility:hidden}#ms,#ms *{visibility:visible}#ms{position:absolute;left:0;top:0;zoom:.72;border:0}}
+@media print{@page{size:A4 landscape;margin:6mm}body *{visibility:hidden}#ms,#ms *{visibility:visible}#ms{position:absolute;left:0;top:0;border:0}#ms .ms-c,#ms .ms-p,#ms .ms-t th{-webkit-print-color-adjust:exact;print-color-adjust:exact}html:has(body.msP),body.msP{height:196mm!important;max-height:196mm!important;overflow:hidden!important}}
+body.msP .ms{width:1560px;padding:10px 14px;font-size:13px}
+body.msP .ms-h{padding-bottom:6px;margin-bottom:8px}body.msP .ms-h b{font-size:24px}
+body.msP .ms-gr{grid-template-columns:1.05fr 1fr 1fr;gap:10px}
+body.msP .ms-col{display:contents}
+body.msP .ms-col:first-child>.ms-c:nth-child(1){grid-column:1;grid-row:1}
+body.msP .ms-col:first-child>.ms-c:nth-child(2){grid-column:3;grid-row:1/span 2}
+body.msP .ms-col:nth-child(2)>.ms-c:nth-child(1){grid-column:1;grid-row:2}
+body.msP .ms-col:nth-child(2)>.ms-c:nth-child(2){grid-column:2;grid-row:1}
+body.msP .ms-col:nth-child(2)>.ms-c:nth-child(3){grid-column:2;grid-row:2}
+body.msP .ms-gr{align-items:stretch}
+body.msP .ms-c{padding:8px 10px}body.msP .ms-c h3{margin:0 0 6px;font-size:15px}
+body.msP .ms-t{font-size:13px}body.msP .ms-t td,body.msP .ms-t th{padding:3px 4px}
+body.msP .ms-pv b{font-size:22px}body.msP .ms-p{padding:6px 8px}
+body.msP .ms-g5{gap:6px;margin-bottom:6px}body.msP .ms-ft{margin-top:6px}
 </style><style>.pcmp td,.pcmp th{padding:4px 8px;border-bottom:1px solid #e2e8f0;text-align:right}.pcmp .l{text-align:left}.soT td,.soT th{white-space:nowrap}.cxT td,.cxT th{white-space:nowrap}.cxT td.cxr{white-space:normal;min-width:220px;max-width:420px;font-size:13px}.msT td,.msT th,.msd td,.msd th{white-space:nowrap}.pdg td,.pdg th{white-space:nowrap}.pdg table{font-size:13px}</style></head><body>
 <div id="app"><aside id="side"><div class="bn">O2O Report</div><nav id="nav"></nav></aside><div id="sc"></div><div id="ct">
 <header><button id="mb" aria-label="เมนู">☰</button><div style="flex:1;min-width:0"><h1>O2O Report</h1><p id="fn">Area 5 West Central</p><p id="st"></p></div><button type="button" id="ogHome" class="oghome" title="กลับหน้าแรก เลือก Staff หรือ Operation">🏠 หน้าแรก</button><label class="up">อัปโหลดไฟล์ใหม่<input id="f" type="file" accept=".xlsx" hidden></label></header>
@@ -1320,6 +1334,8 @@ var ct=[0,1,2,3].map(function(j){return sts.reduce(function(p,k){return p+M[k][j
 return h+(day?' · วันที่ส่ง '+E(day):'')+'<small class="ms-s" style="display:inline;margin-left:8px">ชีต data ao today</small></h3><div class="ms-g5">'+tiles+'</div><table class="ms-t"><tr><th>สถานะ</th>'+SL.map(function(x,i){return '<th>'+x+'<small class="ms-s">'+SR[i]+'</small></th>'}).join('')+'<th>รวม</th></tr>'+trs+'</table><p class="ms-f">จัดไม่จบ = Placed / Confirmed / Picking and packing · Channel: '+Object.keys(ch).map(function(k){return E(k)+' '+nf(ch[k])}).join(' · ')+(pn?' · POD ส่งแล้วยังไม่จ่าย: <b style="color:#dc2626">'+nf(pn)+' บิล · '+mf(pv)+'</b>':'')+(oth?' · ไม่รวมออเดอร์ที่วันส่งอื่น '+nf(oth)+' รายการ':'')+'</p></div>'}
 function tMS(){var now=new Date(),th=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][now.getDay()];
 return '<div id="msw"><div class="ms" id="ms"><div class="ms-h"><div><b>O2O · 68 Salaya · สรุปประชุม</b><small>Area 5 West Central</small></div><div class="ms-hr">'+th+' '+dl(now)+'<small>ข้อมูลรายงาน: Daily '+E(K.d.label||'-')+' · MTD '+E(K.m.label||'-')+'</small></div></div><div class="ms-gr"><div class="ms-col">'+msKpi()+msOrd()+'</div><div class="ms-col">'+msFp()+msProd()+msMan()+'</div></div><p class="ms-ft">Daily/MTD/YTD จากไฟล์ o2o_Report · Area5 = ค่ารวม Area 5 · สีเขียว/แดง = สูงกว่า/ต่ำกว่า Area 5 · กะเช้า = กะ 01</p></div></div>'}
+function msPrep(on){var m=document.getElementById('ms');if(!m)return;document.body.classList.toggle('msP',on);if(!on){m.style.zoom='';msFit();return}m.style.zoom=1;var W=m.offsetWidth,H=m.offsetHeight,pw=1060,ph=715;m.style.zoom=Math.min(pw/W,ph/H).toFixed(3)}
+window.addEventListener('beforeprint',function(){if(tab===17)msPrep(true)});window.addEventListener('afterprint',function(){if(tab===17)msPrep(false)});
 function msFit(){var w=document.getElementById('msw'),m=document.getElementById('ms');if(!w||!m)return;m.style.zoom=Math.min(1,(w.clientWidth||1400)/1400)}
 function msImg(){if(!window.html2canvas){alert('ยังโหลดตัวช่วยบันทึกรูปไม่ได้ (ต้องออนไลน์)');return}var el=document.getElementById('ms'),z=el.style.zoom;el.style.zoom=1;html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true,width:1400,windowWidth:1500}).then(function(c){el.style.zoom=z;imgOut(c,'O2O_Meeting_'+iso(new Date())+'.png')}).catch(function(){el.style.zoom=z;alert('บันทึกรูปไม่สำเร็จ')})}
 function R(){document.body.classList.toggle('hn',NH);document.body.classList.toggle('wide',(tab===13&&(DX.mon==='t'||DX.mon==='v'))||tab===23);KD=[0,2,4,13].indexOf(tab)>=0?2:1;CH.forEach(function(c){c.destroy()});CH=[];CQ=[];Q('#nav').innerHTML=navH();Q('#v').innerHTML=(tab===21||tab===22)?'':tlBar()+stampH()+(tab===23?tSO:[tOne,tS,t0,t1,t2,t3,t4,t5,tOOS,tSHT,tCap,tPerf,tDay,tFc,tPS,tPO,tOS,tMS,tPR,tDV,tDQ][tab])();sftShow();
