@@ -96,7 +96,24 @@ body.hn #v .note,body.hn #v p.pd{display:none}.ms{width:1400px;background:#fff;c
 .ms-s{display:block;font-size:11px;color:#6b7f95;font-weight:400}.ms-f{margin:8px 0 0;font-size:12px;color:#4d6580}.ms-ft{margin:12px 0 0;font-size:11px;color:#6b7f95;text-align:center}
 .ms-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ms-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ms-g5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
 .ms-p{background:#f2f8fe;border-radius:8px;padding:8px 10px}.ms-p small{display:block;color:#4d6580;font-size:12px}.ms-pv b{font-size:26px}.ms-pv span{font-size:12px;color:#4d6580}
-@media print{@page{size:A4 landscape;margin:6mm}body *{visibility:hidden}#ms,#ms *{visibility:visible}#ms{position:absolute;left:0;top:0;border:0}#ms .ms-c,#ms .ms-p,#ms .ms-t th{-webkit-print-color-adjust:exact;print-color-adjust:exact}html:has(body.msP),body.msP{height:196mm!important;max-height:196mm!important;overflow:hidden!important}}
+@media print{@page{size:A4 portrait;margin:8mm}
+body.msPrinting>*:not(#msPrint){display:none!important}body.msPrinting{background:#fff!important;margin:0!important;padding:0!important}
+body.msPrinting #msPrint{display:block!important;width:100%}#msPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#msPrint .ms{width:auto!important;zoom:1!important;border:0!important;border-radius:0;padding:0!important;font-size:13.5px!important}
+#msPrint .ms-h{padding-bottom:5px;margin-bottom:8px}#msPrint .ms-h b{font-size:22px!important}#msPrint .ms-h small{font-size:12px}
+#msPrint .ms-gr{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;align-items:start!important}
+#msPrint .ms-col{display:contents!important}
+#msPrint .ms-col:first-child>.ms-c:nth-child(1){grid-column:1!important;grid-row:1!important}
+#msPrint .ms-col:nth-child(2)>.ms-c:nth-child(1){grid-column:2!important;grid-row:1!important}
+#msPrint .ms-col:nth-child(2)>.ms-c:nth-child(2){grid-column:1/span 2!important;grid-row:2!important}
+#msPrint .ms-col:nth-child(2)>.ms-c:nth-child(3){grid-column:1/span 2!important;grid-row:3!important}
+#msPrint .ms-col:first-child>.ms-c:nth-child(2){grid-column:1/span 2!important;grid-row:4!important}
+#msPrint .ms-c{padding:7px 9px!important;break-inside:avoid;page-break-inside:avoid}#msPrint .ms-c h3{font-size:15px!important;margin:0 0 5px!important}
+#msPrint .ms-t{font-size:12.5px!important}#msPrint .ms-t td,#msPrint .ms-t th{padding:3px 4px!important}
+#msPrint small,#msPrint .ms-f,#msPrint .ms-ft{font-size:11.5px!important}#msPrint .ms-pv b{font-size:21px!important}#msPrint .ms-p{padding:5px 7px!important}
+#msPrint .ms-g3{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}#msPrint .ms-g5{gap:6px!important}
+#msPrint .pcmp{font-size:12px!important}#msPrint .pcmp td,#msPrint .pcmp th{padding:2px 6px!important}
+}#msPrint{display:none}
 body.msP .ms{width:1560px;padding:10px 14px;font-size:13px}
 body.msP .ms-h{padding-bottom:6px;margin-bottom:8px}body.msP .ms-h b{font-size:24px}
 body.msP .ms-gr{grid-template-columns:1.05fr 1fr 1fr;gap:10px}
@@ -1334,11 +1351,11 @@ var ct=[0,1,2,3].map(function(j){return sts.reduce(function(p,k){return p+M[k][j
 return h+(day?' · วันที่ส่ง '+E(day):'')+'<small class="ms-s" style="display:inline;margin-left:8px">ชีต data ao today</small></h3><div class="ms-g5">'+tiles+'</div><table class="ms-t"><tr><th>สถานะ</th>'+SL.map(function(x,i){return '<th>'+x+'<small class="ms-s">'+SR[i]+'</small></th>'}).join('')+'<th>รวม</th></tr>'+trs+'</table><p class="ms-f">จัดไม่จบ = Placed / Confirmed / Picking and packing · Channel: '+Object.keys(ch).map(function(k){return E(k)+' '+nf(ch[k])}).join(' · ')+(pn?' · POD ส่งแล้วยังไม่จ่าย: <b style="color:#dc2626">'+nf(pn)+' บิล · '+mf(pv)+'</b>':'')+(oth?' · ไม่รวมออเดอร์ที่วันส่งอื่น '+nf(oth)+' รายการ':'')+'</p></div>'}
 function tMS(){var now=new Date(),th=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][now.getDay()];
 return '<div id="msw"><div class="ms" id="ms"><div class="ms-h"><div><b>O2O · 68 Salaya · สรุปประชุม</b><small>Area 5 West Central</small></div><div class="ms-hr">'+th+' '+dl(now)+'<small>ข้อมูลรายงาน: Daily '+E(K.d.label||'-')+' · MTD '+E(K.m.label||'-')+'</small></div></div><div class="ms-gr"><div class="ms-col">'+msKpi()+msOrd()+'</div><div class="ms-col">'+msFp()+msProd()+msMan()+'</div></div><p class="ms-ft">Daily/MTD/YTD จากไฟล์ o2o_Report · Area5 = ค่ารวม Area 5 · สีเขียว/แดง = สูงกว่า/ต่ำกว่า Area 5 · กะเช้า = กะ 01</p></div></div>'}
-function msPrep(on){var m=document.getElementById('ms');if(!m)return;document.body.classList.toggle('msP',on);if(!on){m.style.zoom='';msFit();return}m.style.zoom=1;var W=m.offsetWidth,H=m.offsetHeight,pw=1060,ph=715;m.style.zoom=Math.min(pw/W,ph/H).toFixed(3)}
+function msPrep(on){var old=document.getElementById('msPrint');if(old)old.remove();document.body.classList.remove('msPrinting');if(!on)return;var m=document.getElementById('ms');if(!m)return;var w=document.createElement('div');w.id='msPrint';var c=m.cloneNode(true);c.removeAttribute('id');c.style.zoom='';[].forEach.call(c.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});w.appendChild(c);document.body.appendChild(w);document.body.classList.add('msPrinting')}
 window.addEventListener('beforeprint',function(){if(tab===17)msPrep(true)});window.addEventListener('afterprint',function(){if(tab===17)msPrep(false)});
-function msFit(){var w=document.getElementById('msw'),m=document.getElementById('ms');if(!w||!m)return;m.style.zoom=Math.min(1,(w.clientWidth||1400)/1400)}
-function msImg(){if(!window.html2canvas){alert('ยังโหลดตัวช่วยบันทึกรูปไม่ได้ (ต้องออนไลน์)');return}var el=document.getElementById('ms'),z=el.style.zoom;el.style.zoom=1;html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true,width:1400,windowWidth:1500}).then(function(c){el.style.zoom=z;imgOut(c,'O2O_Meeting_'+iso(new Date())+'.png')}).catch(function(){el.style.zoom=z;alert('บันทึกรูปไม่สำเร็จ')})}
-function R(){document.body.classList.toggle('hn',NH);document.body.classList.toggle('wide',(tab===13&&(DX.mon==='t'||DX.mon==='v'))||tab===23);KD=[0,2,4,13].indexOf(tab)>=0?2:1;CH.forEach(function(c){c.destroy()});CH=[];CQ=[];Q('#nav').innerHTML=navH();Q('#v').innerHTML=(tab===21||tab===22)?'':tlBar()+stampH()+(tab===23?tSO:[tOne,tS,t0,t1,t2,t3,t4,t5,tOOS,tSHT,tCap,tPerf,tDay,tFc,tPS,tPO,tOS,tMS,tPR,tDV,tDQ][tab])();sftShow();
+function msFit(){var w=document.getElementById('msw'),m=document.getElementById('ms');if(!w||!m)return;m.style.zoom=1;var W=m.offsetWidth||1560;m.style.zoom=Math.min(1,(w.clientWidth||W)/W)}
+function msImg(){if(!window.html2canvas){alert('ยังโหลดตัวช่วยบันทึกรูปไม่ได้ (ต้องออนไลน์)');return}var el=document.getElementById('ms'),z=el.style.zoom;el.style.zoom=1;html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true,width:el.offsetWidth,windowWidth:el.offsetWidth+100}).then(function(c){el.style.zoom=z;imgOut(c,'O2O_Meeting_'+iso(new Date())+'.png')}).catch(function(){el.style.zoom=z;alert('บันทึกรูปไม่สำเร็จ')})}
+function R(){document.body.classList.toggle('hn',NH);document.body.classList.toggle('msP',tab===17);document.body.classList.toggle('wide',(tab===13&&(DX.mon==='t'||DX.mon==='v'))||tab===23);KD=[0,2,4,13].indexOf(tab)>=0?2:1;CH.forEach(function(c){c.destroy()});CH=[];CQ=[];Q('#nav').innerHTML=navH();Q('#v').innerHTML=(tab===21||tab===22)?'':tlBar()+stampH()+(tab===23?tSO:[tOne,tS,t0,t1,t2,t3,t4,t5,tOOS,tSHT,tCap,tPerf,tDay,tFc,tPS,tPO,tOS,tMS,tPR,tDV,tDQ][tab])();sftShow();
 var cs=getComputedStyle(document.documentElement),c={ac:cs.getPropertyValue('--ac').trim(),hi:cs.getPropertyValue('--hi').trim(),ink:cs.getPropertyValue('--ink').trim()};Chart.defaults.color=cs.getPropertyValue('--mut').trim();
 CQ.forEach(function(f){var o=f(c),e=Q('#'+o.id);if(e){o.cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:false},o.cfg.options);o.cfg.plugins=[VL];var pl=o.cfg.options.plugins;if(pl&&pl.vl)pl.vl.color=c.ink;CH.push(new Chart(e,o.cfg))}});fixY();msFit()}
 
