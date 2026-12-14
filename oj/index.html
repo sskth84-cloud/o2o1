@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Journey · O2O Salaya</title>
+<style>
+:root{--bg:#f2f8fe;--cd:#fff;--ink:#0d2a4d;--mut:#4d6580;--ac:#1976d2;--hi:#f5b800;--ln:#d4e5f6;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Sarabun','Noto Sans Thai',Tahoma,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin:22px 0 8px}h3{font-size:15px;margin:0 0 6px}
+.sub{color:var(--mut);margin:2px 0 12px;font-size:14px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.up2{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1.3fr);gap:14px;align-items:stretch}
+@media(max-width:760px){.up2{grid-template-columns:1fr}}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #90c2f0;background:#f8fbff;border-radius:12px;padding:22px 16px;text-align:center;cursor:pointer;min-height:170px}
+.drop:hover,.drop.on{background:#e8f3fd;border-color:var(--ac)}.drop .ic{font-size:34px;line-height:1}.drop b{font-size:16px;color:var(--ink)}
+.drop .fake{display:inline-block;margin-top:4px;padding:7px 16px;border-radius:10px;background:var(--ac);color:#fff;font-weight:600}
+.drop .hint2{font-size:12px;color:var(--mut)}.drop.cmp{min-height:0;padding:12px}.drop.cmp .ic,.drop.cmp .hint2{display:none}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.fc{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:13px;min-height:74px}
+.fc .n{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:#e6eef7;color:var(--mut);font-size:13px}
+.fc b{display:block;font-size:14px;color:var(--ink)}.fc span{color:var(--mut);word-break:break-all}
+.fc.ok{border-color:#86efac;background:#f0fdf4}.fc.ok .n{background:var(--ok);color:#fff}
+.fc .w{font-size:12px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer}
+.btn.g{background:#fff;color:var(--ac)}.btn.sm{min-height:34px;padding:4px 10px;font-size:13px}
+select,input[type=search]{font:inherit;min-height:40px;padding:6px 10px;border:1px solid #b9d3ec;border-radius:10px;background:#fff;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.k{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.k small{color:var(--mut);display:block}.k .v{font-size:28px;font-weight:700;line-height:1.2}.k .s{font-size:12px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid #e6eef7;text-align:left;vertical-align:top}
+th{background:#eaf3fc;font-weight:600;text-align:center;position:sticky;top:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#fff8d6}tr.sel td{background:#fff3bf}
+.bar{height:8px;background:#e6eef7;border-radius:4px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--ac)}
+.tbl{max-height:420px;overflow:auto;border:1px solid var(--ln);border-radius:10px;background:#fff}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-ok{background:#dcfce7;color:#166534}.p-bad{background:#fee2e2;color:#991b1b}.p-w{background:#fef3c7;color:#92400e}.p-n{background:#e5e7eb;color:#374151}
+.tl{position:relative;margin:8px 0 0 8px;padding-left:18px;border-left:3px solid #cfe2f5}
+.ev{position:relative;margin:0 0 10px}.ev::before{content:'';position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ac)}
+.ev.sh::before{border-color:var(--bad)}.ev.ok::before{border-color:var(--ok)}.ev.fl::before{border-color:var(--warn)}
+.ev time{font-weight:700;font-variant-numeric:tabular-nums;margin-right:6px}.ev .m{color:var(--mut);font-size:13px}
+.msg{padding:10px 12px;border-radius:10px;background:#fff8d6;border:1px solid #f5d77a;font-size:14px;margin-top:10px}
+.hide{display:none!important}
+#jr{position:fixed;inset:0;background:rgba(13,42,77,.5);z-index:20;display:flex;justify-content:flex-end}
+#jr .pn{background:var(--bg);width:min(620px,100%);height:100%;overflow:auto;padding:16px;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid #b9d3ec;background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.note{color:var(--mut);font-size:12px;margin-top:6px}
+</style></head><body><div class="wrap">
+<h1>Order Journey · ศาลายา</h1>
+<p class="sub">เชื่อมแต่ละออเดอร์ตั้งแต่ลูกค้าสั่ง → จัดสินค้า → Short / Re-pick / CN → ออกรถ → ส่งถึง แล้วสรุปว่า OnTime / InFull / OTIF ตกเพราะอะไร</p>
+
+<div class="card">
+ <div class="up2">
+  <label class="drop" id="drop"><input type="file" id="fi" multiple accept=".xlsx,.xls,.csv" hidden>
+   <span class="ic" aria-hidden="true">📂</span><b>ลากไฟล์มาวาง หรือกดเลือกไฟล์</b><span class="hint2">เลือกได้หลายไฟล์พร้อมกัน · ระบบรู้เองว่าไฟล์ไหนเป็นไฟล์อะไร</span><span class="fake">เลือกไฟล์</span></label>
+  <div class="files" id="files"></div>
+ </div>
+ <div class="row" style="margin-top:10px"><span class="sub" id="st" role="status" style="margin:0"></span><button class="btn g sm" id="clr" style="margin-left:auto">ล้างข้อมูล</button></div>
+</div>
+
+<div id="main" class="hide">
+ <div class="row" style="margin-top:14px">
+  <label>วันจัดส่ง <select id="dsel"></select></label>
+  <label>เกณฑ์ InFull <select id="rule"><option value="w10">ครบทุกชิ้น · สินค้าชั่งน้ำหนักขาดได้ไม่เกิน 10% (ค่าหลัก)</option><option value="strict">ต้องครบทุกชิ้น</option><option value="p80">แต่ละรายการได้ ≥ 80%</option></select></label>
+ </div>
+ <div class="row" style="margin-top:10px"><span class="sub" style="margin:0">ช่องทาง</span><div class="chips" id="chs"></div></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="card" style="margin-top:12px"><h3>แยกช่องทาง · MKP (Makro Pro) / ASS (Assisted Sales)</h3><div class="tbl" style="max-height:none" id="cCh"></div><p class="note">กดแถวเพื่อดูเฉพาะช่องทางนั้นทั้งหน้า · ASS = เซลล์คีย์ออเดอร์ให้ลูกค้า</p></div>
+ <div class="msg hide" id="warn"></div>
+
+ <h2>OTIF ตกเพราะอะไร</h2>
+ <div class="g2">
+  <div class="card"><h3>แยกตามปัญหา</h3><div id="cOtif"></div></div>
+  <div class="card"><h3>OnTime ไม่ผ่าน · ช้าที่ขั้นไหน</h3><div id="cLate"></div></div>
+ </div>
+ <h2>InFull ไม่ผ่าน · สินค้าที่ขาด</h2>
+ <div class="g2">
+  <div class="card"><h3>สาเหตุสุดท้าย</h3><div id="cRsn"></div></div>
+  <div class="card"><h3>แผนก</h3><div id="cDept"></div></div>
+  <div class="card"><h3>สินค้าที่ขาดบ่อย</h3><div id="cItem"></div></div>
+  <div class="card"><h3>คนจัดที่แจ้ง Short ครั้งแรก</h3><div id="cPick"></div></div>
+  <div class="card"><h3>ใครปิด / confirm short</h3><div id="cCn"></div></div>
+  <div class="card"><h3>เหตุผลที่คนจัดเลือกตอนแจ้ง Short</h3><div id="cOos"></div></div>
+ </div>
+ <h2>OnTime ไม่ผ่าน · แยกตาม</h2>
+ <div class="g2">
+  <div class="card"><h3>Slot</h3><div id="cSlot"></div></div>
+  <div class="card"><h3>คนขับ</h3><div id="cDrv"></div></div>
+ </div>
+
+ <h2 id="olT">ออเดอร์</h2>
+ <div class="row"><div class="chips" id="of"></div><input type="search" id="q" placeholder="ค้นหาเลขออเดอร์ / ลูกค้า / สินค้า / ชื่อพนักงาน" style="flex:1;min-width:220px"></div>
+ <p class="note" id="fnote"></p>
+ <div class="tbl" style="margin-top:6px"><table><thead><tr><th>ออเดอร์</th><th>Slot</th><th>ส่งถึง</th><th>สถานะ</th><th>Short / ขาด</th><th>คนจัด</th></tr></thead><tbody id="ol"></tbody></table></div>
+ <p class="note">OnTime: นับเฉพาะ Delivered · ส่งถึงได้ตั้งแต่ 2 ชม. ก่อนเริ่ม Slot ถึง 30 นาทีหลังจบ Slot · ไม่นับ Pick up at store และ Slot ที่ไม่ใช่ชั่วโมงเต็ม · InFull/OTIF: ฐานเดียวกับ OnTime · InFull (ค่าหลัก): สินค้าทั่วไปต้องได้ครบ · สินค้าชั่งน้ำหนักได้ไม่น้อยกว่า 90% ของที่สั่ง · สินค้าชั่งน้ำหนัก = จำนวนมีทศนิยม หรือชื่อสินค้ามีหน่วย กก. (ไม่นับสินค้าแพ็ก เช่น แพ็ค ถุง กล่อง ขวด ซอง ชิ้น/แพ็ค x12) (ไม่นับสินค้าแพ็ก เช่น แพ็ค, ถุง, ขวด, กล่อง, ชิ้น/แพ็ค)</p>
+</div>
+</div>
+<div id="jr" class="hide" role="dialog" aria-modal="true" aria-labelledby="jrT"><div class="pn" id="jrP"></div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const DEPT={1:'FRUIT & VEGETABLE',2:'BUTCHERY',3:'FISH',4:'BAKERY',5:'FROZEN & DAIRY',6:'SNACK & CONFECTIONARY',7:'BASIC COMMODITIES',8:'DRY GROCERY',9:'DRINK & BEVERAGE',10:'COSMETIC & DRUG'};
+let D={o:{},f:{}};const UI={date:'',rule:'w10',flt:'bad',q:'',pick:null,ch:''};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function save(){try{localStorage.setItem('oj.v1',JSON.stringify(D))}catch(e){$('st').textContent='ข้อมูลใหญ่เกินที่เบราว์เซอร์จะเก็บไว้ได้ · เปิดหน้าใหม่ต้องอัปไฟล์อีกครั้ง'}}
+try{const j=JSON.parse(ls('oj.v1')||'null');if(j&&j.o)D=j}catch(e){}
+const SV={on:false,at:null};
+(function(){const f=window.fetch;window.fetch=function(u,o){try{const url=typeof u==='string'?u:(u&&u.url)||'';if(url.indexOf('/api/data')>=0){const pw=localStorage.getItem('ocs.pw');o=o||{};if(pw&&String(o.method||'GET').toUpperCase()==='GET'){const h=new Headers(o.headers||{});h.set('x-o2o-pw',pw);o.headers=h}}}catch(e){}return f.call(this,u,o)}})();
+async function srvGet(){try{const r=await fetch('/api/data?k=oj',{cache:'no-store'});if(r.status===404){SV.on=true;return}if(!r.ok)return;const j=await r.json();if(j&&j.data&&j.data.o){SV.on=true;SV.at=j.updatedAt;SV.masked=!!j.masked;D=j.data;save();UI.date='';render()}}catch(e){}}
+async function pwOk(pw){try{const r=await fetch('/api/data?k=shift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,check:true})});return r.ok}catch(e){return false}}
+async function getPw(){let pw=ls('ocs.pw');if(pw&&await pwOk(pw))return pw;pw=prompt('ใส่รหัสอัปโหลด (รหัส Operation) เพื่ออัปไฟล์ให้ทุกคนเห็น');if(!pw)return null;if(await pwOk(pw))return pw;alert('รหัสไม่ถูกต้อง · อัปโหลดไม่ได้');return null}
+async function srvPut(pw,body){const r=await fetch('/api/data?k=oj',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({password:pw},body))});let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,j}}
+// ---- เวลา (เก็บเป็น ms แบบเวลาท้องถิ่น ไม่มีโซน) ----
+function tA(s){s=String(s||'').trim();let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/);if(m){let y=+m[1];if(y>2400)y-=543;return Date.UTC(y,+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))}return null}
+function tB(d,t){d=String(d||'').replace(/_/g,'-').trim();t=String(t||'').trim();const m=d.match(/(\d{1,2})-([A-Za-z]{3})-(\d{4})/);if(!m||MON[m[2]]==null)return null;let y=+m[3];if(y>2400)y-=543;const h=t.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);return Date.UTC(y,MON[m[2]],+m[1],h?+h[1]:0,h?+h[2]:0,h?+(h[3]||0):0)}
+const hm=t=>t==null?'–':new Date(t).toISOString().slice(11,16);const dk=t=>new Date(t).toISOString().slice(0,10);
+const dthm=t=>{if(t==null)return'–';const s=new Date(t).toISOString();return s.slice(8,10)+'/'+s.slice(5,7)+' '+s.slice(11,16)};
+const num=v=>{const x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(x)?0:x};
+// ---- อ่านไฟล์ ----
+function xlsx(){return new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>no(new Error('โหลดตัวอ่าน Excel ไม่ได้ (ต้องออนไลน์)'));document.head.appendChild(s)})}
+async function readRows(f){const X=await xlsx();const wb=X.read(await f.arrayBuffer(),{type:'array',cellDates:false});const ws=wb.Sheets[wb.SheetNames[0]];return X.utils.sheet_to_json(ws,{header:1,raw:false,defval:''})}
+function kind(h){const s=h.join('|');if(s.includes('OOS Number'))return'oos';if(s.includes('Picking task number'))return'pt';if(s.includes('Item Id')&&s.includes('Shortage Quantity'))return'od';if(s.includes('Order Number')&&s.includes('Delivered Time'))return'oe';return null}
+const NM={oe:'OrderExport',od:'OrderDetailExport',pt:'pick-task export',oos:'OOS export'};
+function O(n){return D.o[n]||(D.o[n]={n})}
+function ingest(k,rows){const h=rows[0].map(x=>String(x).trim());const I={};h.forEach((x,i)=>I[x]=i);const g=(r,c)=>I[c]==null?'':String(r[I[c]]==null?'':r[I[c]]).trim();let n=0;const seen=new Set();
+  for(let i=1;i<rows.length;i++){const r=rows[i];if(!r||!r.length)continue;
+    if(k==='oe'){const no=g(r,'Order Number');if(!no)continue;const o=O(no);const [sd]=g(r,'Original Expected Date').split(' - ');const st=g(r,'Original Expected Time').split(' - ');
+      Object.assign(o,{cust:g(r,'Customer Name'),ch:g(r,'Customer Channel'),grp:g(r,'Order Group'),typ:g(r,'Order Type'),dt:g(r,'Delivery Type'),st:g(r,'Order Status'),od:tB(g(r,'Order Date'),g(r,'Order Time')),s:tB(sd,st[0]),e:tB(sd,st[1]||st[0]),sl:g(r,'Original Expected Time'),ds:tB(g(r,'Dispatched Date'),g(r,'Dispatched Time')),dv:tB(g(r,'Delivered Date'),g(r,'Delivered Time')),drv:g(r,'Driver Name'),trip:g(r,'Trip Id'),rem:g(r,'Remarks'),amt:num(g(r,'Invoice Amount')),pay:g(r,'Payment Type')});n++}
+    else if(k==='od'){const no=g(r,'Order Number');if(!no)continue;const o=O(no);if(!seen.has(no)){seen.add(no);o.L=[]}
+      o.L.push({id:g(r,'Item Id'),nm:g(r,'Product Name'),dp:g(r,'Dept'),q:num(g(r,'Order Quantity')),f:num(g(r,'Fulfilled Quantity')),d:num(g(r,'Delivered Quantity')),sh:num(g(r,'Shortage Quantity')),c:num(g(r,'Cancelled Quantity'))});if(!o.st)o.st=g(r,'Order Status');n++}
+    else if(k==='pt'){const nos=g(r,'Order No.').split(/[,;\s]+/).filter(Boolean);const t={t:g(r,'Picking task number'),em:g(r,'Employee name'),ei:g(r,'Employee ID').replace(/^0+/,''),st:g(r,'Status'),s:tA(g(r,'Date started'))||tA(g(r,'Date created')),c:tA(g(r,'Date completed')),cr:tA(g(r,'Date created')),sku:num(g(r,'Total Picked SKU')),mu:num(g(r,'Total Picked MU')),mn:num(g(r,'Picking time(Minutes)')),sp:/true/i.test(g(r,'Short-pick'))};
+      nos.forEach(no=>{const o=O(no);if(!seen.has(no)){seen.add(no);o.P=[]}if(!o.P.some(x=>x.t===t.t))o.P.push(t)});n++}
+    else if(k==='oos'){const no=g(r,'Order Nmuber')||g(r,'Order Number');if(!no)continue;const o=O(no);if(!seen.has(no)){seen.add(no);o.X=[]}
+      o.X.push({no:g(r,'OOS Number'),st:g(r,'status'),rs:g(r,'OOS Reason'),op:g(r,'Operater'),t:tA(g(r,'OOS Create time')),it:g(r,'Item code'),ds:g(r,'Item description'),df:num(g(r,'Diff Num')),ac:num(g(r,'Actual Num')),pl:num(g(r,'Plan Num')),fb:g(r,'Operator name').replace(/^\d+\s*&\s*/,''),fr:g(r,'Short Reason -Floor'),ts:g(r,'Task status'),cn:g(r,'CN Reason -O2O'),au:g(r,'Auto Close Type'),dp:g(r,'Dept'),loc:g(r,'Shelf Location'),soh:g(r,'Available stock on hand'),lt:tA(g(r,'Latest outbound time'))});n++}}
+  return n}
+const FLD={oe:['cust','ch','grp','typ','dt','st','od','s','e','sl','ds','dv','drv','trip','rem','amt','pay'],od:['L'],pt:['P'],oos:['X']};
+function wipe(k){Object.values(D.o).forEach(o=>FLD[k].forEach(f=>delete o[f]));Object.keys(D.o).forEach(n=>{const o=D.o[n];if(!o.s&&!o.L&&!o.P&&!o.X&&!o.st)delete D.o[n]})}
+const MASK='ลูกค้า (ซ่อนชื่อ)';const hasMask=()=>Object.values(D.o||{}).some(o=>o&&o.cust===MASK);
+async function srvFull(pw){try{const r=await fetch('/api/data?k=oj',{cache:'no-store',headers:{'x-o2o-pw':pw}});if(r.status===404)return true;if(!r.ok)return false;const j=await r.json();if(j&&j.masked)return false;if(j&&j.data&&j.data.o){D=j.data;SV.at=j.updatedAt;SV.masked=false;save()}return true}catch(e){return false}}
+async function onFiles(fs){let pw=null;if(SV.on){$('st').textContent='ตรวจรหัส…';pw=await getPw();if(!pw){$('st').textContent='ยกเลิกการอัปโหลด (ต้องใส่รหัส Operation)';return}
+    if(SV.masked||hasMask()){$('st').textContent='กำลังดึงข้อมูลฉบับเต็ม…';if(!(await srvFull(pw))||hasMask()){$('st').textContent='ดึงข้อมูลฉบับเต็มไม่ได้ · ยกเลิกการอัปโหลดเพื่อไม่ให้ชื่อลูกค้าบนเว็บหาย';return}}}
+  $('st').textContent='กำลังอ่านไฟล์…';const out=[],got=[];
+  for(const f of fs){try{const rows=await readRows(f);let hi=0;for(let i=0;i<Math.min(rows.length,10);i++)if(kind(rows[i].map(String))){hi=i;break}const k=kind(rows[hi].map(String));
+      if(!k){out.push(`❌ ${f.name}: ไม่รู้จักไฟล์นี้`);continue}got.push({k,f,rows:rows.slice(hi)})}catch(e){out.push(`❌ ${f.name}: ${e.message}`)}}
+  // ไฟล์ใหม่ = แทนที่ข้อมูลเก่าของไฟล์ประเภทเดียวกันทั้งหมด (อัปหลายไฟล์ประเภทเดียวกันพร้อมกัน = รวมกัน)
+  [...new Set(got.map(x=>x.k))].forEach(wipe);const nm={},cnt={};
+  got.forEach(({k,f,rows})=>{cnt[k]=(cnt[k]||0)+ingest(k,rows);(nm[k]=nm[k]||[]).push(f.name)});
+  Object.keys(cnt).forEach(k=>{D.f[k]={name:nm[k].join(', '),n:cnt[k],at:Date.now()};out.push(`✅ ${NM[k]}: ${cnt[k].toLocaleString()} แถว`)});
+  if(D.f.oe)Object.keys(D.o).forEach(n=>{if(!D.o[n].st)delete D.o[n]});
+  save();const bad=out.filter(x=>x.startsWith('❌'));let msg=bad.length?bad.join(' · '):'อ่านไฟล์แล้ว · ไฟล์ใหม่แทนที่ข้อมูลเก่าของไฟล์ประเภทเดียวกันทั้งหมด';
+  if(SV.on&&got.length&&hasMask()){msg+=' · ไม่ได้ส่งขึ้นเว็บ (ข้อมูลในเครื่องนี้ชื่อลูกค้าถูกซ่อน)'}else if(SV.on&&got.length){$('st').textContent='กำลังส่งขึ้นเว็บ…';try{const x=await srvPut(pw,{data:D});if(x.ok){SV.at=x.j.updatedAt;msg+=' · ส่งขึ้นเว็บแล้ว ทุกคนเห็นชุดนี้'}else msg+=' · ส่งขึ้นเว็บไม่สำเร็จ: '+((x.j&&x.j.error)||'')+' (ดูได้เฉพาะเครื่องนี้)'}catch(e){msg+=' · เชื่อมต่อเว็บไม่ได้ (ดูได้เฉพาะเครื่องนี้)'}}
+  $('st').textContent=msg;UI.date='';render()}
+// ---- คำนวณ ----
+const PACK=/แพ็ค|แพค|แพ็ก|แพก|ถุง|กล่อง|ขวด|ซอง|กระป๋อง|ห่อ|ลัง|ชิ้น\s*\/|ก้อน\s*\/|[xX×]\s*\d|\d\s*[xX×]/;
+const KG=/(\d|\s|\()(กก\.?|kg)(\s|\)|\/|$)|ต่อ\s*กก|\/\s*กก|ประมาณ.*กก|ชั่งน้ำหนัก/i;
+const isW=l=>[l.q,l.d,l.f].some(v=>Math.abs(v-Math.round(v))>1e-6)||(KG.test(l.nm||'')&&!PACK.test(l.nm||''));
+function lineShort(l,rule){if(l.q<=0)return false;if(rule==='strict')return l.d<l.q-1e-6;if(rule==='p80')return l.d<l.q*0.8-1e-6;return isW(l)?l.d<l.q*0.9-1e-6:l.d<l.q-1e-6}
+const whole=o=>o.sl&&/^\d{2}:00:00\s*-\s*\d{2}:00:00$/.test(o.sl);
+const isRPK=t=>/^RPK/i.test(t.t);
+function derive(o,rule){const r={o};const P=(o.P||[]).slice().sort((a,b)=>(a.s||0)-(b.s||0));r.P=P;r.X=(o.X||[]).slice().sort((a,b)=>(a.t||0)-(b.t||0));
+  r.pend=P.reduce((m,t)=>Math.max(m,t.c||0),0)||null;r.pst=P.length?P[0].s:null;r.rpk=P.filter(isRPK);
+  const fsP=P.filter(t=>!isRPK(t)&&/short/i.test(t.st)).map(t=>t.c);const fsX=r.X.map(x=>x.t);r.fs=[...fsP,...fsX].filter(Boolean).sort((a,b)=>a-b)[0]||null;
+  r.del=o.st==='Delivered';r.pu=/pick ?up/i.test(o.typ||'')||/pick ?up/i.test(o.dt||'');r.kpi=r.del&&!r.pu&&whole(o)&&o.s!=null;
+  if(r.kpi&&o.dv!=null){r.early=o.dv<o.s-72e5;r.late=o.dv>o.e+18e5;r.ot=!r.early&&!r.late}else r.ot=null;
+  const L=o.L||[];r.SL=L.filter(l=>lineShort(l,rule));r.inf=o.L?r.SL.length===0:null;r.otif=r.ot!=null&&r.inf!=null?r.ot&&r.inf:null;
+  if(r.ot===false){r.lc=r.early?'ส่งเร็วเกิน (ก่อน Slot เกิน 2 ชม.)':(r.pend&&r.pend>o.e?'จัดเสร็จหลังหมด Slot':(o.ds&&o.ds>o.e?'ออกรถหลังหมด Slot':(r.pend&&o.ds&&o.ds-r.pend>3*36e5?'จัดเสร็จแล้วรอออกรถนาน (> 3 ชม.)':'ระหว่างขนส่ง / ส่งช้าหลังออกรถ')))}
+  r.SL.forEach(l=>{const X=r.X.filter(x=>x.it===l.id);l._X=X;const cn=X.filter(x=>/CN/i.test(x.st));const last=cn[cn.length-1];
+    l._rs=last&&last.cn?last.cn:(X.length&&X[X.length-1].fr?X[X.length-1].fr:(X.length?X[0].rs:(isW(l)?'ไม่มีบันทึก OOS · น้ำหนักขาด':'ไม่มีบันทึก OOS')));
+    l._by=X.length?(last?(last.fb||(last.au==='Auto CN'?'Auto CN':'ไม่ระบุชื่อ (กด CN เอง)')):(X[X.length-1].fb||'ยังไม่ปิด CN')):'—';
+    l._fp=X.length?X[0].op:'—';l._fr=X.length?X[0].rs:'—';const dx=X.find(x=>x.dp);l._dp=dx?dx.dp:(DEPT[+l.dp]?l.dp+'-'+DEPT[+l.dp]:'แผนก '+(l.dp||'?'))});
+  r.pk=[...new Set(P.filter(t=>!isRPK(t)).map(t=>t.em))];return r}
+const CHN=o=>/assist/i.test(o.ch||'')?'ASS':/makro\s*pro|mpro/i.test(o.ch||'')?'MKP':(o.ch||'อื่น ๆ');
+let R=[],RA=[];
+function compute(){RA=Object.values(D.o).filter(o=>o.s!=null&&dk(o.s)===UI.date).map(o=>derive(o,UI.rule));R=UI.ch?RA.filter(r=>CHN(r.o)===UI.ch):RA}
+// ---- แสดงผล ----
+const pct=(a,b)=>b?(a/b*100).toFixed(2)+'%':'–';
+function tbl(rows,key,total){if(!rows.length)return'<p class="note">ไม่มี</p>';const mx=Math.max(...rows.map(x=>x[1]));return'<table><tbody>'+rows.map(([k,v,extra])=>`<tr class="cl${UI.pick&&UI.pick.k===key&&UI.pick.v===k?' sel':''}" data-k="${E(key)}" data-v="${E(k)}"><td>${E(k)}${extra?` <span class="note">${E(extra)}</span>`:''}</td><td class="n">${v.toLocaleString()}</td><td class="n" style="width:60px">${total?pct(v,total).replace(/\.\d+%/,'%'):''}</td><td style="width:90px"><div class="bar"><i style="width:${v/mx*100}%"></i></div></td></tr>`).join('')+'</tbody></table>'}
+const cnt=(arr,f)=>{const m=new Map();arr.forEach(x=>{const k=f(x);if(k==null||k==='')return;m.set(k,(m.get(k)||0)+1)});return[...m.entries()].sort((a,b)=>b[1]-a[1])};
+function render(){const has=Object.keys(D.o).length;
+  if(SV.at&&!$('st').textContent)$('st').textContent='ข้อมูลบนเว็บ อัปเดต '+new Date(SV.at).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})+(SV.masked?' · 🔒 ซ่อนชื่อลูกค้า (เข้าแบบ Operation เพื่อดูชื่อ)':'');
+  const WH={oe:'สั่ง, Slot, ออกรถ, ส่งถึง, คนขับ',od:'สินค้าที่ขาด, แผนก, จำนวน',pt:'คนจัด, เวลาจัด, Re-pick',oos:'แจ้ง Short, สาเหตุ, คนปิด CN'};
+  $('files').innerHTML=['oe','od','pt','oos'].map((k,i)=>{const f=D.f[k];return`<div class="fc ${f?'ok':''}"><span class="n">${f?'✓':i+1}</span><div><b>${NM[k]}</b>${f?`<span>${E(f.name)} · ${f.n.toLocaleString()} แถว</span>`:`<div class="w">ใช้ดู: ${WH[k]}</div>`}</div></div>`}).join('');
+  $('drop').classList.toggle('cmp',!!D.f.oe);$('drop').querySelector('b').textContent=D.f.oe?'เพิ่ม / อัปไฟล์ใหม่':'ลากไฟล์มาวาง หรือกดเลือกไฟล์';
+  $('main').classList.toggle('hide',!has||!D.f.oe);if(!has||!D.f.oe){if(has&&!D.f.oe)$('st').textContent=($('st').textContent?$('st').textContent+' · ':'')+'ต้องมี OrderExport อย่างน้อย 1 ไฟล์';return}
+  const dates=[...new Set(Object.values(D.o).filter(o=>o.s!=null&&o.st).map(o=>dk(o.s)))].sort();const cntD=d=>Object.values(D.o).filter(o=>o.s!=null&&o.st&&dk(o.s)===d).length;
+  const best=dates.slice().sort((a,b)=>cntD(b)-cntD(a))[0];if(!UI.date||!dates.includes(UI.date))UI.date=best;
+  $('dsel').innerHTML=dates.map(d=>`<option value="${d}"${d===UI.date?' selected':''}>${d.slice(8)}/${d.slice(5,7)}/${d.slice(0,4)} · ${cntD(d)} ออเดอร์</option>`).join('');$('rule').value=UI.rule;
+  compute();
+  $('chs').innerHTML=[['','ทั้งหมด'],['MKP','MKP · Makro Pro'],['ASS','ASS · Assisted Sales']].map(([k,t])=>`<button class="chip${UI.ch===k?' on':''}" data-ch="${k}">${t}</button>`).join('');
+  {const g={};RA.forEach(r=>{const c=CHN(r.o);(g[c]=g[c]||[]).push(r)});const top=(arr,f)=>{const m=cnt(arr,f);return m.length?`${m[0][0]} (${m[0][1]})`:'–'};
+   const row=(c,A)=>{const K2=A.filter(r=>r.kpi&&r.ot!=null),n=K2.length,o=K2.filter(r=>r.otif).length,t=K2.filter(r=>r.ot).length,f=K2.filter(r=>r.inf).length;const SL2=[];K2.filter(r=>!r.inf).forEach(r=>r.SL.forEach(l=>SL2.push(l)));
+     return`<tr class="cl${UI.ch===c?' sel':''}" data-ch="${c==='รวม'?'':c}"><td><b>${E(c)}</b></td><td class="n">${A.length}</td><td class="n">${n}</td><td class="n" style="color:${n&&o/n>=.9?'var(--ok)':'var(--bad)'}"><b>${pct(o,n)}</b></td><td class="n">${pct(t,n)}</td><td class="n">${pct(f,n)}</td><td class="n">${n-f}</td><td class="n">${A.filter(r=>r.fs).length}</td><td>${E(top(SL2,l=>l._rs))}</td><td>${E(top(SL2,l=>l._dp))}</td></tr>`};
+   const ks=Object.keys(g).sort((a,b)=>a==='MKP'?-1:b==='MKP'?1:a.localeCompare(b));
+   $('cCh').innerHTML='<table><thead><tr><th>ช่องทาง</th><th>ออเดอร์</th><th>นับ KPI</th><th>OTIF</th><th>OnTime</th><th>InFull</th><th>ไม่ครบ</th><th>มี Short</th><th>สาเหตุขาดอันดับ 1</th><th>แผนกขาดมากสุด</th></tr></thead><tbody>'+ks.map(c=>row(c,g[c])).join('')+row('รวม',RA)+'</tbody></table>'}
+  const K=R.filter(r=>r.kpi&&r.ot!=null);const n=K.length,ot=K.filter(r=>r.ot).length,inf=K.filter(r=>r.inf).length,otif=K.filter(r=>r.otif).length;
+  const strictInf=K.filter(r=>(r.o.L||[]).every(l=>!lineShort(l,'strict'))).length;
+  const pu=R.filter(r=>r.pu).length,nw=R.filter(r=>r.del&&!r.pu&&!whole(r.o)).length,cx=R.filter(r=>/cancel/i.test(r.o.st)).length,pl=R.filter(r=>/placed/i.test(r.o.st)).length,nd=R.filter(r=>!r.del&&!/cancel/i.test(r.o.st)).length;
+  const kc=(t,v,s,ok)=>`<div class="k"><small>${t}</small><div class="v" style="color:${ok==null?'inherit':ok?'var(--ok)':'var(--bad)'}">${v}</div><div class="s">${s}</div></div>`;
+  $('kpis').innerHTML=kc('OTIF',pct(otif,n),`${otif} / ${n} ออเดอร์`,otif/n>=.9)+kc('OnTime',pct(ot,n),`ไม่ผ่าน ${n-ot} · เร็วเกิน ${K.filter(r=>r.early).length} · ช้า ${K.filter(r=>r.late).length}`,ot/n>=.95)+kc('InFull',pct(inf,n),`ไม่ผ่าน ${n-inf}${UI.rule!=='strict'?` · ถ้าต้องครบทุกชิ้น ${pct(strictInf,n)}`:''}`,inf/n>=.9)+kc('มี Short ตอนจัด',R.filter(r=>r.fs).length.toLocaleString(),`Re-pick ${R.reduce((a,r)=>a+r.rpk.length,0)} งาน · ปิด CN ${R.reduce((a,r)=>a+r.X.filter(x=>/CN/i.test(x.st)).length,0)} รายการ`,null)+kc(UI.ch?'ออเดอร์ '+UI.ch:'ออเดอร์ทั้งหมดของวัน',R.length.toLocaleString(),`นับ KPI ${n} · Pick up ${pu} · ยกเลิก ${cx} · ยังไม่ส่ง ${nd}${pl?` (Placed ${pl})`:''}${nw?` · Slot ไม่เต็มชั่วโมง ${nw}`:''}`,null);
+  const miss=['od','pt','oos'].filter(k=>!D.f[k]);$('warn').classList.toggle('hide',!miss.length);$('warn').innerHTML=miss.length?'ยังไม่มีไฟล์ '+miss.map(k=>NM[k]).join(', ')+' · ส่วนที่ต้องใช้ไฟล์นี้จะยังไม่ครบ':'';
+  const bad=K.filter(r=>!r.otif);
+  $('cOtif').innerHTML=tbl([['ส่งไม่ตรงเวลาอย่างเดียว',bad.filter(r=>!r.ot&&r.inf).length],['ของไม่ครบอย่างเดียว',bad.filter(r=>r.ot&&!r.inf).length],['ทั้งส่งไม่ตรงเวลาและของไม่ครบ',bad.filter(r=>!r.ot&&!r.inf).length]].filter(x=>x[1]),'otif',bad.length);
+  const LT=K.filter(r=>r.ot===false);$('cLate').innerHTML=tbl(cnt(LT,r=>r.lc),'lc',LT.length);
+  const SL=[];K.filter(r=>!r.inf).forEach(r=>r.SL.forEach(l=>SL.push({r,l})));
+  $('cRsn').innerHTML=tbl(cnt(SL,x=>x.l._rs),'rs',SL.length);$('cDept').innerHTML=tbl(cnt(SL,x=>x.l._dp),'dp',SL.length);$('cItem').innerHTML=tbl(cnt(SL,x=>x.l.nm).slice(0,12),'it',SL.length);
+  $('cPick').innerHTML=tbl(cnt(SL,x=>x.l._fp==='—'?null:x.l._fp).slice(0,12),'fp',null);$('cCn').innerHTML=tbl(cnt(SL,x=>x.l._by==='—'?null:x.l._by).slice(0,12),'by',null);$('cOos').innerHTML=tbl(cnt(SL,x=>x.l._fr==='—'?null:x.l._fr),'fr',null);
+  $('cSlot').innerHTML=tbl(cnt(LT,r=>r.o.sl.replace(/:00(?=\s|$)/g,'')),'sl',null);$('cDrv').innerHTML=tbl(cnt(LT,r=>r.o.drv||'(ไม่ระบุ)'),'drv',null);
+  renderList()}
+const FL=[['bad','ไม่ผ่าน OTIF'],['late','ส่งไม่ตรงเวลา'],['nf','ของไม่ครบ'],['short','มี Short ตอนจัด'],['all','ทั้งหมด']];
+function match(r){const p=UI.q.trim()?null:UI.pick;if(p){const o=r.o;if(p.k==='otif'){const a=p.v.startsWith('ส่งไม่ตรงเวลาอย่างเดียว'),b=p.v.startsWith('ของไม่ครบอย่างเดียว');if(!(r.kpi&&!r.otif))return false;if(a&&!(r.ot===false&&r.inf))return false;if(b&&!(r.ot&&!r.inf))return false;if(!a&&!b&&!(r.ot===false&&!r.inf))return false}
+    else if(p.k==='lc'){if(r.lc!==p.v)return false}else if(p.k==='sl'){if(!(r.ot===false&&o.sl.replace(/:00(?=\s|$)/g,'')===p.v))return false}else if(p.k==='drv'){if(!(r.ot===false&&(o.drv||'(ไม่ระบุ)')===p.v))return false}
+    else{const f={rs:'_rs',dp:'_dp',it:'nm',fp:'_fp',by:'_by',fr:'_fr'}[p.k];if(!(r.kpi&&!r.inf&&r.SL.some(l=>l[f]===p.v)))return false}}
+  else if(!UI.q.trim()){const f=UI.flt;if(f==='bad'&&!(r.kpi&&!r.otif))return false;if(f==='late'&&r.ot!==false)return false;if(f==='nf'&&!(r.kpi&&!r.inf))return false;if(f==='short'&&!r.fs)return false}
+  const q=UI.q.trim().toLowerCase();if(q){const o=r.o;const s=[o.n,o.cust,o.drv,...(o.L||[]).map(l=>l.nm),...r.P.map(t=>t.em),...r.X.map(x=>x.op+' '+x.fb)].join(' ').toLowerCase();if(!q.split(/\s+/).every(t=>s.includes(t)))return false}return true}
+function renderList(){$('of').innerHTML=FL.map(([k,t])=>`<button class="chip${!UI.pick&&UI.flt===k?' on':''}" data-f="${k}">${t}</button>`).join('')+(UI.pick?`<button class="chip on" data-f="x">✕ ${E(UI.pick.v)}</button>`:'');
+  const L=R.filter(match).sort((a,b)=>(a.o.s||0)-(b.o.s||0)||String(a.o.n).localeCompare(b.o.n));$('fnote').textContent=`${L.length} ออเดอร์ · กดแถวเพื่อดูไทม์ไลน์`+(UI.q.trim()?' · ค้นหาจากทุกออเดอร์ของวันที่เลือก':UI.pick?' · กรองจากตารางสรุป (กดตารางเดิมซ้ำหรือ ✕ เพื่อยกเลิก)':'');
+  $('ol').innerHTML=L.slice(0,400).map(r=>{const o=r.o;const pill=r.ot==null?`<span class="pill p-n">${E(o.st||'-')}</span>`:(r.ot?'<span class="pill p-ok">ตรงเวลา</span>':`<span class="pill p-bad">${r.early?'เร็วเกิน':'ช้า'}</span>`)+' '+(r.inf==null?'':r.inf?'<span class="pill p-ok">ครบ</span>':'<span class="pill p-bad">ไม่ครบ</span>');
+    const cc=CHN(o);return`<tr class="cl" data-o="${E(o.n)}"><td><b>${E(o.n)}</b> <span class="pill ${cc==='ASS'?'p-w':'p-n'}">${E(cc)}</span><br><span class="note">${E(o.cust||'')}</span></td><td class="n">${E((o.sl||'').replace(/:00(?=\s|$)/g,''))}</td><td class="n">${hm(o.dv)}</td><td>${pill}</td><td>${r.fs?`Short ${hm(r.fs)}${r.rpk.length?` · RPK ${r.rpk.length}`:''}`:''}${r.SL.length?`<br><span class="note">${r.SL.slice(0,2).map(l=>E(l.nm)).join(', ')}${r.SL.length>2?' …':''}</span>`:''}</td><td>${E(r.pk.join(', '))}</td></tr>`}).join('')+(L.length>400?`<tr><td colspan="6" class="note">แสดง 400 จาก ${L.length} ออเดอร์ · ใช้ช่องค้นหาเพื่อหาออเดอร์</td></tr>`:'')}
+function journey(no){const o=D.o[no];if(!o)return;const r=derive(o,UI.rule);const ev=[];const P=r.P;
+  if(o.od)ev.push([o.od,'','ลูกค้าสั่งซื้อ',`${E(o.ch||'')} · ${E(o.grp||'')} · ${E(o.pay||'')} · ${o.amt?o.amt.toLocaleString()+' บาท':''}`]);
+  P.forEach(t=>{const rp=isRPK(t);ev.push([t.s,rp?'fl':'',`${rp?'Re-pick':'เริ่มจัด'} · ${E(t.em)}`,`${E(t.t)}`]);ev.push([t.c,/short/i.test(t.st)?'sh':'ok',`${rp?'Re-pick ':'จัด'}เสร็จ · ${/short/i.test(t.st)?'<b style="color:var(--bad)">Short</b>':'ครบ'}`,`${t.sku} SKU · ${t.mu} MU · ${t.mn} นาที`])});
+  r.X.forEach(x=>{const cn=/CN/i.test(x.st);ev.push([x.t,'sh',`แจ้ง Short · ${E(x.ds)} <span class="pill ${cn?'p-bad':'p-w'}">${cn?'ปิด CN':'Re-pick'}</span>`,
+    `แจ้งโดย ${E(x.op)} · "${E(x.rs)}" · ได้ ${x.ac}/${x.pl} · ${E(x.dp)}${x.loc?' · ล็อก '+E(x.loc):''}`+
+    ((x.fb||x.fr)?`<br>หน้าร้าน: ${E(x.fb||'-')}${x.fr?' · '+E(x.fr):''}${x.ts?' · งาน '+E(x.ts):''}`:'')+
+    `<br>${cn?`ปิด CN${x.cn?': '+E(x.cn):''}${x.au?' · '+E(x.au):''}${!x.fb&&x.au!=='Auto CN'?' · <i>ไม่มีชื่อคนกด CN ในไฟล์</i>':''}`:`ส่งไป Re-pick${x.au?' ('+E(x.au)+')':''}`}`])});
+  if(o.ds)ev.push([o.ds,'','ออกรถ',`${E(o.drv||'')} · ${E(o.trip||'')}`]);if(o.dv)ev.push([o.dv,r.ot?'ok':'sh','ส่งถึงลูกค้า',r.ot==null?'':(r.ot?'ตรงเวลา':(r.early?'ส่งเร็วเกิน':'ส่งช้า'))]);
+  ev.sort((a,b)=>(a[0]||0)-(b[0]||0));
+  const badge=(r.ot==null?`<span class="pill p-n">${E(o.st||'')}</span>`:(r.ot?'<span class="pill p-ok">OnTime ✓</span>':'<span class="pill p-bad">OnTime ✗</span>'))+' '+(r.inf==null?'':(r.inf?'<span class="pill p-ok">InFull ✓</span>':'<span class="pill p-bad">InFull ✗</span>'));
+  $('jrP').innerHTML=`<div class="row"><h2 id="jrT" style="margin:0">${E(o.n)}</h2><button class="btn g sm" id="jrX" style="margin-left:auto">✕ ปิด</button></div>
+   <p class="sub"><span class="pill ${CHN(o)==='ASS'?'p-w':'p-n'}">${E(CHN(o))}</span> ${E(o.cust||'')} · Slot ${E((o.sl||'').replace(/:00(?=\s|$)/g,''))} ${o.s?dk(o.s).slice(8)+'/'+dk(o.s).slice(5,7):''}</p><div>${badge}${r.lc?` <span class="pill p-w">${E(r.lc)}</span>`:''}</div>
+   <div class="tl" style="margin-top:14px">${ev.map(e=>`<div class="ev ${e[1]}"><time>${dthm(e[0])}</time><b>${e[2]}</b><div class="m">${e[3]}</div></div>`).join('')}</div>
+   ${r.SL.length?`<h3 style="margin-top:14px">สินค้าที่ขาด (${r.SL.length})</h3><div class="tbl"><table><thead><tr><th>สินค้า</th><th>สั่ง</th><th>ได้</th><th>แผนก</th><th>สาเหตุ / คนปิด</th></tr></thead><tbody>${r.SL.map(l=>`<tr><td>${E(l.nm)}</td><td class="n">${l.q}</td><td class="n">${l.d}</td><td>${E(l._dp)}</td><td>${E(l._rs)}<br><span class="note">${E(l._by)}</span></td></tr>`).join('')}</tbody></table></div>`:''}
+   ${o.L?`<p class="note">ทั้งหมด ${o.L.length} รายการ · ${o.rem?'หมายเหตุ: '+E(o.rem):''}</p>`:''}`;
+  $('jr').classList.remove('hide');$('jrX').focus()}
+// ---- events ----
+$('fi').addEventListener('change',e=>{if(e.target.files.length)onFiles([...e.target.files]);e.target.value=''});
+const dr=$('drop');['dragover','dragenter'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add('on')}));['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('on')}));dr.addEventListener('drop',e=>{if(e.dataTransfer.files.length)onFiles([...e.dataTransfer.files])});
+$('clr').addEventListener('click',async()=>{if(!confirm(SV.on?'ล้างข้อมูล Order Journey บนเว็บ (ทุกคนจะไม่เห็นข้อมูลนี้แล้ว)?':'ล้างข้อมูล Order Journey ที่อัปไว้ในเครื่องนี้?'))return;if(SV.on){const pw=await getPw();if(!pw)return;const x=await srvPut(pw,{clear:true});if(!x.ok){alert('ล้างบนเว็บไม่สำเร็จ');return}}D={o:{},f:{}};ls('oj.v1',null);UI.pick=null;$('st').textContent='ล้างข้อมูลแล้ว';render()});
+$('dsel').addEventListener('change',e=>{UI.date=e.target.value;UI.pick=null;render()});$('rule').addEventListener('change',e=>{UI.rule=e.target.value;render()});
+document.addEventListener('click',e=>{const ch=e.target.closest('[data-ch]');if(ch){const v=ch.dataset.ch;UI.ch=(ch.tagName==='TR'&&UI.ch===v)?'':v;UI.pick=null;render();return}
+  const t=e.target.closest('tr.cl[data-k]');if(t){const k=t.dataset.k,v=t.dataset.v;UI.pick=UI.pick&&UI.pick.k===k&&UI.pick.v===v?null:{k,v};render();if(UI.pick)$('olT').scrollIntoView({behavior:'smooth'});return}
+  const o=e.target.closest('tr.cl[data-o]');if(o){journey(o.dataset.o);return}const f=e.target.closest('[data-f]');if(f){if(f.dataset.f==='x')UI.pick=null;else{UI.flt=f.dataset.f;UI.pick=null}renderList();return}
+  if(e.target.id==='jrX'||e.target.id==='jr')$('jr').classList.add('hide')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('jr').classList.add('hide')});
+let qt;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{UI.q=e.target.value;renderList()},150)});
+render();srvGet();
+})();
+</script></body></html>
