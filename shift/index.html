@@ -49,15 +49,21 @@ th,td{padding:0;text-align:center;border-right:1px solid var(--line);border-bott
 .cov th,.cov td{padding:6px 6px;min-width:34px}
 .cov th:first-child,.cov td:first-child,.ros th:first-child,.ros td:first-child{position:sticky;left:0;background:var(--bg);text-align:left;padding:4px 10px;z-index:1;min-width:120px}
 .cov{border-collapse:separate;border-spacing:0}.cov tr:nth-child(even) td{background:var(--we)}.cov td{border-right:0}.cov .short{background:#ef4444!important;color:#fff;font-weight:700;border-radius:6px}
-.cov .hol{color:#e11d48;font-weight:700}.cov tr.tot td{font-weight:700;border-top:2px solid var(--line)}.cov tr.tot[data-k]{cursor:pointer}.cov tr.tot[data-k]:hover td{background:var(--we)}.tg{border:0;background:none;color:inherit;font:inherit;width:24px;min-height:28px;margin-right:4px;cursor:pointer;border-radius:4px}.tg:focus-visible{outline:2px solid var(--slt)}.cov tr.sub td{color:var(--mut);font-size:12px;padding-top:3px;padding-bottom:3px}.cov tr.sub td:first-child{padding-left:26px;font-size:12.5px}.cov tr.sub:nth-child(even) td,.cov tr.sub td{background:var(--bg)}
+.cov .hol{color:#e11d48;font-weight:700}.cov tr.tot td{font-weight:700;border-top:2px solid var(--line)}.cov tr.tot[data-k]{cursor:pointer}.cov tr.tot[data-k]:hover td{background:var(--we)}.tg{border:0;background:none;color:inherit;font:inherit;width:24px;min-height:28px;margin-right:4px;cursor:pointer;border-radius:4px}.tg:focus-visible{outline:2px solid var(--slt)}.cov tr.sub td{color:var(--mut);font-size:12px;padding-top:3px;padding-bottom:3px}.cov tr.sub td:first-child{padding-left:26px;font-size:12.5px}.cov tr.sub:nth-child(even) td,.cov tr.sub td{background:var(--bg)}.cov tr.sa td{color:#0f766e;font-weight:600}.cov tr.sa.ae td{color:#7c3aed}
 .ros{border-collapse:separate;border-spacing:3px;font-size:12.5px}.ros th,.ros td{border:0}.ros th{font-weight:600;color:var(--mut);padding:4px 2px;border-radius:6px;font-size:12px}.ros th.we{background:var(--we);color:var(--ink)}.ros th.hol{color:#e11d48;background:light-dark(#ffe4e6,#3f1820)}.ros td{width:36px;min-width:36px;height:34px;font-weight:600;border-radius:7px;transition:transform .08s}.ros td[data-d]:hover{transform:scale(1.08)}.ros td.od{min-width:62px;font-size:12px;font-weight:500;padding:0 6px;color:var(--mut);background:var(--we)}.ros .d0{min-width:40px;opacity:.75;box-shadow:4px 0 0 -1px var(--bg),6px 0 0 -1px var(--line)}.ros td.nm{min-width:230px;max-width:280px;white-space:normal;line-height:1.25;font-weight:400;font-size:13px;padding:4px 10px}.ros td.nm .hint{font-size:12px}
 .v31{background:var(--c31b);color:var(--c31t)}.v01{background:var(--c01b);color:var(--c01t)}.v07{background:var(--c07b);color:var(--c07t)}
 .voff{background:#0b0b0c;color:#fff;font-size:11px;letter-spacing:.02em;box-shadow:inset 0 0 0 1px light-dark(transparent,#7c8794)}.voff.mv{color:#ff4d4f}.vcdo{background:#f43f5e;color:#fff}.val{background:var(--calb);color:var(--calt)}.vsh{background:light-dark(#e2e8f0,#2a3a44);color:light-dark(#334155,#e2e8f0)}
 .chg{box-shadow:inset 0 0 0 2px var(--ink)}
-.ros td[data-d]{cursor:pointer}.ros td[data-d]:focus-visible{outline:3px solid var(--slt);outline-offset:-3px}
+.ros td[data-d]{cursor:pointer}
+.ros .ods{display:none}.ros tr.grh td{background:light-dark(#e2e8f0,#1e293b)!important;height:22px!important;font-weight:700;text-align:left;padding:2px 10px!important;border-radius:6px;color:var(--ink);cursor:default}
+.ros td.man{box-shadow:none!important;position:relative}.ros td.man::after{content:'';position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 1.5px #fff}
+.ros.fit{border-spacing:2px;font-size:11px}.ros.fit td{width:25px;min-width:25px;height:26px;border-radius:5px;font-size:11px;padding:0}.ros.fit td.voff{font-size:9.5px;letter-spacing:0}.ros.fit th{font-size:10.5px;padding:2px 0}
+.ros.fit td.nm{min-width:135px!important;max-width:150px;font-size:11.5px;line-height:1.2;padding:2px 6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ros.fit td.nm .hint{font-size:10px}
+.ros.fit td.od{width:24px;min-width:24px;font-size:10.5px}.ros.fit .odl{display:none}.ros.fit .ods{display:inline}.ros.fit td.man::after{width:5px;height:5px;top:2px;right:2px}
+.ros td[data-d]:focus-visible{outline:3px solid var(--slt);outline-offset:-3px}
 .man{box-shadow:inset 0 0 0 2px #f59e0b,0 0 0 1px #f59e0b}.err{box-shadow:inset 0 0 0 2px #ef4444,0 0 0 2px #ef4444}
-.pop{position:absolute;z-index:20;background:var(--bg);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px;width:min(300px,92vw)}
-.popb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pop{position:absolute;z-index:20;background:var(--bg);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px;width:min(340px,94vw)}
+.popb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .popb button{min-height:44px;border:1px solid var(--line);font:600 15px Inter,"Noto Sans Thai",sans-serif;cursor:pointer;color:inherit;border-radius:2px}
 .popb .voff,.popb .vcdo,.popb .val{color:#fff}.popb .voff{font-size:13px}.popb button{border:0}.popb button:disabled{opacity:.3;cursor:not-allowed}.popb .clr{background:var(--bg);font-weight:500;font-size:13px;border:1px solid var(--line)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:10px 0 16px}.legend i{display:inline-block;width:26px;height:18px;vertical-align:-4px;margin-right:6px;border-radius:5px}
@@ -73,23 +79,65 @@ th,td{padding:0;text-align:center;border-right:1px solid var(--line);border-bott
 .hist th,.hist td{padding:8px 10px;text-align:left;font-size:14px}.hist .acts{display:flex;gap:6px}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hrbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 26px;background:#f8fafc}.stf-msg{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px 12px;font-size:14px}.stf-todo{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px 12px;margin:8px 0}.stf-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 0;border-top:1px dashed #fed7aa;font-size:14px}.stf-form{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fafafa}.tblw{overflow-x:auto}.stf-t{width:100%;border-collapse:collapse;font-size:14px}.stf-t thead th{position:sticky;top:0;background:#fff;z-index:1}.stf-t .btn.sm{padding:3px 8px;font-size:12px}.stf-t th,.stf-t td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}.stf-b{border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap}.lockbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fef3c7;color:#78350f;font-size:14px}.lockbar.ok{background:#dcfce7;color:#14532d}body.ro #ros td[data-i]{cursor:default}.othset{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.othset summary{font-weight:600;cursor:pointer;min-height:36px;display:flex;align-items:center}.othset .chips{max-height:none}.chip.sm{min-height:32px;padding:2px 8px;gap:4px;font-size:13px}.chip.sm input{width:16px;height:16px}.tplbox{margin-top:14px;border:1px dashed var(--line);padding:8px 12px}.tplbox summary{font-weight:600;cursor:pointer;min-height:36px;display:flex;align-items:center}.rosq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px}.rosq input{flex:1 1 280px;max-width:460px;min-height:44px;font-size:16px}#ros tr.qhide{display:none}#ros tr.qhit td.nm{box-shadow:inset 4px 0 0 #f59e0b}.dpick{display:inline-flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}.dpick label{margin:0;white-space:nowrap}.dpick select{min-height:40px;min-width:140px}.dpick .btn{white-space:nowrap}
+th.cT{background:#f59e0b!important;color:#fff!important;position:relative}th.cT::after{content:'วันนี้';display:block;font-size:9px;line-height:1}
+td.cT{box-shadow:inset 2px 0 0 #f59e0b,inset -2px 0 0 #f59e0b}
+th.cS{background:#1d4ed8!important;color:#fff!important}th.cS.cT::after{content:'วันนี้ · เลือก'}
+td.cS{box-shadow:inset 3px 0 0 #1d4ed8,inset -3px 0 0 #1d4ed8}td.cS.cT{box-shadow:inset 3px 0 0 #1d4ed8,inset -3px 0 0 #f59e0b}
+#ros th[data-dd],#cov th[data-dd]{cursor:pointer}
+#dayInfo b{color:var(--ink)}body.pk .op,body.pk #lockBar,body.pk [data-mact="edit"],body.pk [data-mact="vers"],body.pk [data-mact="del"],body.pk .vers{display:none!important}
+body.pk #ros td[data-i]{cursor:default}
+.rgate{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.rbox{background:var(--bg);color:var(--ink);max-width:420px;width:100%;padding:22px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.rbox h2{margin:0 0 14px}.rwel{margin:0;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#1d4ed8;font-weight:700}.rbox .rttl{margin:0 0 6px;font-size:30px;line-height:1.15}
+.rbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:14px 16px;margin:0 0 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+.rbtn b{font-size:18px}.rbtn span{font-size:13px;color:var(--mut)}.rbtn:hover,.rbtn:focus-visible{border-color:#1d4ed8}
+.imgrow{margin:0 0 10px;gap:8px}
+#shotDay{position:fixed;left:-10000px;top:0;width:720px;background:#fff;color:#0f172a;font-family:'Sarabun','Tahoma',sans-serif;padding:22px}
+#shotDay h3{margin:0;font-size:24px}#shotDay .sd-sub{color:#475569;margin:2px 0 14px;font-size:15px}
+#shotDay .sd-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#shotDay .sd-c{border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+#shotDay .sd-h{display:flex;justify-content:space-between;align-items:baseline;padding:7px 10px;font-weight:700;font-size:16px}
+#shotDay .sd-h small{font-weight:400;font-size:12px}
+#shotDay ol{margin:0;padding:6px 10px 8px 30px;font-size:14px;line-height:1.55}
+#shotDay .sd-t{color:#64748b;font-size:12px}
+#shotDay .sd-f{margin-top:12px;color:#64748b;font-size:12px}
+.shotbox #ros th,.shotbox #ros td{position:static!important;left:auto!important;right:auto!important}.shotbox #ros{border-collapse:separate}.att-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 12px}
+.att-k div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card,#fff)}.att-k b{display:block;font-size:22px}
+.att-t{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}.att-t th,.att-t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.att-t th{text-align:center;background:var(--soft,#f1f5f9)}
+#ros td.nowork{outline:3px solid #f59e0b;outline-offset:-3px}
 </style></head><body>
-<header class="band" style="padding-bottom:0"><div class="wrap">
+<div id="roleGate" class="rgate hide" role="dialog" aria-modal="true" aria-labelledby="rgT"><div class="rbox">
+ <p class="rwel">Welcome</p><h2 id="rgT" class="rttl">O2O Salaya</h2>
+ <p class="hint" style="margin:0 0 14px">เลือกการเข้าใช้งาน</p>
+ <button class="rbtn" id="rgPk"><b>Staff</b><span>ดูตารางกะ · ค้นหาชื่อ / รหัสพนักงาน</span></button>
+ <button class="rbtn" id="rgOp"><b>Operation</b><span>จัดกะ แก้ไข บันทึก ดูได้ทั้งหมด · ต้องใส่รหัส</span></button>
+ <p class="hint" id="rgMsg" role="status"></p>
+</div></div>
+<header class="band" style="padding-bottom:0"><div class="wrap"><button class="btn ghost sm hide" id="rgSwitch" style="float:right">เปลี่ยนโหมด</button>
 <span class="tab">O2O · Picker</span>
 <h1>จัดกะ Picker อัตโนมัติ</h1>
-<p class="lead">อัปโหลดไฟล์ตารางกะ เลือกชีทของเดือน แล้วกดจัดกะ ระบบจะจัดกะทั้งเดือนตามกฎด้านล่าง และส่งไฟล์ Excel เดิมกลับมาพร้อมกะที่จัดแล้ว รูปภาพ สี และชีทอื่นอยู่ครบ ไฟล์ประมวลผลในเครื่องของคุณเท่านั้น</p>
+<p class="lead op">อัปโหลดไฟล์ตารางกะ เลือกชีทของเดือน แล้วกดจัดกะ ระบบจะจัดกะทั้งเดือนตามกฎด้านล่าง และส่งไฟล์ Excel เดิมกลับมาพร้อมกะที่จัดแล้ว รูปภาพ สี และชีทอื่นอยู่ครบ ไฟล์ประมวลผลในเครื่องของคุณเท่านั้น</p>
 </div></header>
 
 <section class="band" id="savedBand" style="padding-bottom:0"><div class="wrap">
- <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">ตารางกะที่ทำไว้</h2><span class="hint">เลือกเดือนเพื่อดูหรือแก้ไข · เก็บในเบราว์เซอร์ของเครื่องนี้</span></div>
+ <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">ตารางกะที่ทำไว้</h2><span class="hint" id="savedHint">เลือกเดือนเพื่อดูหรือแก้ไข · เก็บในเบราว์เซอร์ของเครื่องนี้</span></div>
  <div class="months" id="months"></div>
- <details id="histBox"><summary>ประวัติการบันทึกทั้งหมด (ทุกเวอร์ชัน)</summary>
+  <details class="tplbox op" id="tplBox"><summary>📄 ดาวน์โหลด Template ตารางกะ (กรอก OFF / AL / ลา ก่อนให้ระบบจัด)</summary>
+    <p class="hint">ไฟล์ Excel ของเดือนที่จะจัด มีรายชื่อทุกตำแหน่ง และลง OFF ประจำไว้ให้แล้ว ให้กรอก AL / ลา / CDO หรือกะที่อยากล็อกไว้ ช่องว่าง = ให้ระบบจัด แล้วอัปไฟล์นี้ในขั้นที่ 1 ด้านล่างได้เลย</p>
+    <div class="nums"><div><label for="tplM">เดือน</label><select id="tplM"></select></div><div><label for="tplY">ปี (ค.ศ.)</label><input type="number" id="tplY" min="2024" max="2100"></div><div><label for="tplHol">วันนักขัต / CDO</label><input type="text" id="tplHol" placeholder="เช่น 1 วันขึ้นปีใหม่"></div></div>
+    <p id="tplWhich" class="hint" style="font-weight:600"></p>
+    <label class="chip" style="margin-top:4px"><input type="checkbox" id="tplOff" checked> ลง OFF ตามวันหยุดประจำไว้ให้</label>
+    <div class="row" style="margin-top:10px"><button class="btn red" id="tplBtn">ดาวน์โหลด Template</button><span class="hint" id="tplMsg" role="status"></span></div>
+  </details>
+  <details class="tplbox op" id="stfBox"><summary>👥 ทะเบียนพนักงาน (เข้าใหม่ / ลาออก / ย้าย)</summary><div id="stfIn"><p class="hint">กำลังโหลด…</p></div></details>
+ <details id="histBox" class="op"><summary>ประวัติการบันทึกทั้งหมด (ทุกเวอร์ชัน)</summary>
   <p class="hint">ล่าสุด 40 รายการ · "ดู" และ "แก้ต่อ" ได้โดยไม่ต้องอัปโหลดไฟล์ · ถ้าจะจัดกะใหม่หรือดาวน์โหลดไฟล์เดิม ต้องอัปโหลดไฟล์ก่อน</p>
   <div id="hist"></div><p class="hint" id="histMsg" role="status"></p>
  </details>
 </div></section>
 
-<section class="band"><div class="wrap grid2">
+<section class="band op"><div class="wrap grid2">
  <div class="panel">
   <h2>1. ไฟล์และเดือน</h2>
   <label class="drop" id="drop" for="file"><input type="file" id="file" accept=".xlsx"><span class="btn ghost" aria-hidden="true">เลือกไฟล์ .xlsx</span><span id="fname">หรือลากไฟล์มาวางตรงนี้</span></label>
@@ -128,11 +176,20 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
   <label>ไม่ต้องจัด (คงกะเดิมไว้)</label>
   <div class="chips" id="excl"><span class="hint">เลือกไฟล์ก่อน</span></div>
   <p class="hint">ระบบติ๊กคนที่ใช้กะอื่นที่ไม่ใช่ 01, 07, 31 เป็นหลักไว้ให้ คนกลุ่มนี้ไม่ถูกนับในยอดคนต่อกะ</p>
+  <details class="othset"><summary>กฎตำแหน่งอื่น (ใช้กับปุ่ม "จัดทุกตำแหน่ง")</summary>
+  <label>SM กะเช้า</label><div class="chips" data-oth="smM"></div>
+  <label>SM กะ cover ปิดร้าน</label><div class="chips" data-oth="smC"></div>
+  <label>Supv./Admin Opr. กะกลางวัน (สลับกับกะดึก 31)</label><div class="chips" data-oth="oprDay"></div>
+  <label>Admin Deli / CS กะเปิดร้าน</label><div class="chips" data-oth="delO"></div>
+  <label>Admin Deli / CS กะปิดร้าน</label><div class="chips" data-oth="delC"></div>
+  <label class="chip" style="margin-top:10px"><input type="checkbox" id="aec47"> ให้ Loader ต่างชาติเข้ากะ 47 แทนได้ เมื่อ Loader คนไทยหยุด</label>
+  <p class="hint">ติ๊กได้หลายกะ ระบบจะเลือกกะที่ทำให้ครบกฎมากที่สุด · เวลากะดูได้ในตาราง "เวลากะ" ด้านล่างสุด</p>
+  </details>
  </div>
 </div>
-<div class="wrap" style="margin-top:20px">
+<div class="wrap op" style="margin-top:20px">
  <div class="msg ok hide" id="savedBar"><div class="row"><span id="savedTxt"></span><button class="btn" id="openSaved">เปิดล่าสุดเพื่อแก้ต่อ</button></div></div>
- <div class="row"><button class="btn red" id="run" disabled>จัดกะทั้งเดือน</button><button class="btn ghost" id="asis" disabled>ไม่ต้องจัด (ใช้ตารางที่จัดเองแล้ว · ทุกตำแหน่ง)</button><span id="status" class="hint" role="status"></span></div>
+ <div class="row"><button class="btn red" id="run" disabled>จัดกะทั้งเดือน (Picker)</button><button class="btn red" id="runAll" disabled>จัดทุกตำแหน่ง</button><button class="btn ghost" id="asis" disabled>ไม่ต้องจัด (ใช้ตารางที่จัดเองแล้ว · ทุกตำแหน่ง)</button><span id="status" class="hint" role="status"></span></div>
  <div class="bar hide" id="bar"><i></i></div>
  <details style="margin-top:16px"><summary>กฎที่ระบบใช้</summary><ul class="list">
   <li>วิธีลง OFF มี 2 แบบ: (1) ลงใหม่ตามวันหยุดประจำในคอลัมน์ OFF โดยลบ OFF และ OFF-CDO เดิมก่อน (2) ใช้ OFF และ OFF-CDO ที่ลงไว้ในชีทโดยไม่ย้าย ถ้าใครยังไม่มี OFF ในชีทเลย ระบบจะลงให้ตามคอลัมน์ OFF ส่วน AL, CDO และลาไม่ถูกแตะทั้งสองแบบ</li>
@@ -146,29 +203,43 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
 </div></section>
 
 <section class="band hide" id="out" style="border-top:1px solid var(--line)"><div class="wrap">
- <div class="msg hide" id="viewBar"><div class="row"><span id="viewTxt"></span><button class="btn ghost" id="backEdit">แก้ต่อ</button></div></div>
+ <div class="msg hide op" id="viewBar"><div class="row"><span id="viewTxt"></span><button class="btn ghost" id="backEdit">แก้ต่อ</button></div></div>
  <h2 id="outTitle">ผลการจัดกะ</h2>
- <div class="stats" id="stats"></div>
+ <div class="op"><div class="stats" id="stats"></div>
  <div id="msgs"></div>
  <div class="row" style="margin:8px 0 8px"><button class="btn red" id="dl">ดาวน์โหลดไฟล์เดิมพร้อมกะ</button><span id="dlmsg" class="hint" role="status"></span></div>
  <div class="row" style="margin:0 0 22px"><button class="btn" id="ex">Export ตารางกะ (.xlsx)</button><button class="btn ghost" id="cp">คัดลอกตาราง</button><span id="exmsg" class="hint" role="status"></span></div>
+ <div class="hrbox"><b>📤 ส่ง HR</b>
+  <div class="nums" style="margin-top:6px"><div><label for="hrDept">Department</label><input id="hrDept"></div><div><label for="hrMk">ผู้จัดทำ (ชื่อใต้ช่องเซ็น)</label><input id="hrMk" placeholder="เช่น สมชาย แท่งทอง SM. O2O ST.68"></div><div><label for="hrAp">ผู้อนุมัติ</label><input id="hrAp" placeholder="เช่น คุณ สมเกียรติ ขันทะชา SGM."></div></div>
+  <div class="row" style="margin-top:8px"><button class="btn red" id="hrLoad">ไฟล์โหลดส่ง HR (.xls)</button><button class="btn" id="hrA3">ตารางกะ A3 สำหรับเซ็น (.xlsx)</button><span id="hrMsg" class="hint" role="status"></span></div>
+  <p class="hint" style="margin:6px 0 0">ไฟล์โหลด = รูปแบบเดียวกับไฟล์ของ HR (ชีท O2O + ชีท SM.) · OFF → 07-OFF · AL / ลา / CDO → 07 · ตาราง A3 = ตั้งค่าพิมพ์ A3 แนวนอน 1 หน้า มีช่องลงชื่อผู้จัดทำ / ผู้อนุมัติ · ทั้งสองไฟล์ใช้ข้อมูลชุดเดียวกัน</p></div>
  <p class="hint" style="margin:-12px 0 22px">ไฟล์เดิมพร้อมกะ = ไฟล์ที่อัปโหลดทั้งเล่ม ลงกะในชีทที่เลือก · Export = ไฟล์ใหม่ มีเฉพาะตารางกะ รหัส ชื่อ-สกุล และแถวสรุปที่เป็นสูตร</p>
+ <div id="rosHc" style="margin:0 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:5px solid #2563eb;background:var(--bg)"></div>
  <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">คนต่อกะ รายวัน</h2><div class="row hide" id="covCtl"><button class="btn ghost sm" id="expAll">ขยายทั้งหมด</button><button class="btn ghost sm" id="colAll">ย่อทั้งหมด</button></div></div>
  <div class="scroll"><table class="cov" id="cov"></table></div>
+ </div>
  <h2 style="margin-top:28px">ตารางกะทั้งเดือน</h2>
  <div class="legend"><span><i class="v31"></i>31 ดึก</span><span><i class="v01"></i>01 เช้า</span><span><i class="v07"></i>07</span><span><i class="vcdo"></i>CDO</span><span><i class="voff" style="font:600 10px/18px sans-serif;text-align:center;font-style:normal">OFF</i>OFF</span><span><i class="val"></i>ลา</span><span><i class="man"></i>แก้เอง</span><span><i class="err"></i>ผิดกฎพัก</span><span><i class="voff mv" style="font:600 10px/18px sans-serif;text-align:center;font-style:normal">OFF</i>OFF ที่เลื่อน (ไม่ตรงวันหยุดประจำ)</span></div>
- <p class="hint" style="margin:-6px 0 10px">แตะช่องวันที่ 1–31 ในตารางนี้เพื่อแก้กะทีละวัน (ช่องชื่อ หยุดประจำ และวันสุดท้ายของเดือนก่อน แก้ไม่ได้) · ระบบนับคนต่อกะและตรวจกฎใหม่ทันที · กด "บันทึก" ครั้งแรก หลังจากนั้นแก้แล้วระบบบันทึกให้อัตโนมัติ</p>
+ <p class="hint op" style="margin:-6px 0 10px">แตะช่องวันที่ 1–31 ในตารางนี้เพื่อแก้กะทีละวัน (ช่องชื่อ หยุดประจำ และวันสุดท้ายของเดือนก่อน แก้ไม่ได้) · ระบบนับคนต่อกะและตรวจกฎใหม่ทันที · กด "บันทึก" ครั้งแรก หลังจากนั้นแก้แล้วระบบบันทึกให้อัตโนมัติ</p>
+ <div class="rosq"><input type="search" id="rosQ" placeholder="🔍 ค้นหาชื่อ ชื่อเล่น รหัสพนักงาน หรือตำแหน่ง" aria-label="ค้นหาพนักงานในตาราง" autocomplete="off"><span class="hint" id="rosQn" role="status"></span><span class="dpick"><label for="rosD">วันที่</label><select id="rosD"></select><button class="btn ghost sm" id="rosToday">วันนี้</button></span></div><div class="row imgrow"><button class="btn sm" id="imgDay">📷 รูปกะวันที่เลือก → LINE</button><button class="btn ghost sm" id="imgMon">📷 รูปตารางทั้งเดือน</button><span class="hint" id="imgMsg" role="status"></span></div><p class="hint" id="dayInfo" role="status" style="margin:-4px 0 10px"></p>
+ <div style="margin:4px 0"><button type="button" class="btn sm" id="rosFit">↔ แสดงแบบปกติ</button> <span class="hint">จุดส้มมุมช่อง = ช่องที่แก้แล้ว · OFF ตัวแดง = OFF ที่ถูกย้าย</span></div>
  <div class="scroll"><table class="ros" id="ros"></table></div>
- <div class="row" style="margin-top:12px"><button class="btn red" id="save">บันทึก</button><button class="btn ghost hide" id="saveNew">บันทึกเป็นเวอร์ชันใหม่</button><span id="saveMsg" class="hint" role="status"></span></div>
- <div class="row" style="margin-top:10px"><button class="btn" id="rerun">จัดกะใหม่ (คงช่องที่แก้เอง)</button><button class="btn ghost" id="clearMan">ล้างที่แก้เองแล้วจัดใหม่</button></div>
- <h2 style="margin-top:28px">สิ่งที่ระบบจัดให้</h2>
- <ul class="list" id="chgs"></ul>
+ <div class="row op" style="margin-top:12px"><button class="btn red" id="save">บันทึก</button><button class="btn ghost hide" id="saveNew">บันทึกเป็นเวอร์ชันใหม่</button><span id="saveMsg" class="hint" role="status"></span></div>
+ <div class="row op" style="margin-top:10px"><button class="btn" id="rerun">จัดกะใหม่ (คงช่องที่แก้เอง)</button><button class="btn ghost" id="clearMan">ล้างที่แก้เองแล้วจัดใหม่</button></div>
+ <div class="op"><h2 style="margin-top:28px">สิ่งที่ระบบจัดให้</h2>
+ <ul class="list" id="chgs"></ul></div>
+ <section class="op hide" id="attBox"><h2 style="margin-top:28px">เช็กคนมาทำงาน · เทียบ iWMS</h2>
+  <p class="hint" style="margin-top:-4px">Picker ดูจากงานจัดสินค้า (ไฟล์ pick-task ที่อัปไว้ในหน้า Productivity) · Loader ดูจากงานโหลด (ไฟล์ loadingResult ที่อัปในหน้า Productivity → Loader) · ใครมีงานจัดหรือโหลดอย่างใดอย่างหนึ่ง = มาทำงาน</p>
+  <div class="row" style="gap:8px;margin-bottom:8px"><span class="hint" id="attDay" style="font-weight:600"></span><button class="btn ghost sm" id="attRe">โหลดข้อมูลใหม่</button><span class="hint" id="attMsg" role="status"></span></div>
+  <div id="attOut"></div>
+ </section>
  <h2 style="margin-top:28px">เวลากะ</h2>
  <div class="skey" id="shiftKey"></div>
 </div></section>
 <div id="pop" class="pop hide" role="dialog" aria-label="แก้กะ"><div id="popT" class="hint" style="margin:0 0 6px"></div><div class="popb">
 <button data-v="01" class="v01">01</button><button data-v="07" class="v07">07</button><button data-v="31" class="v31">31</button><button data-v="OFF" class="voff">OFF</button><button data-v="CDO" class="vcdo">CDO</button><button data-v="AL" class="val">AL</button><button data-v="ลา" class="val">ลา</button><button data-v="__clear" class="clr">ไม่ล็อก</button></div></div>
 <script>{
+const SHARED_API=true;
 /* ===== Shift engine (no DOM) ===== */
 const ENG=(()=>{
 const DOWS=['mon','tue','wed','thu','fri','sat','sun'];
@@ -519,6 +590,175 @@ async function buildExport(o){ // o:{P,g,nd,dow1,title,holidays:Set,isMv(i,d),gr
   return z.generateAsync({type:o.type||'blob',compression:'DEFLATE'});
 }
 if(typeof module!=='undefined')module.exports=buildExport;
+/* จัดกะตำแหน่งอื่น (SM, Supv./Admin Opr., Deli/CS, Loader) ตามกฎที่ผู้ใช้กำหนด
+   - OFF/AL/CDO/ลา จากชีทคงเดิม จัดเฉพาะวันทำงาน
+   - เปลี่ยนกะได้เฉพาะหลังวันหยุด (ช่วงระหว่างวันหยุดใช้กะเดียวกัน = ไม่โดดกะ) */
+const OTH=(()=>{
+const T={'01':[5,14],'03':[6,15],'05':[7,15],'07':[8,17],'09':[9,18],'11':[10,19],'13':[11,20],'15':[12,21],'19':[14,23],'31':[20,29],'33':[21,30],'47':[4,13]};
+const isS=v=>/^\d{2}$/.test(v||'');
+const NIGHT=v=>v==='31'||v==='33';
+const OPEN=v=>!!T[v]&&T[v][0]<=7&&!NIGHT(v);
+const CLOSE=v=>!!T[v]&&T[v][1]>=21&&!NIGHT(v);
+const DAY=v=>isS(v)&&!NIGHT(v);
+function role(p){const t=(p.pos||'').toLowerCase();
+  if(/picker/.test(t))return null;
+  if(/section|manager/.test(t))return 'SM';
+  if(/supervisor\s*fulfil|admin[^a-z]*o2o\s*opr|admin.*\bopr/.test(t))return 'OPR';
+  if(/supervisor\s*last|admin[^a-z]*o2o\s*deli|admin.*deli|customer\s*service/.test(t))return 'DEL';
+  if(/loader/.test(t))return 'LD';
+  if(/supervisor|supv/.test(t))return 'OPR';
+  return null}
+const DEF={smM:['01'],smC:['13','15'],oprDay:['01','13'],delO:['47','01','05'],delC:['15','19'],aec47:false};
+const cfgOf=c=>Object.assign({},DEF,c||{});
+const NAME={SM:'SM',OPR:'Supv./Admin Opr.',DEL:'Deli / CS',LD:'Loader'};
+function band(v){return NIGHT(v)?'N':OPEN(v)?'O':CLOSE(v)?'C':'M'}
+// คะแนนต่อวันของแต่ละกลุ่ม
+function dayScore(r,vs,C){const w=vs.filter(isS);if(!w.length)return 0;let s=0;const iM=v=>C.smM.includes(v),iC=v=>C.smC.includes(v),dO=v=>C.delO.includes(v),dC=v=>C.delC.includes(v);
+  if(r==='SM'){if(w.some(iM))s+=10;if(w.length>=2&&w.some(iC))s+=6;s+=w.filter(iM).length*0.5}
+  else if(r==='OPR'){if(w.some(NIGHT))s+=10;if(w.some(DAY))s+=8}
+  else if(r==='DEL'){if(w.some(dO))s+=10;if(w.some(dC))s+=10;if(w.filter(dO).length>1)s+=1;if(w.filter(dC).length>1)s+=1;if(w.some(NIGHT))s-=6}
+  else if(r==='LD'){const c15=w.filter(v=>v==='15').length,c47=w.filter(v=>v==='47').length,c01=w.filter(v=>v==='01').length;
+    if(c15)s+=10;if(c47)s+=8;s-=Math.max(0,c47-1)*6;s-=Math.max(0,c15-2)*3;s+=c01*1.2;if(w.some(NIGHT))s-=10}
+  return s}
+function check(P,g,nd,cfg){const C=cfgOf(cfg);const out=[];const R=P.map(role);const iM=v=>C.smM.includes(v),iC=v=>C.smC.includes(v),dO=v=>C.delO.includes(v),dC=v=>C.delC.includes(v);
+  for(const r of ['SM','OPR','DEL','LD']){const ix=R.map((x,i)=>x===r?i:-1).filter(i=>i>=0);if(!ix.length)continue;const bad={};
+    const add=(k,d)=>{(bad[k]=bad[k]||[]).push(d)};
+    for(let d=1;d<=nd;d++){const w=ix.map(i=>g[i][d]).filter(isS);
+      if(r==='SM'){if(!w.length)add('ไม่มี SM มาทำงาน',d);else if(!w.some(iM))add('ไม่มี SM กะเช้า',d);else if(w.length>=2&&!w.some(iC))add('ไม่มี SM cover ปิดร้าน',d)}
+      if(r==='OPR'){if(w.length>=2){if(!w.some(NIGHT))add('ไม่มีคนกะดึก',d);if(!w.some(DAY))add('ไม่มีคนกะกลางวัน',d)}else if(w.length===1)add('มาทำงานคนเดียว (ขาดกะ'+(NIGHT(w[0])?'กลางวัน':'ดึก')+')',d);else add('ไม่มีใครมาทำงาน',d)}
+      if(r==='DEL'){if(w.length>=2){if(!w.some(dO))add('ไม่มีกะเปิดร้าน ('+C.delO.join('/')+')',d);if(!w.some(dC))add('ไม่มีกะปิดร้าน ('+C.delC.join('/')+')',d)}else add('คนไม่ครบ ('+w.length+' คน)',d)}
+      if(r==='LD'){if(!w.includes('15'))add('ไม่มีกะ 15',d);const c=w.filter(v=>v==='47').length;if(c<1)add('ไม่มีกะ 47',d);else if(c>1)add('กะ 47 เกิน 1 คน',d)}
+    }
+    Object.keys(bad).forEach(k=>out.push({r,name:NAME[r],k,days:bad[k]}))}
+  return out}
+function plan(P,nd,opt){opt=opt||{};const C=cfgOf(opt.cfg);const R=P.map(role);const g=P.map(p=>{const a=new Array(nd+1);a[0]=p.day0||'';return a});
+  const lock=opt.lock||{};
+  // เซลล์ที่ไม่ใช่กะ (OFF/AL/CDO/ลา) คงไว้ตามชีท
+  P.forEach((p,i)=>{for(let d=1;d<=nd;d++){const v=(p.orig[d]||'').trim();const L=lock[p.code]&&lock[p.code][d];
+    if(L!=null&&L!=='')g[i][d]=L;else if(R[i]&&v&&!isS(v))g[i][d]=v;else if(!R[i])g[i][d]=v;else g[i][d]=null}});
+  // วันนักขัต: ห้าม OFF → ให้ CDO วันนักขัต แล้วเลื่อน OFF ไปวันข้าง ๆ ในสัปดาห์เดียวกัน
+  const moved=[];const H=new Set(opt.hol||[]);const dw=d=>((opt.dow1||0)+d-1)%7;
+  P.forEach((p,i)=>{if(!R[i])return;for(const h of H){if(h<1||h>nd||!/^off$/i.test(g[i][h]||''))continue;if(lock[p.code]&&lock[p.code][h])continue;
+    let to=null;if(g[i][h-1]==='CDO'&&!H.has(h-1))to=h-1;else if(g[i][h+1]==='CDO'&&!H.has(h+1))to=h+1;
+    if(to){g[i][to]='OFF';g[i][h]='CDO';moved.push({i,from:h,to});continue}
+    const c=[h+1,h-1].filter(d=>d>=1&&d<=nd&&g[i][d]===null&&!H.has(d)).sort((a,b)=>((Math.floor((a-1+(opt.dow1||0))/7)===Math.floor((h-1+(opt.dow1||0))/7))?0:1)-((Math.floor((b-1+(opt.dow1||0))/7)===Math.floor((h-1+(opt.dow1||0))/7))?0:1));
+    g[i][h]='CDO';if(c.length){g[i][c[0]]='OFF';moved.push({i,from:h,to:c[0]})}}});
+  const blocks=[];
+  P.forEach((p,i)=>{if(!R[i])return;
+    const hist={};[...Object.values(p.orig||{}),...(p.tail||[]),p.day0].forEach(v=>{if(isS(v))hist[v]=(hist[v]||0)+1});
+    const H=Object.keys(hist);let c=[];
+    if(R[i]==='SM'){c=[...C.smM,...C.smC]}
+    else if(R[i]==='OPR'){c=['31',...C.oprDay]}
+    else if(R[i]==='DEL'){c=H.filter(DAY);if(!c.length)c=[...C.delO,...C.delC];
+      if(/admin/.test((p.pos||'').toLowerCase()))c=[...new Set([...C.delO,...C.delC])]}
+    else if(R[i]==='LD'){c=/aec|myanmar/i.test(p.pos||'')?['01','15']:['47','01','15']}
+    c=[...new Set(c)];const tot=Object.values(hist).reduce((a,b)=>a+b,0)||1;
+    p._cand=c;p._hist=hist;p._tot=tot;p._aec=/aec|myanmar/i.test(p.pos||'');
+    let d=1;while(d<=nd){if(g[i][d]!==null){d++;continue}const s=d;while(d<=nd&&g[i][d]===null)d++;
+      blocks.push({i,s,e:d-1,pin:(s===1&&isS(p.day0))?p.day0:null})}});
+  blocks.sort((a,b)=>a.s-b.s||a.i-b.i);
+  const byP={};blocks.forEach(b=>{(byP[b.i]=byP[b.i]||[]).push(b)});
+  const set=(b,v)=>{for(let d=b.s;d<=b.e;d++)g[b.i][d]=v;b.v=v};
+  const groupIx=r=>R.map((x,i)=>x===r?i:-1).filter(i=>i>=0);
+  const prefScore=b=>{const p=P[b.i],v=b.v,r=R[b.i];if(!v)return 0;let s=0;const L=b.e-b.s+1;
+    s+=((p._hist[v]||0)/p._tot)*1.5;
+    const k=byP[b.i].indexOf(b),pv=k>0?byP[b.i][k-1].v:(b.s>1?null:(isS(p.day0)?p.day0:null));
+    if(pv&&k>0){const sw=band(pv)!==band(v);
+      if(r==='OPR'||(r==='LD'&&p._aec)||(r==='DEL'&&/admin/i.test(p.pos||'')))s+=sw?3+1.2*L:0;
+      if(r==='SM')s+=sw?0:1.5}
+    if(NIGHT(v)&&L===1)s-=6;
+    if(r==='LD'&&p._aec&&v==='47')s-=2;
+    return s};
+  const daysScore=(r,s,e)=>{const ix=groupIx(r);let t=0;for(let d=s;d<=e;d++)t+=dayScore(r,ix.map(i=>g[i][d]),C);return t};
+  // รอบแรก: เลือกทีละช่วงตามลำดับวันเริ่ม
+  for(const b of blocks){if(b.pin){set(b,b.pin);continue}const r=R[b.i];let best=null,bs=-1e9;
+    for(const v of P[b.i]._cand){set(b,v);const sc=daysScore(r,b.s,b.e)+prefScore(b);if(sc>bs){bs=sc;best=v}}set(b,best)}
+  // ปรับปรุง: ลองเปลี่ยนทีละช่วงจนไม่ดีขึ้น
+  for(let it=0;it<6;it++){let ch=false;
+    for(const b of blocks){if(b.pin)continue;const r=R[b.i];const cur=b.v;
+      const tot=()=>daysScore(r,b.s,b.e)+byP[b.i].reduce((a,x)=>a+prefScore(x),0);
+      let bs=tot(),best=cur;for(const v of P[b.i]._cand){if(v===cur)continue;set(b,v);const sc=tot();if(sc>bs+1e-9){bs=sc;best=v}}set(b,best);if(best!==cur)ch=true}
+    // ลองเปลี่ยนสองช่วงพร้อมกัน (คนละคน วันซ้อนกัน) เช่น สลับดึก/กลางวันระหว่าง Supv. กับ Admin
+    for(let a=0;a<blocks.length;a++)for(let c=a+1;c<blocks.length;c++){const b1=blocks[a],b2=blocks[c];
+      if(b1.pin||b2.pin||b1.i===b2.i||R[b1.i]!==R[b2.i]||b2.s>b1.e||b1.s>b2.e)continue;const r=R[b1.i];
+      const s=Math.min(b1.s,b2.s),e=Math.max(b1.e,b2.e);
+      const tot=()=>daysScore(r,s,e)+byP[b1.i].reduce((x,y)=>x+prefScore(y),0)+byP[b2.i].reduce((x,y)=>x+prefScore(y),0);
+      const c1=b1.v,c2=b2.v;let bs=tot(),best=[c1,c2];
+      for(const v1 of P[b1.i]._cand)for(const v2 of P[b2.i]._cand){if(v1===c1&&v2===c2)continue;set(b1,v1);set(b2,v2);const sc=tot();if(sc>bs+1e-9){bs=sc;best=[v1,v2]}}
+      set(b1,best[0]);set(b2,best[1]);if(best[0]!==c1||best[1]!==c2)ch=true}
+    if(!ch)break}
+  // วันที่ไม่มีกะ 47: ให้ Loader ต่างชาติที่อยู่กะ 01 วันนั้นเข้า 47 แทน (เริ่มเร็วขึ้น 1 ชม.) ถ้าเปิดใช้
+  const sub=[];if(C.aec47){const ld=R.map((x,i)=>x==='LD'?i:-1).filter(i=>i>=0);
+    for(let d=1;d<=nd;d++){if(ld.some(i=>g[i][d]==='47'))continue;
+      const i=ld.find(i=>/aec|myanmar/i.test(P[i].pos||'')&&g[i][d]==='01'&&!['15','19','31','33'].includes(d>1?g[i][d-1]:P[i].day0));
+      if(i!=null){g[i][d]='47';sub.push({i,d})}}}
+  return {g,roles:R,moved,sub,warn:check(P,g,nd,C)}}
+return {plan,check,role,NAME,OPEN,CLOSE,NIGHT,DEF}})();
+/* Template ไฟล์ตารางกะเดือนถัดไป: กรอก OFF / AL / ลา / CDO ก่อน แล้วอัปให้ระบบจัดกะ
+   ชีท 1 = เดือนที่จะจัด (ว่าง มี OFF ประจำลงไว้), ชีท 2 = ตารางเดือนก่อน (ใช้นับวันทำงานต่อเนื่อง) */
+const TPL=(()=>{
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const x=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const col=n=>{let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+const STY=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="6"><font><sz val="11"/><name val="Tahoma"/></font><font><b/><sz val="14"/><name val="Tahoma"/></font><font><b/><sz val="10"/><name val="Tahoma"/></font><font><sz val="10"/><color rgb="FFC00000"/><name val="Tahoma"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Tahoma"/></font><font><sz val="10"/><name val="Tahoma"/></font></fonts>
+<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE6F1"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF43F5E"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDE2E7"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7E6E6"/></patternFill></fill></fills>
+<borders count="2"><border/><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom></border></borders>
+<cellStyleXfs count="1"><xf/></cellStyleXfs>
+<cellXfs count="12">
+<xf/>
+<xf fontId="1" applyFont="1"/>
+<xf fontId="2" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf fontId="2" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf fontId="4" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf fontId="5" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf fontId="5" borderId="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf fontId="5" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf fontId="5" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf fontId="5" fillId="6" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf fontId="3" applyFont="1"/>
+<xf fontId="4" fillId="4" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+</cellXfs>
+<dxfs count="5"><dxf><font><b/><color rgb="FFFFFFFF"/></font><fill><patternFill patternType="solid"><bgColor rgb="FF000000"/></patternFill></fill></dxf><dxf><font><b/><color rgb="FFFFFFFF"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFF43F5E"/></patternFill></fill></dxf><dxf><font><b/><color rgb="FFFFFFFF"/></font><fill><patternFill patternType="solid"><bgColor rgb="FF7C3AED"/></patternFill></fill></dxf><dxf><font><color rgb="FF312E81"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFC7D2FE"/></patternFill></fill></dxf><dxf><font><color rgb="FF92400E"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFDE68A"/></patternFill></fill></dxf></dxfs>
+</styleSheet>`;
+// s: {title, m, y, nd, prevLast, hol:{d:label}, people:[{code,name,pos,nick,mobile,off,day0,days:{d:v}}], fillOff, note}
+function sheetXml(s){
+  const C1=9,C0=8,last=C1+s.nd-1,rows=[];const dw=d=>new Date(s.y,s.m,d).getDay();
+  const cell=(c,r,v,st,num)=>v===''||v==null?`<c r="${col(c)}${r}" s="${st||0}"/>`:num?`<c r="${col(c)}${r}" s="${st||0}"><v>${v}</v></c>`:`<c r="${col(c)}${r}" s="${st||0}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  const dayStyle=d=>s.hol[d]?8:(dw(d)===0||dw(d)===6)?7:6;
+  rows.push(`<row r="1" ht="24" customHeight="1">${cell(1,1,s.title,1)}</row>`);
+  { let r2=cell(1,2,'',0);for(let d=1;d<=s.nd;d++)if(s.hol[d])r2+=cell(C1+d-1,2,s.hol[d],11);rows.push(`<row r="2" ht="44" customHeight="1">${r2}</row>`)}
+  rows.push(`<row r="3">${cell(1,3,s.note||'',10)}</row>`);
+  if(s.note2)rows.push(`<row r="4">${cell(1,4,s.note2,10)}</row>`);
+  const H=['No.','Code','Name','Position','Nickname','Mobile','OFF'];
+  let h=H.map((t,i)=>cell(i+1,5,t,2)).join('')+cell(C0,5,s.prevLast?'ก่อน':'',3);
+  for(let d=1;d<=s.nd;d++)h+=cell(C1+d-1,5,DOW[dw(d)],s.hol[d]?4:(dw(d)===0||dw(d)===6)?3:2);
+  h+=cell(last+1,5,'หมายเหตุ',2);rows.push(`<row r="5" ht="20" customHeight="1">${h}</row>`);
+  let n=H.map((_,i)=>cell(i+1,6,'',2)).join('')+(s.prevLast?cell(C0,6,s.prevLast,3,1):cell(C0,6,'',3));
+  for(let d=1;d<=s.nd;d++)n+=cell(C1+d-1,6,d,s.hol[d]?4:(dw(d)===0||dw(d)===6)?3:2,1);
+  n+=cell(last+1,6,'',2);rows.push(`<row r="6">${n}</row>`);
+  s.people.forEach((p,k)=>{const r=7+k;let t=cell(1,r,k+1,6,1)+cell(2,r,p.code,5)+cell(3,r,p.name,5)+cell(4,r,p.pos,5)+cell(5,r,p.nick,5)+cell(6,r,p.mobile,5)+cell(7,r,p.off,6)+cell(C0,r,p.day0||'',9);
+    for(let d=1;d<=s.nd;d++){let v=p.days&&p.days[d]!=null?p.days[d]:'';if(v===''&&s.fillOff&&p.offDow>=0&&dw(d)===p.offDow)v='OFF';t+=cell(C1+d-1,r,v,dayStyle(d))}
+    t+=cell(last+1,r,'',5);rows.push(`<row r="${r}">${t}</row>`)});
+  const lr=6+s.people.length,rng=`${col(C1)}7:${col(last)}${Math.max(7,lr)}`;
+  const cols=`<cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="10" customWidth="1"/><col min="3" max="3" width="26" customWidth="1"/><col min="4" max="4" width="26" customWidth="1"/><col min="5" max="5" width="10" customWidth="1"/><col min="6" max="6" width="12" customWidth="1"/><col min="7" max="7" width="6" customWidth="1"/><col min="8" max="8" width="5.5" customWidth="1"/><col min="${C1}" max="${last}" width="5.2" customWidth="1"/><col min="${last+1}" max="${last+1}" width="18" customWidth="1"/></cols>`;
+  const cf=`<conditionalFormatting sqref="${rng}"><cfRule type="beginsWith" dxfId="0" priority="1" operator="beginsWith" text="OFF"><formula>LEFT(${col(C1)}7,3)="OFF"</formula></cfRule><cfRule type="cellIs" dxfId="1" priority="2" operator="equal"><formula>"CDO"</formula></cfRule><cfRule type="cellIs" dxfId="2" priority="3" operator="equal"><formula>"AL"</formula></cfRule><cfRule type="cellIs" dxfId="3" priority="4" operator="equal"><formula>"31"</formula></cfRule><cfRule type="cellIs" dxfId="4" priority="5" operator="equal"><formula>"01"</formula></cfRule></conditionalFormatting>`;
+  const dv=s.validate?`<dataValidations count="1"><dataValidation type="list" allowBlank="1" showErrorMessage="0" showInputMessage="1" promptTitle="ใส่ได้" prompt="OFF, CDO, AL, ลา หรือรหัสกะที่ต้องการล็อกไว้ ช่องว่าง = ให้ระบบจัด" sqref="${rng}"><formula1>"OFF,CDO,AL,ลาป่วย,ลากิจ,01,03,05,07,09,11,13,15,19,31,33,47"</formula1></dataValidation></dataValidations>`:'';
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${col(last+1)}${Math.max(7,lr)}"/><sheetViews><sheetView workbookViewId="0" zoomScale="90"${s.active?' tabSelected="1"':''}><pane xSplit="7" ySplit="6" topLeftCell="H7" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/>${cols}<sheetData>${rows.join('')}</sheetData>${cf}${dv}<pageMargins left="0.25" right="0.25" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`}
+async function build(o){
+  const z=new JSZip();const sh=o.sheets;
+  z.file('[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`);
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  z.file('xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sh.map((s,i)=>`<sheet name="${x(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><definedNames>${sh.map((s,i)=>`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${x(s.name)}'!$1:$6</definedName>`).join('')}</definedNames></workbook>`);
+  z.file('xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sh.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sh.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
+  z.file('xl/styles.xml',STY);
+  sh.forEach((s,i)=>z.file(`xl/worksheets/sheet${i+1}.xml`,sheetXml(Object.assign({active:i===0},s))));
+  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+return {build,MON,DOW}})();
+(function(){const f=window.fetch;window.fetch=function(u,o){try{const url=typeof u==='string'?u:(u&&u.url)||'';if(url.indexOf('/api/data')>=0){const pw=localStorage.getItem('ocs.pw');o=o||{};if(pw&&String(o.method||'GET').toUpperCase()==='GET'){const h=new Headers(o.headers||{});h.set('x-o2o-pw',pw);o.headers=h}}}catch(e){}return f.call(this,u,o)}})();
 const SHIFT={'01':'05.00–14.00','03':'06.00–15.00','05':'07.00–15.00','07':'08.00–17.00','09':'09.00–18.00','11':'10.00–19.00','13':'11.00–20.00','15':'12.00–21.00','19':'14.00–23.00','31':'20.00–05.00','33':'21.00–06.00','47':'04.00–13.00'};
 const sdesc=c=>SHIFT[c]||'ยังไม่ระบุเวลา';
 const $=id=>document.getElementById(id);
@@ -555,7 +795,7 @@ async function onSheet(){
   let mm=/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s_]*(\d{4})/i.exec(txt)||/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*(\d{2})/i.exec(sh.name);
   if(mm){m=MON.findIndex(x=>x.toLowerCase()===mm[1].slice(0,3).toLowerCase());y=+mm[2];if(y<100)y+=2000}
   if(m<0){const d=new Date();m=(d.getMonth()+1)%12;y=d.getFullYear()+(m===0?1:0)}
-  $('month').value=m;$('year').value=y;await refresh(true);
+  $('month').value=m;$('year').value=y;await refresh(true);tplInfo();
 }
 function guessPrev(){
   const m=+$('month').value,y=+$('year').value;const pm=(m+11)%12,py=pm===11?y-1:y;
@@ -590,7 +830,7 @@ async function refresh(guess){
     $('found').innerHTML=esc(`พบ ${P.length} คน · วันที่ 1 อยู่คอลัมน์ ${ENG.colLet(S.L.c1)} · ${MTH[m]} ${y} มี ${nd} วัน`)+(note?`<br><b class="bad">${esc(note)}</b>`:'');
     holWarn();
     S.P0=P;setOffHint();showSaved();
-    $('run').disabled=!P.length;setStatus('');$('asis').disabled=!P.length;
+    $('run').disabled=!P.length;setStatus('');$('asis').disabled=!P.length;$('runAll').disabled=!P.length;
   }catch(e){$('found').textContent=e.message;$('run').disabled=true}
 }
 async function prevTails(nd){
@@ -603,7 +843,8 @@ async function prevTails(nd){
 }
 async function run(){
   const keepId=S.restore?String(S.restore.at):(S.keepSave?S.saveId:null);S.keepSave=false;
-  S.viewOnly=false;S.offline=false;S.asIs=false;try{S.L=ENG.layout(S.vals,$('kw').value.trim())}catch(e){}  $('run').disabled=true;$('bar').classList.remove('hide');const bar=$('bar').firstElementChild;bar.style.width='5%';setStatus('กำลังจัดกะ…');
+  const ALL=!!S.allMode;S.allMode=false;
+  S.viewOnly=false;S.offline=false;S.asIs=false;S.allAuto=false;try{S.L=ENG.layout(S.vals,$('kw').value.trim())}catch(e){}  $('run').disabled=true;$('bar').classList.remove('hide');const bar=$('bar').firstElementChild;bar.style.width='5%';setStatus('กำลังจัดกะ…');
   try{
     const prm={};['night','s07','thai07','mornCrit','cdo','maxRun'].forEach(k=>{prm[k]=Math.max(0,parseInt($(k).value)||0);store.set(k,prm[k])});store.set('kw',$('kw').value);prm.offMode=$('offMode').value;store.set('offMode',prm.offMode);prm.autoCdo=$('autoCdo').checked;prm.cdoOver=$('cdoOver').checked?Math.max(1,parseInt($('cdoOverN').value)||8):0;store.set('cdoOverN',$('cdoOverN').value);
     const m=+$('month').value,y=+$('year').value,nd=Math.min(new Date(y,m+1,0).getDate(),S.L.cols);
@@ -615,18 +856,22 @@ async function run(){
     const P=ENG.people(S.vals,S.L,nd,tails).filter(p=>!excl.includes(p.code));
     const alts=[...$('alts').querySelectorAll('input:checked')].map(x=>x.value);store.set('alts',alts);
     P.forEach(p=>p.alt=alts.includes(p.code));
-    const mk=`${S.sheet.name}|${m}|${y}`;if(S.manualKey!==mk){S.manual={};S.manualKey=mk}
+    const mk=`${S.sheet.name}|${m}|${y}`+(ALL?'|all':'');if(S.manualKey!==mk){S.manual={};S.manualKey=mk}
     P.forEach(p=>{const mm=S.manual[p.code]||{};p.lockShift={};for(const d in mm){const v=mm[d];if(ENG.isShift(v))p.lockShift[d]=v;else p.fixed[d]=v}});
     const ctx=ENG.makeCtx(P,nd,dow1,hol,prm);
     let k=0;const res=await ENG.solve(ctx,async()=>{k++;bar.style.width=Math.min(95,5+k*1.5)+'%';await new Promise(r=>setTimeout(r,0))});
+    if(ALL){const r2=mergeAll(P,res,nd,dow1,hol,prm,tails);Object.assign(S,{P:r2.P,res:r2.res,ctx:r2.ctx,m,y,nd,dow1,hol,hasPrev:!!tails,saveId:keepId,asIs:true,allAuto:true});S.dirty=Object.keys(S.manual).length>0;bar.style.width='100%';render();setStatus('จัดเสร็จแล้ว (ทุกตำแหน่ง)');$('out').classList.remove('hide');$('out').scrollIntoView({behavior:'auto'});$('run').disabled=false;setTimeout(()=>$('bar').classList.add('hide'),600);return}
     Object.assign(S,{P,res,ctx,m,y,nd,dow1,hol,hasPrev:!!tails,saveId:keepId});if(S.restore){const sv=S.restore;S.restore=null;P.forEach((p,i)=>{const a=sv.grid[p.code];if(a)for(let d=1;d<=nd;d++)if(a[d-1])res.g[i][d]=a[d-1]});const rest=P.map((p,i)=>{const o={};for(let d=1;d<=nd;d++){const v=res.g[i][d];if(v&&!ENG.isShift(v))o[d]=v}return o});res.ev=ENG.evaluate(ctx,rest,res.g);res.law=P.map((p,i)=>i).filter(i=>!ENG.lawOK(ctx,i,rest[i]));S.dirty=false;S.savedAt=(idx().find(e=>String(e.id)===String(sv.at))||{}).at||sv.at}else{S.dirty=Object.keys(S.manual).length>0}
     bar.style.width='100%';render();setStatus('จัดเสร็จแล้ว');
     $('out').classList.remove('hide');$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   }catch(e){setStatus('จัดไม่สำเร็จ: '+e.message);console.error(e)}
   $('run').disabled=false;setTimeout(()=>$('bar').classList.add('hide'),600);
 }
-function render(){
-  const {P,res,ctx,nd,dow1,m,y}=S;const prm=ctx.prm;const days=res.ev.days;
+function isAEC(p){return /aec/i.test(p.pos||'')||p.thai===false}
+function render(){setTimeout(()=>{if(typeof stfRender==='function'&&$('stfBox')&&$('stfBox').open)stfRender()},0);
+  const {ctx,nd,dow1,m,y}=S;const prm=ctx.prm;const days=S.res.ev.days;
+  const KI=S.P.map((p,i)=>i).filter(i=>!(typeof stfLeft==='function'&&stfLeft(S.P[i])));const P=KI.length===S.P.length?S.P:KI.map(i=>S.P[i]);
+  const res=KI.length===S.P.length?S.res:Object.assign({},S.res,{g:KI.map(i=>S.res.g[i]),law:(S.res.law||[]).map(i=>KI.indexOf(i)).filter(i=>i>=0),holCdo:Object.fromEntries(Object.entries(S.res.holCdo||{}).map(([h,a])=>[h,a.map(i=>KI.indexOf(i)).filter(i=>i>=0)]))});
   const hol=ctx.H,crit=ctx.crit;
   const short=d=>{const c=days[d-1];const r=[];if(c.n<prm.night)r.push('ดึก');if(c.s<prm.s07)r.push('07');if(c.t<prm.thai07)r.push('คนไทย 07');if(crit.has(d)&&c.m<prm.mornCrit)r.push('เช้า');return r};
   const shortDays=[];if(!S.asIs)for(let d=1;d<=nd;d++)if(short(d).length)shortDays.push(d);
@@ -638,7 +883,7 @@ function render(){
     [`${minM}–${Math.max(...days.map(c=>c.m))}`,'กะเช้า 01 ต่อวัน',''],
     S.asIs?[String(P.reduce((s,p,i)=>{let k=0;for(let d=1;d<=nd;d++)if(/^off$/i.test(res.g[i][d]||'')&&p.offDow>=0&&(dow1+d-1)%7!==p.offDow)k++;return s+k},0)),'OFF ไม่ตรงวันหยุดประจำ','']:[String(res.moves.length),'OFF ที่เลื่อน','']].map(([b,s,c])=>`<div class="stat"><b class="${c}">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   const msgs=[];
-  if(S.asIs)msgs.unshift(`<div class="msg ok">ใช้ตารางตามที่จัดไว้ในชีท รวมทุกตำแหน่ง ${P.length} คน ระบบไม่ได้จัดใหม่ · ตรวจเฉพาะกฎรายคน (ทำงานติดกัน, โดดกะ, วัน CDO ห้าม OFF) ไม่ตรวจจำนวนคนขั้นต่ำต่อกะ</div>`);
+  if(S.asIs&&!S.allAuto)msgs.unshift(`<div class="msg ok">ใช้ตารางตามที่จัดไว้ในชีท รวมทุกตำแหน่ง ${P.length} คน ระบบไม่ได้จัดใหม่ · ตรวจเฉพาะกฎรายคน (ทำงานติดกัน, โดดกะ, วัน CDO ห้าม OFF) ไม่ตรวจจำนวนคนขั้นต่ำต่อกะ</div>`);
   if(!hol.size&&!S.viewOnly&&!S.asIs)msgs.push('<div class="msg">ไม่ได้ใส่วันนักขัต ระบบจึงไม่ลง CDO และไม่ตรวจกฎ "วัน CDO ห้าม OFF" ถ้าเดือนนี้มีวันนักขัต ให้ใส่วันที่แล้วจัดใหม่</div>');
   if(!S.hasPrev)msgs.push(`<div class="msg ok">ไม่มีชีทเดือนก่อน ระบบนับวันทำงานต่อเนื่องย้อนไปตามปฏิทิน โดยถือว่าเดือนก่อนแต่ละคนหยุดตรงวันหยุดประจำ${S.L&&S.L.c0?' (ใช้กะวันสุดท้ายของเดือนก่อนจากชีทนี้ด้วย)':''}</div>`);
   if(res.law.length)msgs.push(`<div class="msg">ทำงานติดกันเกิน ${prm.maxRun} วัน: ${res.law.map(i=>esc(P[i].label)).join(', ')} นับรวมช่วงต่อจากเดือนก่อนและต่อไปถึงวันหยุดประจำวันแรกของเดือนถัดไป ${prm.offMode==='sheet'?'เกิดจาก OFF ที่ลงไว้ในชีท ลองแก้ OFF ของคนเหล่านี้ หรือเปลี่ยนวิธีลง OFF เป็นแบบลงใหม่ตามวันหยุดประจำ':(prm.autoCdo?'ส่วนใหญ่เกิดจากวันลาที่กรอกไว้ในชีท ควรตรวจช่องของคนเหล่านี้':'ถ้าเกิดจากการเลื่อน OFF ออกจากวันนักขัต ให้กรอก CDO ให้คนนั้นในวันนักขัต (แตะช่องแล้วเลือก CDO) แล้วกดจัดกะใหม่')}</div>`);
@@ -648,10 +893,12 @@ function render(){
   const lone=[];P.forEach((p,i)=>{if(p.alt)return;for(let d=1;d<nd;d++){const v=res.g[i][d],nx=res.g[i][d+1];if(v==='31'&&res.g[i][d-1]!=='31'&&nx&&!ENG.isShift(nx))lone.push(`${esc(p.label)} วันที่ ${d}`)}});
   if(lone.length)msgs.push(`<div class="msg">กะดึกวันเดียวโดด ๆ (โดดกะ): ${lone.join(', ')} · หาคนสลับแทนไม่ได้ ลองแก้เองหรือจัดใหม่</div>`);
   if(restErr.length)msgs.push(`<div class="msg">ออกกะดึกแล้วเข้ากะเช้าวันรุ่งขึ้น: ${restErr.join(', ')}</div>`);
+  if(S.allAuto)msgs.unshift(`<div class="msg ok">จัดทุกตำแหน่ง ${P.length} คน · Picker ตามกฎเดิม · SM / Supv. / Admin / Loader ตามกฎตำแหน่ง · OFF, AL, CDO ใช้ตามชีท</div>`);
+  if(S.asIs){const ow=OTH.check(P,res.g,nd,(ctx.prm&&ctx.prm.oth)||othCfg());S.othWarn=ow;if(ow.length)msgs.push(`<div class="msg"><b>กฎตำแหน่งอื่นที่ยังไม่ครบ</b>${ow.map(w=>`<br>${esc(w.name)} · ${esc(w.k)}: วันที่ ${w.days.join(', ')}`).join('')}</div>`);else msgs.push('<div class="msg ok">กฎตำแหน่ง SM / Supv. / Admin / Loader ครบทุกวัน</div>')}
   const nMan=Object.values(S.manual).reduce((s,o)=>s+Object.keys(o).length,0);
   if(nMan)msgs.push(`<div class="msg ok">แก้เอง ${nMan} ช่อง (กรอบสีเหลือง) · กด "จัดกะใหม่" ถ้าต้องการให้ระบบจัดส่วนที่เหลือรอบช่องที่แก้</div>`);
   if(shortDays.length)msgs.push(`<div class="msg">วันที่ยังไม่ถึงขั้นต่ำ: ${shortDays.map(d=>`${d} (${short(d).join(', ')})`).join(' · ')} คนมาทำงานไม่พอ ลองลด CDO หรือเลื่อนวันลา</div>`);
-  if(!res.law.length&&!shortDays.length&&!restErr.length&&!offHol.length)msgs.push('<div class="msg ok">ผ่านทุกกฎ ตรวจตารางด้านล่างแล้วกดดาวน์โหลดได้เลย</div>');
+  if(!res.law.length&&!shortDays.length&&!restErr.length&&!offHol.length&&!(S.othWarn&&S.othWarn.length&&S.asIs))msgs.push('<div class="msg ok">ผ่านทุกกฎ ตรวจตารางด้านล่างแล้วกดดาวน์โหลดได้เลย</div>');
   $('msgs').innerHTML=msgs.join('');
   const dh=d=>{const w=(dow1+d-1)%7;return `<th class="${hol.has(d)?'hol':w>=5?'we':''}">${d}<br>${DTH[w]}</th>`};
   let h='<tr><th>วันที่</th>';for(let d=1;d<=nd;d++)h+=dh(d);h+='</tr>';
@@ -664,10 +911,15 @@ function render(){
     const grp=p=>{const t=(p.pos||'').toLowerCase();return /section|manager/.test(t)?'Section':/supervisor|supv/.test(t)?'Supv.':/admin|customer service|\bcs\b/.test(t)?'Admin':/picker/.test(t)?'Picker':/loader/.test(t)?'Loader':'อื่นๆ'};
     const gi=P.map(grp);
     const sub=(f,k)=>G.map(g=>{const vals=[];let any=0;for(let d=1;d<=nd;d++){let k=0;P.forEach((p,i)=>{if(gi[i]===g&&f(res.g[i][d]||''))k++});vals.push(k);any+=k}
-      return any?`<tr class="sub${closed.has(k)?' hide':''}" data-p="${esc(k)}"><td>${esc(g)}</td>${vals.map(v=>`<td>${v||'·'}</td>`).join('')}</tr>`:''}).join('');
+      return any?`<tr class="sub${closed.has(k)?' hide':''}" data-p="${esc(k)}"><td>${esc(g)}</td>${vals.map(v=>`<td>${v||'·'}</td>`).join('')}</tr>`:''}).join('')+saRows(f,k,false);
     const work=v=>ENG.isShift(v);
+    const saRows=(f,k,hd)=>{const st=[],ae=[];for(let d=1;d<=nd;d++){let a=0,b=0;P.forEach((p,i)=>{if(f(res.g[i][d]||''))(isAEC(p)?b++:a++)});st.push(a);ae.push(b)}
+      if(!st.concat(ae).some(x=>x))return '';const z=x=>x.some(v=>v);return (z(st)?`<tr class="sub sa" data-p="${esc(k)}"><td>👤 Staff (ไทย)</td>${st.map(v=>`<td>${v||'·'}</td>`).join('')}</tr>`:'')+(z(ae)?`<tr class="sub sa ae" data-p="${esc(k)}"><td>🌏 AEC</td>${ae.map(v=>`<td>${v||'·'}</td>`).join('')}</tr>`:'')};
     h+=codes.map(c=>rw('กะ '+c,v=>v===c,c,sdesc(c))+sub(v=>v===c,c)).join('')+rw('มาทำงาน',work,'work')+sub(work,'work')+rw('OFF',v=>/^off/i.test(v))+rw('CDO',v=>/cdo/i.test(v))+rw('ลา',v=>!!v&&!ENG.isShift(v)&&!/^off|cdo/i.test(v));
-  }else h+=rowc(`กะ 31 <span class="sd">${esc(sdesc('31'))}</span>`,c=>c.n,()=>prm.night)+rowc(`กะ 01 <span class="sd">${esc(sdesc('01'))}</span>`,c=>c.m,d=>crit.has(d)?prm.mornCrit:null)+rowc(`กะ 07 <span class="sd">${esc(sdesc('07'))}</span>`,c=>c.s,()=>prm.s07)+rowc('คนไทยใน 07',c=>c.t,()=>prm.thai07)+rowc('มาทำงาน',c=>c.work,()=>null)+rowc('OFF',c=>c.off,()=>null)+rowc('CDO',c=>c.cdo,()=>null)+rowc('ลา',c=>c.al,()=>null);
+  }else{const saC=(code,aec)=>{const r=[];for(let d=1;d<=nd;d++){let k=0;P.forEach((p,i)=>{const v=res.g[i][d]||'';if((code==='work'?ENG.isShift(v):v===code)&&isAEC(p)===aec)k++});r.push(k)}return r};
+    const saR=(code)=>{const a=saC(code,false),b=saC(code,true);return `<tr class="sub sa"><td>&nbsp;&nbsp;👤 Staff (ไทย)</td>${a.map(v=>`<td>${v||'·'}</td>`).join('')}</tr><tr class="sub sa ae"><td>&nbsp;&nbsp;🌏 AEC</td>${b.map(v=>`<td>${v||'·'}</td>`).join('')}</tr>`};
+    h+=rowc(`กะ 31 <span class="sd">${esc(sdesc('31'))}</span>`,c=>c.n,()=>prm.night)+saR('31')+rowc(`กะ 01 <span class="sd">${esc(sdesc('01'))}</span>`,c=>c.m,d=>crit.has(d)?prm.mornCrit:null)+saR('01')+rowc(`กะ 07 <span class="sd">${esc(sdesc('07'))}</span>`,c=>c.s,()=>prm.s07)+saR('07')+rowc('คนไทยใน 07',c=>c.t,()=>prm.thai07)+rowc('มาทำงาน',c=>c.work,()=>null)+saR('work')+rowc('OFF',c=>c.off,()=>null)+rowc('CDO',c=>c.cdo,()=>null)+rowc('ลา',c=>c.al,()=>null)}
+  if(0)h+=rowc(`กะ 31 <span class="sd">${esc(sdesc('31'))}</span>`,c=>c.n,()=>prm.night)+rowc(`กะ 01 <span class="sd">${esc(sdesc('01'))}</span>`,c=>c.m,d=>crit.has(d)?prm.mornCrit:null)+rowc(`กะ 07 <span class="sd">${esc(sdesc('07'))}</span>`,c=>c.s,()=>prm.s07)+rowc('คนไทยใน 07',c=>c.t,()=>prm.thai07)+rowc('มาทำงาน',c=>c.work,()=>null)+rowc('OFF',c=>c.off,()=>null)+rowc('CDO',c=>c.cdo,()=>null)+rowc('ลา',c=>c.al,()=>null);
   $('cov').innerHTML=h;
   {const used=[...new Set(res.g.flatMap(a=>a.slice(1,nd+1)).filter(v=>ENG.isShift(v)))];const all=[...new Set([...Object.keys(SHIFT),...used])].sort();
    $('shiftKey').innerHTML=[...all.map(c=>[c,sdesc(c)]),['OFF','วันหยุดประจำสัปดาห์'],['CDO','วันหยุดพิเศษ']].map(([c,t])=>`<div class="ski"><b>${esc(c)}</b><span>${esc(t)}</span></div>`).join('');}$('covCtl').classList.toggle('hide',!S.asIs);
@@ -675,8 +927,16 @@ function render(){
   const cls=v=>v==='31'?'v31':v==='01'?'v01':v==='07'?'v07':/^off/i.test(v)?'voff':/cdo/i.test(v)?'vcdo':ENG.isShift(v)?'vsh':v?'val':'';
   const DFULL=['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์','อาทิตย์'];const pLast=new Date(y,m,0).getDate();const PM=MAB[(m+11)%12];
   let r=`<tr><th>ชื่อ-สกุล · รหัส</th><th>หยุด<br>ประจำ</th><th class="d0">${pLast}<br>${PM}</th>`;for(let d=1;d<=nd;d++)r+=dh(d);r+='</tr>';
-  P.forEach((p,i)=>{r+=`<tr><td class="nm"><b>${esc(p.name||p.label)}</b>${p.nick?' · '+esc(p.nick):''}<br><span class="hint">${esc(p.code)}${S.asIs?' · '+esc(p.pos):(p.thai?'':' · AEC')}</span></td>`;{const v0=day0Of(p);r+=`<td class="od">${p.offDow>=0?DFULL[p.offDow]:'—'}</td><td class="d0 ${v0?cls(v0):''}">${esc(v0)}</td>`}for(let d=1;d<=nd;d++){const v=res.g[i][d];const man=S.manual[p.code]&&S.manual[p.code][d]!=null;const er=(res.g[i][d-1]==='31'&&(v==='01'||v==='07'))||(hol.has(d)&&/^off/i.test(v));r+=`<td data-i="${i}" data-d="${d}" tabindex="0" class="${cls(v)}${isMv(i,d)?' mv':''}${man?' man':''}${er?' err':''}">${esc(v)}</td>`}r+='</tr>'});
-  $('ros').innerHTML=r;
+  const GO=['Section','Supv. · Admin Opr.','Supv. · Admin Deli.','Customer Service','Picker','Loader','อื่นๆ'],RK={'Section':0,'Supv.':1,'Admin':2,'Picker':3,'Loader':3};
+  const dept=p=>{const g=grpOf(p),t=String(p.pos||'').toLowerCase();if(g==='Section')return 'Section';if(/customer service|\bcs\b/.test(t))return 'Customer Service';if(g==='Supv.'||g==='Admin'){if(/deli|last ?mile/.test(t))return 'Supv. · Admin Deli.';if(/opr|fulfil/.test(t))return 'Supv. · Admin Opr.';return 'อื่นๆ'}if(g==='Picker')return 'Picker';if(g==='Loader')return 'Loader';return 'อื่นๆ'};
+  const gof=p=>{const k=GO.indexOf(dept(p));return k<0?GO.length:k},rk=p=>{const r=RK[grpOf(p)];return r==null?2:r};
+  const ORD=P.map((p,i)=>i);const useG=S.asIs&&new Set(P.map(gof)).size>1;if(useG)ORD.sort((a,b)=>gof(P[a])-gof(P[b])||rk(P[a])-rk(P[b])||a-b);
+  const GN={};P.forEach(p=>{const g=dept(p);GN[g]=(GN[g]||0)+1});let lastG=null;const DSH=['จ','อ','พ','พฤ','ศ','ส','อา'];
+  ORD.forEach(i=>{const p=P[i];if(useG){const g=dept(p);if(g!==lastG){lastG=g;r+=`<tr class="grh"><td class="nm" colspan="3">${esc(g)} <span class="hint">· ${GN[g]} คน</span></td><td colspan="${nd}"></td></tr>`}}const lf='';r+=`<tr data-q="${esc([p.code,p.name,p.nick,p.label,p.pos].join(' ').toLowerCase())}"><td class="nm"><b>${esc(p.name||p.label)}</b>${p.nick?' · '+esc(p.nick):''}<br><span class="hint">${esc(p.code)}${S.asIs?' · '+esc(p.pos):(p.thai?'':' · AEC')}${lf?' · <b style="color:#dc2626">ออก '+esc(stfDmy(lf))+'</b>':''}</span></td>`;{const v0=day0Of(p);r+=`<td class="od" title="${p.offDow>=0?DFULL[p.offDow]:''}"><span class="odl">${p.offDow>=0?DFULL[p.offDow]:'—'}</span><span class="ods">${p.offDow>=0?DSH[p.offDow]:'—'}</span></td><td class="d0 ${v0?cls(v0):''}">${esc(v0)}</td>`}for(let d=1;d<=nd;d++){const v=res.g[i][d];const man=S.manual[p.code]&&S.manual[p.code][d]!=null;const er=(res.g[i][d-1]==='31'&&(v==='01'||v==='07'))||(hol.has(d)&&/^off/i.test(v));r+=`<td data-i="${KI[i]}" data-d="${d}" tabindex="0" class="${cls(v)}${/^off/i.test(v||'')&&isMv(i,d)?' mv':''}${man?' man':''}${er?' err':''}" ${man?'title="แก้แล้ว"':''}>${esc(v)}</td>`}r+='</tr>'});
+  $('ros').innerHTML=r;$('ros').classList.toggle('fit',S.fit!==false);{const fb=$('rosFit');if(fb)fb.textContent=S.fit!==false?'↔ แสดงแบบปกติ':'📐 ย่อให้เห็นทั้งเดือน'}rosFilter();{const hb=$('rosHc');if(hb){const act=P.filter(p=>!(typeof stfLeft==='function'&&stfLeft(p)));const G={},D={},ord=['Section','Supv.','Admin','Picker','Loader','อื่นๆ'];act.forEach(p=>{const g=grpOf(p),a=isAEC(p)?1:0;const x=G[g]||(G[g]={n:0,t:0,a:0});x.n++;a?x.a++:x.t++;const k=(p.pos||'-').trim()||'-',y=D[k]||(D[k]={g,n:0,t:0,a:0});y.n++;a?y.a++:y.t++});
+   const tot={n:act.length,t:act.filter(p=>!isAEC(p)).length,a:act.filter(p=>isAEC(p)).length};
+   const cell=x=>`<td>${x.n}</td><td style="color:#0f766e">${x.t||'·'}</td><td style="color:#7c3aed">${x.a||'·'}</td>`;
+   hb.innerHTML=`<details class="hcbox"${S.hcOpen?' open':''}><summary style="cursor:pointer;font-size:15px"><b style="font-size:17px">👥 พนักงานทั้งหมด ${tot.n} คน</b> <span class="hint">(ไทย ${tot.t} · AEC ${tot.a})</span> · ${ord.filter(g=>G[g]).map(g=>`${esc(g)} <b>${G[g].n}</b>`).join(' · ')}</summary><div class="scroll" style="margin-top:6px"><table class="hist hct"><tr><th style="text-align:left">ตำแหน่ง</th><th>ทั้งหมด</th><th>👤 ไทย</th><th>🌏 AEC</th></tr>${ord.filter(g=>G[g]).map(g=>`<tr style="font-weight:700"><td style="text-align:left">${esc(g)}</td>${cell(G[g])}</tr>`+Object.keys(D).filter(k=>D[k].g===g).sort().map(k=>`<tr class="hint"><td style="text-align:left;padding-left:18px">${esc(k)}</td>${cell(D[k])}</tr>`).join('')).join('')}<tr style="font-weight:700;border-top:2px solid var(--ink)"><td style="text-align:left">รวม</td>${cell(tot)}</tr></table></div><p class="hint">นับจากตาราง ${MTH[S.m]} ${S.y} ที่เปิดอยู่</p></details><div class="hint" style="font-size:12px;margin-top:2px">กดเพื่อดูแยกตามตำแหน่ง</div>`}}
   const L=[];
   if(!prm.autoCdo)L.unshift(`<li>ไม่ได้ลง CDO อัตโนมัติ${prm.cdoOver?` (ยกเว้นวันนักขัตที่กะ 01 เกิน ${prm.cdoOver} คน)`:''} · CDO อื่นมาจากที่กรอกไว้เอง</li>`);
   for(const h of Object.keys(res.holCdo))L.push(`<li>CDO วันที่ ${h} รวม: ${res.holCdo[h].map(i=>esc(P[i].label)).join(', ')||'—'}</li>`);
@@ -686,7 +946,9 @@ function render(){
   if(res.stillHol.length)L.push(`<li>OFF ยังตรงวัน CDO (หาที่เลื่อนไม่ได้ ต้องแก้เอง): ${res.stillHol.map(c=>`${esc(P[c.i].label)} (วันที่ ${c.h})`).join(', ')}</li>`);
   if(res.moves.length)L.push(`<li>เลื่อน OFF: ${res.moves.map(x=>`${esc(P[x.i].label)} ${x.from} → ${x.to}`).join(', ')}</li>`);
   if(prm.offMode==='sheet'){const fb=P.filter(p=>p.offSrc==='auto');L.unshift(`<li>ใช้ OFF ที่ลงไว้ในชีท${fb.length?` · ลง OFF ให้ใหม่ตามคอลัมน์ OFF เพราะยังไม่มีในชีท: ${fb.map(p=>esc(p.label)).join(', ')}`:''}</li>`)}else L.unshift('<li>ลง OFF ใหม่ตามวันหยุดประจำในคอลัมน์ OFF</li>');
-  if(S.asIs){L.length=0;const byPos={};P.forEach(p=>{const k=p.pos||'-';byPos[k]=(byPos[k]||0)+1});L.push(`<li>ไม่ได้จัดใหม่ ใช้ตารางในชีทตามที่จัดไว้ · ${Object.entries(byPos).map(([k,v])=>`${esc(k)} ${v} คน`).join(', ')}</li>`)}
+  if(S.allAuto&&S.othSub&&S.othSub.length)L.push(`<li>Loader ต่างชาติเข้ากะ 47 แทนวันที่คนไทยหยุด: ${S.othSub.map(x=>`${esc(x.label)} วันที่ ${x.d}`).join(', ')}</li>`);
+  if(S.allAuto&&S.othMoved&&S.othMoved.length)L.push(`<li>ตำแหน่งอื่น OFF ตรงวันนักขัต → ให้ CDO แล้วเลื่อน OFF: ${S.othMoved.map(x=>`${esc(x.label)} ${x.from} → ${x.to}`).join(', ')}</li>`);
+  if(S.asIs&&!S.allAuto){L.length=0;const byPos={};P.forEach(p=>{const k=p.pos||'-';byPos[k]=(byPos[k]||0)+1});L.push(`<li>ไม่ได้จัดใหม่ ใช้ตารางในชีทตามที่จัดไว้ · ${Object.entries(byPos).map(([k,v])=>`${esc(k)} ${v} คน`).join(', ')}</li>`)}
   L.push('<li>แถวชื่อวันในหัวตาราง (MON, TUE…) ปรับให้ตรงกับเดือนที่เลือก</li>');
   $('chgs').innerHTML=L.join('');
   $('dlmsg').textContent='';$('exmsg').textContent='';saveStatus();renderMonths();
@@ -697,7 +959,7 @@ function render(){
   $('backEdit').disabled=false;
   if(vo)$('viewTxt').textContent+=' · กด "แก้ต่อ" เพื่อแก้ตารางนี้';
   ['dl','rerun','clearMan','save'].forEach(id=>$(id).classList.toggle('hide',vo||(off&&id!=='save')));
-  if(S.asIs&&!vo&&!off){['rerun','clearMan'].forEach(id=>$(id).classList.add('hide'))}$('backEdit').classList.toggle('hide',off);
+  if(S.asIs&&!S.allAuto&&!vo&&!off){['rerun','clearMan'].forEach(id=>$(id).classList.add('hide'))}$('backEdit').classList.toggle('hide',off);
 }
 let dlNS={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}};
 async function download(){
@@ -756,7 +1018,7 @@ $('ex').addEventListener('click',exportRoster);$('cp').addEventListener('click',
 const pop=$('pop');let popAt=null;
 function openPop(td){const i=+td.dataset.i,d=+td.dataset.d;popAt={i,d,td};
   pop.querySelectorAll('.xtra').forEach(b=>b.remove());
-  if(S.asIs){const base=['01','07','31'];const codes=[...new Set(S.res.g.flatMap(a=>a.slice(1,S.nd+1)).filter(v=>ENG.isShift(v)&&!base.includes(v)))].sort();const box=pop.querySelector('.popb');const clr=box.querySelector('.clr');codes.forEach(c=>{const b=document.createElement('button');b.dataset.v=c;b.className='vsh xtra';b.textContent=c;box.insertBefore(b,clr)})}
+  {const base=['01','07','31'];const codes=[...new Set(Object.keys(SHIFT).concat(S.res.g.flatMap(a=>a.slice(1,S.nd+1))).filter(v=>ENG.isShift(v)&&!base.includes(v)))].sort();const box=pop.querySelector('.popb');const clr=box.querySelector('.clr');codes.forEach(c=>{const b=document.createElement('button');b.dataset.v=c;b.className='vsh xtra';b.textContent=c;box.insertBefore(b,clr)});const off=box.querySelector('button[data-v="OFF"]');[...box.querySelectorAll('button[data-v]')].filter(b=>ENG.isShift(b.dataset.v)).sort((x,y)=>x.dataset.v.localeCompare(y.dataset.v)).forEach(b=>box.insertBefore(b,off))}
   pop.querySelectorAll('button[data-v]').forEach(b=>{const v=b.dataset.v;if(ENG.isShift(v))b.title='กะ '+v+' '+sdesc(v)});
   const p=S.P[i];const isH=S.ctx.H.has(d);$('popT').textContent=`${p.label} · วันที่ ${d}${isH?' · วัน CDO ห้าม OFF':''}`;pop.querySelector('button[data-v="OFF"]').disabled=isH;pop.classList.remove('hide');
   const r=td.getBoundingClientRect();const pw=pop.offsetWidth,ph=pop.offsetHeight;
@@ -777,7 +1039,7 @@ $('ros').addEventListener('keydown',e=>{if(S.viewOnly){if(e.key==='Enter'||e.key
 pop.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-v]');if(b)applyEdit(b.dataset.v)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popAt){const td=popAt.td;closePop();td.focus()}});
 document.addEventListener('click',()=>{if(popAt)closePop()});
-$('rerun').addEventListener('click',()=>{S.keepSave=true;run()});
+$('rerun').addEventListener('click',()=>{S.keepSave=true;if(S.allAuto)S.allMode=true;run()});
 $('clearMan').addEventListener('click',()=>{S.manual={};run()});
 
 const curKey=()=>({sheet:S.sheet?S.sheet.name:'',m:+$('month').value,y:+$('year').value,kw:$('kw').value.trim()});
@@ -788,9 +1050,9 @@ function latestFor(k){return idx().find(e=>sameKey(e,k))}
 function showSaved(){const e=S.sheet&&latestFor(curKey());const b=$('savedBar');
   if(e){b.classList.remove('hide');$('savedTxt').textContent=`มีตารางที่บันทึกไว้ของชีทและเดือนนี้ · ล่าสุด ${fmtT(e.at)} · แก้เอง ${e.man} ช่อง`;$('openSaved').dataset.id=e.id}
   else b.classList.add('hide')}
-function saveStatus(){const t=$('saveMsg');if(!t)return;const unsaved=!S.saveId&&S.res;t.textContent=S.viewOnly?'':unsaved?'ยังไม่ได้บันทึก · กด "บันทึก" ครั้งแรก หลังจากนั้นแก้แล้วระบบบันทึกให้อัตโนมัติ':S.dirty?'กำลังบันทึก…':(S.savedAt?'บันทึกอัตโนมัติแล้ว · '+fmtT(S.savedAt):'');t.className='hint'+(unsaved?' bad':'');$('saveNew').classList.toggle('hide',S.viewOnly||!S.saveId)}
+function saveStatus(){const t=$('saveMsg');if(!t)return;const unsaved=!S.saveId&&S.res;t.textContent=S.viewOnly?'':unsaved?'ยังไม่ได้บันทึก · กด "บันทึก" ครั้งแรก หลังจากนั้นแก้แล้วระบบบันทึกให้อัตโนมัติ':S.dirty?'กำลังบันทึก…':(S.savedAt?'บันทึกอัตโนมัติแล้ว · '+fmtT(S.savedAt)+srvTag():'');t.className='hint'+(unsaved?' bad':'');$('saveNew').classList.toggle('hide',S.viewOnly||!S.saveId)}
 function buildPayload(){
-  const P=S.P.map(p=>({code:p.code,name:p.name,nick:p.nick,label:p.label,pos:p.pos,thai:p.thai,offDow:p.offDow,day0:day0Of(p),alt:!!p.alt}));
+  const P=S.P.map(p=>({code:p.code,name:p.name,nick:p.nick,label:p.label,pos:p.pos,thai:p.thai,offDow:p.offDow,day0:day0Of(p),alt:!!p.alt,end:p.end||''}));
   const payload={v:1,sheet:S.sheet.name,m:S.m,y:S.y,kw:(S.asIs?'ทุกตำแหน่ง':S.offline?(S.kwView||''):$('kw').value.trim()),asIs:!!S.asIs,nd:S.nd,dow1:S.dow1,hol:[...S.ctx.H],prm:S.ctx.prm,P,grid:S.res.g.map(a=>a.slice(0,S.nd+1)),manual:S.manual,file:S.fileName};
   const man=Object.values(S.manual).reduce((s,o)=>s+Object.keys(o).length,0);return {payload,man,n:P.length}}
 function writeSave(id,isNew){const {payload,man,n}=buildPayload();store.set('save.'+id,payload);
@@ -798,7 +1060,7 @@ function writeSave(id,isNew){const {payload,man,n}=buildPayload();store.set('sav
   const now=Date.now();let list=idx().filter(e=>String(e.id)!==String(id));
   list.unshift({id:String(id),at:now,sheet:payload.sheet,m:S.m,y:S.y,kw:payload.kw,n,man,file:S.fileName});
   while(list.length>40){const old=list.pop();try{localStorage.removeItem('ocs.save.'+old.id)}catch(e){}}
-  store.set('saves',list);S.saveId=String(id);S.savedAt=now;S.dirty=false;saveStatus();showSaved();renderHist();return true}
+  store.set('saves',list);S.saveId=String(id);S.savedAt=now;S.dirty=false;saveStatus();showSaved();renderHist();srvPut(String(id));return true}
 function saveNow(){if(!S.res||S.viewOnly)return;const ex=S.saveId&&idx().some(e=>String(e.id)===S.saveId);writeSave(ex?S.saveId:String(Date.now()),!ex)}
 function saveAsNew(){if(!S.res||S.viewOnly)return;writeSave(String(Date.now()),true)}
 let autoT=null;function autoSave(){if(!S.saveId||S.viewOnly||!idx().some(e=>String(e.id)===S.saveId))return;clearTimeout(autoT);autoT=setTimeout(()=>writeSave(S.saveId,false),400)}
@@ -811,13 +1073,13 @@ function viewSave(id,opt){const sv=loadPayload(id);if(!sv)return;
   ctx.H.forEach(h=>res.holCdo[h]=P.map((_,i)=>i).filter(i=>g[i][h]==='CDO'));
   Object.assign(S,{P,res,ctx,m:sv.m,y:sv.y,nd:sv.nd,dow1:sv.dow1,hasPrev:true,manual:JSON.parse(JSON.stringify(sv.manual||{})),viewOnly:true,viewInfo:sv,viewAt:+id,dirty:false,kwView:sv.kw,asIs:!!sv.asIs,offline:false,savedAt:(idx().find(e=>String(e.id)===String(id))||{}).at||+id,saveId:String(id)});
   render();$('out').classList.remove('hide');if(!(opt&&opt.noScroll))$('out').scrollIntoView({behavior:'auto'});renderMonths()}
-function editSave(id){const sv=loadPayload(id);if(!sv)return;
+function editSave(id){const sv=loadPayload(id);if(!sv)return;if(sv.asIs){editOffline(id);return}
   const si=S.book?S.book.sheets.findIndex(s=>s.name===sv.sheet):-1;if(si<0){editOffline(id);return}
   $('sheet').value=si;onSheet().then(()=>{$('month').value=sv.m;$('year').value=sv.y;$('kw').value=sv.kw;refresh(false).then(()=>{
     S.manual=JSON.parse(JSON.stringify(sv.manual||{}));S.manualKey=`${sv.sheet}|${sv.m}|${sv.y}`;
     const grid={};sv.P.forEach((p,i)=>grid[p.code]=sv.grid[i].slice(1));S.restore={grid,at:+id};run()})})}
 function alertMsg(t){$('histMsg').textContent=t}
-function delSave(id){try{localStorage.removeItem('ocs.save.'+id)}catch(e){}store.set('saves',idx().filter(e=>e.id!==id));renderHist();showSaved()}
+function delSave(id){try{localStorage.removeItem('ocs.save.'+id)}catch(e){}store.set('saves',idx().filter(e=>String(e.id)!==String(id)));renderHist();showSaved();srvDel(String(id))}
 function renderHist(){renderMonths();const list=idx();const box=$('hist');
   if(!list.length){box.innerHTML='<p class="hint">ยังไม่มีตารางที่บันทึกในเครื่องนี้</p>';return}
   box.innerHTML='<div class="scroll"><table class="hist"><tr><th>เดือน</th><th>ชีท</th><th>บันทึกเมื่อ</th><th>คน</th><th>แก้เอง</th><th></th></tr>'+list.map(e=>`<tr><td>${esc(MTH[e.m])} ${e.y}</td><td>${esc(e.sheet)}${e.kw?' · '+esc(e.kw):''}</td><td>${esc(fmtT(e.at))}</td><td>${e.n}</td><td>${e.man}</td><td class="acts"><button class="btn ghost sm" data-act="view" data-id="${e.id}">ดู</button><button class="btn ghost sm" data-act="edit" data-id="${e.id}">แก้ต่อ</button><button class="btn ghost sm" data-act="del" data-id="${e.id}">ลบ</button></td></tr>`).join('')+'</table></div>'}
@@ -836,7 +1098,7 @@ $('hol').addEventListener('input',holWarn);
 
 function viewNotice(){const b=$('viewBar');b.classList.remove('hide');b.scrollIntoView({behavior:'smooth',block:'center'});b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}
 function setOpen(k,op){const tr=$('cov').querySelector(`tr.tot[data-k="${CSS.escape(k)}"]`);if(!tr)return;const b=tr.querySelector('.tg');b.textContent=op?'▾':'▸';b.setAttribute('aria-expanded',op);
-  $('cov').querySelectorAll(`tr.sub[data-p="${CSS.escape(k)}"]`).forEach(r=>r.classList.toggle('hide',!op));
+  $('cov').querySelectorAll(`tr.sub:not(.sa)[data-p="${CSS.escape(k)}"]`).forEach(r=>r.classList.toggle('hide',!op));
 }
 $('cov').addEventListener('click',e=>{const tr=e.target.closest('tr.tot[data-k]');
   if(tr){const k=tr.dataset.k;setOpen(k,tr.querySelector('.tg').getAttribute('aria-expanded')!=='true');return}
@@ -876,6 +1138,7 @@ function monthGroups(){const map=new Map();
   for(const e of idx()){const k=`${e.y}|${e.m}|${e.sheet}|${e.kw||''}`;if(!map.has(k))map.set(k,{latest:e,n:0});map.get(k).n++}
   return [...map.values()].sort((a,b)=>(b.latest.y-a.latest.y)||(b.latest.m-a.latest.m)||(b.latest.at-a.latest.at))}
 function renderMonths(){const box=$('months');if(!box)return;const gs=monthGroups();
+  if(!gs.length&&document.body.classList.contains('pk')){box.innerHTML='<p class="hint" style="margin:0">ยังไม่มีตารางกะที่ประกาศ · รอ Operation จัดและบันทึกตาราง</p>';return}
   if(!gs.length){box.innerHTML='<p class="hint" style="margin:0">ยังไม่มีตารางกะที่บันทึกไว้ · อัปโหลดไฟล์ด้านล่าง จัดกะ แล้วกด "บันทึก" ตารางจะมาแสดงตรงนี้</p>';return}
   const cur=String(S.saveId||'');const L=idx();const keyOf=x=>`${x.y}|${x.m}|${x.sheet}|${x.kw||''}`;
   box.innerHTML=gs.map(({latest:e,n})=>{const k=keyOf(e);const vers=L.filter(x=>keyOf(x)===k);const on=vers.some(x=>String(x.id)===cur);const open=S.openVers===k;
@@ -886,4 +1149,488 @@ $('months').addEventListener('click',e=>{const b=e.target.closest('button[data-m
   else if(a==='vers'){S.openVers=S.openVers===b.dataset.k?null:b.dataset.k;renderMonths()}
   else if(a==='del'){if(b.dataset.sure){delSave(id);if(S.saveId===String(id)){S.saveId=null;saveStatus()}}else{b.dataset.sure='1';b.textContent='ยืนยันลบ';b.classList.add('warn');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='ลบ';b.classList.remove('warn')}},3000)}}});
 $('saveNew').addEventListener('click',saveAsNew);
+
+/* ---- เก็บตารางกะบนเซิร์ฟเวอร์ ให้ทุกคนเห็นชุดเดียวกัน (ใช้เมื่ออยู่บนเว็บ o2o1) ---- */
+const SRV={on:typeof SHARED_API!=='undefined'&&!!SHARED_API,st:'',busy:false,q:new Map(),last:0};
+function srvTag(){return !SRV.on?'':SRV.st==='ok'?' · ทุกคนเห็นแล้ว ☁':SRV.st==='up'?' · กำลังส่งขึ้นเซิร์ฟเวอร์…':SRV.st==='loc'?' · เฉพาะเครื่องนี้ (ยังไม่ได้ส่งให้ทุกคน)':SRV.st==='err'?' · ส่งขึ้นเซิร์ฟเวอร์ไม่สำเร็จ จะลองใหม่ตอนแก้ครั้งถัดไป':''}
+function srvPw(){return SRV.pw||null}
+async function srvCheck(pw){try{const r=await fetch('/api/data?k=shift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,check:true})});return r.ok}catch(e){return null}}
+async function unlock(){if(SRV.pw)return true;
+  const p=prompt('ใส่รหัสเพื่อแก้ไขตารางกะ\n(รหัสเดียวกับที่ใช้อัปไฟล์รายงาน)\n\nไม่มีรหัส = ดูได้อย่างเดียว');if(!p)return false;
+  const ok=await srvCheck(p);if(ok===null){alert('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง');return false}
+  if(!ok){alert('รหัสไม่ถูกต้อง · ดูได้อย่างเดียว');return false}
+  SRV.pw=p;try{localStorage.setItem('ocs.pw',p)}catch(e){}lockUI();return true}
+function lockOut(){SRV.pw=null;try{localStorage.removeItem('ocs.pw')}catch(e){}lockUI();if(SRV.on){try{localStorage.removeItem('ocs.role')}catch(e){}showGate()}}
+function lockUI(){const b=$('lockBar');if(!b)return;const on=!!SRV.pw;b.className='lockbar'+(on?' ok':'');
+  b.innerHTML=on?'<span>🔓 แก้ไขได้ · บันทึกแล้วทุกคนเห็น</span><button class="btn ghost sm" id="lockOff">ล็อก (ออก)</button>':'<span>🔒 ดูได้อย่างเดียว · ต้องใส่รหัสก่อนจัดกะหรือแก้ไข</span><button class="btn sm" id="lockOn">ใส่รหัสเพื่อแก้ไข</button>';
+  document.body.classList.toggle('ro',!on)}
+const GATE='#run,#runAll,#asis,#rerun,#save,#saveNew,#clearMan,#backEdit,#openSaved,[data-mact="edit"],[data-mact="del"],[data-act="edit"],[data-act="del"],#ros td[data-i]';
+function initLock(){if(!SRV.on)return;const bar=document.createElement('div');bar.id='lockBar';const w=$('savedBand').querySelector('.wrap');w.insertBefore(bar,w.firstChild);
+  bar.addEventListener('click',e=>{if(e.target.id==='lockOn')unlock();else if(e.target.id==='lockOff')lockOut()});
+  document.addEventListener('click',e=>{if(SRV.pw||SRV.pass)return;const el=e.target.closest(GATE);if(!el)return;e.stopPropagation();e.preventDefault();if(document.body.classList.contains('pk'))return;
+    unlock().then(ok=>{if(ok){SRV.pass=true;try{el.click()}finally{SRV.pass=false}}})},true);
+  let p=null;try{p=localStorage.getItem('ocs.pw')}catch(e){}
+  if(p){SRV.pw=p;srvCheck(p).then(ok=>{if(ok===false)lockOut()})}lockUI()}
+async function srvPost(body){const pw=srvPw();if(!pw)return {loc:true};
+  const r=await fetch('/api/data?k=shift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({password:pw},body))});
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401){lockOut();alert('รหัสไม่ถูกต้อง · ดูได้อย่างเดียว')}
+  return {ok:r.ok,j}}
+function markLoc(id,v){const L=idx();const e=L.find(x=>String(x.id)===id);if(e){if(v)e.loc=true;else delete e.loc;store.set('saves',L)}}
+function srvPut(id){if(!SRV.on)return;SRV.q.set(id,'put');srvRun()}
+function srvDel(id){if(!SRV.on)return;SRV.q.set(id,'del');srvRun()}
+async function srvRun(){if(SRV.busy)return;SRV.busy=true;
+  try{while(SRV.q.size){const [id,op]=SRV.q.entries().next().value;SRV.q.delete(id);
+    if(id===String(S.saveId)){SRV.st='up';saveStatus()}
+    let x;try{
+      if(op==='del')x=await srvPost({del:id});
+      else{const e=idx().find(v=>String(v.id)===id),p=store.get('save.'+id,null);if(!e||!p)continue;const en=Object.assign({},e);delete en.loc;x=await srvPost({put:{entry:en,payload:p}})}
+    }catch(err){x={ok:false}}
+    if(op==='put')markLoc(id,!x.ok);
+    if(id===String(S.saveId)||op==='del'){SRV.st=x.loc?'loc':x.ok?'ok':'err'}
+    saveStatus();renderHist()}}
+  finally{SRV.busy=false}}
+async function srvPull(first){if(!SRV.on||SRV.busy||S.dirty)return;if(!first&&Date.now()-SRV.last<15000)return;SRV.last=Date.now();
+  try{const r=await fetch('/api/data?k=shift',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!Array.isArray(j.list))return;
+    const loc=idx(),srvIds=new Set(j.list.map(e=>String(e.id)));
+    for(const e of j.list){const l=loc.find(x=>String(x.id)===String(e.id));
+      if(!l||l.at!==e.at||!store.get('save.'+e.id,null)){const r2=await fetch('/api/data?k=shift&id='+encodeURIComponent(e.id),{cache:'no-store'});if(r2.ok){const p=await r2.json();if(p&&p.grid)store.set('save.'+e.id,p)}}}
+    const keepLocal=loc.filter(x=>x.loc&&!srvIds.has(String(x.id)));
+    for(const x of loc)if(!x.loc&&!srvIds.has(String(x.id))){try{localStorage.removeItem('ocs.save.'+x.id)}catch(e){}}
+    const list=j.list.filter(e=>store.get('save.'+e.id,null)).concat(keepLocal).sort((a,b)=>b.at-a.at);
+    store.set('saves',list);
+    // ส่งของที่บันทึกไว้เฉพาะเครื่องนี้ขึ้นไป ถ้ามีรหัสผ่านอยู่แล้ว
+    if(srvPw())keepLocal.forEach(x=>srvPut(String(x.id)));
+    const cur=S.saveId&&list.find(e=>String(e.id)===String(S.saveId));
+    if(S.saveId&&!cur&&!S.res){S.saveId=null}
+    if(S.viewOnly&&cur&&cur.at!==S.savedAt)viewSave(cur.id,{noScroll:true});
+    else if(!S.res&&list.length){const l=monthGroups();if(l.length)viewSave(l[0].latest.id,{noScroll:true})}
+    if(cur&&!cur.loc&&!SRV.st)SRV.st='ok';
+    renderHist();saveStatus()}catch(e){}}
+if(SRV.on)$('savedHint').textContent='เลือกเดือนเพื่อดูหรือแก้ไข · ทุกคนเห็นตารางชุดเดียวกัน';
+initLock();srvPull(true);window.addEventListener('focus',()=>srvPull(false));
+
+function mergeAll(Pp,resP,nd,dow1,hol,prm,tails){
+  const LA=ENG.layout(S.vals,'');const PA=ENG.people(S.vals,LA,nd,tails);S.L=LA;
+  const pk={};Pp.forEach((p,i)=>pk[p.code]=resP.g[i]);
+  const lock={};for(const c in S.manual)if(!pk[c])lock[c]=S.manual[c];
+  const cfg=othCfg();prm.oth=cfg;const pl=OTH.plan(PA,nd,{lock,hol,dow1,cfg});S.othMoved=pl.moved.map(x=>({label:PA[x.i].label,from:x.from,to:x.to}));S.othSub=pl.sub.map(x=>({label:PA[x.i].label,d:x.d}));
+  const g=PA.map((p,i)=>{if(pk[p.code])return pk[p.code].slice(0,nd+1);const a=pl.g[i].slice(0,nd+1);a[0]=p.day0||'';for(let d=1;d<=nd;d++)if(a[d]==null)a[d]='';return a});
+  const ctx=ENG.makeCtx(PA,nd,dow1,hol,prm);
+  const rest=PA.map((p,i)=>{const o={};for(let d=1;d<=nd;d++){const v=g[i][d];if(v&&!ENG.isShift(v))o[d]=v}return o});
+  const res={g,ev:ENG.evaluate(ctx,rest,g),law:PA.map((p,i)=>i).filter(i=>!ENG.lawOK(ctx,i,rest[i])),moves:resP.moves||[],holCdo:{},comp:[],holMoved:[],stillHol:[],extra:{}};
+  ctx.H.forEach(h=>res.holCdo[h]=PA.map((_,i)=>i).filter(i=>g[i][h]==='CDO'));
+  return {P:PA,res,ctx}}
+$('runAll').addEventListener('click',()=>{S.allMode=true;run()});
+
+const OTH_CODES=['01','03','05','07','09','11','13','15','19','47'];
+function othCfg(){const c={};document.querySelectorAll('[data-oth]').forEach(box=>{c[box.dataset.oth]=[...box.querySelectorAll('input:checked')].map(x=>x.value)});
+  for(const k in c)if(!c[k].length)c[k]=OTH.DEF[k].slice();c.aec47=$('aec47').checked;return c}
+(function initOth(){const sv=store.get('oth',null)||{};
+  document.querySelectorAll('[data-oth]').forEach(box=>{const k=box.dataset.oth,on=new Set(sv[k]||OTH.DEF[k]);
+    box.innerHTML=OTH_CODES.map(c=>`<label class="chip sm" title="${esc(SHIFT[c]||'')}"><input type="checkbox" value="${c}"${on.has(c)?' checked':''}>${c}</label>`).join('')});
+  $('aec47').checked=!!sv.aec47;
+  document.querySelector('.othset').addEventListener('change',()=>store.set('oth',othCfg()))})();
+
+/* ---- Template ตารางกะ (ดาวน์โหลดได้จากหน้าเว็บเลย ไม่ต้องอัปไฟล์ก่อน) ---- */
+const DOWN=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+// แหล่งรายชื่อ: ตารางที่เปิดอยู่ → ไฟล์ที่อัป → ตารางที่บันทึกล่าสุด → ว่าง
+function tplSource(){
+  if(S.res&&S.P&&S.P.length){const mob=tplMobiles();return {label:`ตาราง ${MTH[S.m]} ${S.y} ที่เปิดอยู่`,m:S.m,y:S.y,nd:S.nd,hol:[...(S.ctx?S.ctx.H:[])],
+    people:S.P.map((p,i)=>({code:p.code,name:p.name,pos:p.pos,nick:p.nick,mobile:mob[p.code]||'',offDow:p.offDow,days:Object.fromEntries(Array.from({length:S.nd},(_,k)=>[k+1,S.res.g[i][k+1]||'']))}))}}
+  if(S.vals){try{const LA=ENG.layout(S.vals,'');const m=+$('month').value,y=+$('year').value;const nd=Math.min(new Date(y,m+1,0).getDate(),LA.cols);const PA=ENG.people(S.vals,LA,nd,null);const mob=tplMobiles();
+    return {label:`ชีท ${S.sheet.name}`,m,y,nd,hol:$('hol').value.split(/[^\d]+/).filter(Boolean).map(Number),people:PA.map(p=>({code:p.code,name:p.name,pos:p.pos,nick:p.nick,mobile:mob[p.code]||'',offDow:p.offDow,days:Object.assign({},p.orig)}))}}catch(e){}}
+  const gs=monthGroups();if(gs.length){const e=gs[0].latest,sv=loadPayload(e.id);if(sv)return {label:`ตารางที่บันทึกไว้ ${MTH[sv.m]} ${sv.y}`,m:sv.m,y:sv.y,nd:sv.nd,hol:sv.hol||[],
+    people:sv.P.map((p,i)=>({code:p.code,name:p.name,pos:p.pos,nick:p.nick,mobile:'',offDow:p.offDow,days:Object.fromEntries(Array.from({length:sv.nd},(_,k)=>[k+1,(sv.grid[i]||[])[k+1]||'']))}))}}
+  return null}
+function tplMobiles(){const o={};if(!S.vals)return o;try{const LA=ENG.layout(S.vals,'');let mc=0;for(let c=1;c<60;c++)if(/^mobile$/i.test(String(LA.at(c,LA.hr)).trim())){mc=c;break}if(mc)LA.rows.forEach(r=>o[LA.at(LA.code,r)]=LA.at(mc,r))}catch(e){}return o}
+let tplTouched=false;
+function tplInfo(){const src=tplSource();if(!tplTouched){let m,y;if(src){m=(src.m+1)%12;y=m===0?src.y+1:src.y}else{const d=new Date();m=(d.getMonth()+1)%12;y=d.getFullYear()+(m===0?1:0)}$('tplM').value=m;$('tplY').value=y}
+  const m=+$('tplM').value,y=+$('tplY').value;$('tplHol').value=store.get(`tplhol.${m}.${y}`,$('tplHol').value||'');
+  const pm=(m+11)%12,py=pm===11?y-1:y;
+  $('tplWhich').textContent=!src?'ยังไม่มีรายชื่อ (ยังไม่ได้อัปไฟล์หรือบันทึกตาราง) · จะได้ Template เปล่าให้กรอกรายชื่อเอง':
+    `รายชื่อจาก${src.label} · ${src.people.length} คน`+(src.m===pm&&src.y===py?' · แนบตารางเดือนก่อนไว้ให้นับวันทำงานต่อเนื่อง':'')}
+async function makeTemplate(){const msg=$('tplMsg');
+  try{const m=+$('tplM').value,y=+$('tplY').value;if(!(y>2000))throw new Error('ใส่ปีให้ถูกต้อง');const nd=new Date(y,m+1,0).getDate();
+    const src=tplSource();const pm=(m+11)%12,py=pm===11?y-1:y;const linked=src&&src.m===pm&&src.y===py;
+    const hl={};$('tplHol').value.split(',').forEach(s=>{const mm=/^\s*(\d{1,2})\s*(.*)$/.exec(s);if(mm&&+mm[1]>=1&&+mm[1]<=nd)hl[+mm[1]]=mm[2].trim()?'CDO-'+mm[2].trim():'CDO'});
+    store.set(`tplhol.${m}.${y}`,$('tplHol').value);
+    const yy=v=>String(v).slice(2);
+    const ppl=src?stfAdjust(src.people,m,y):Array.from({length:40},()=>({code:'',name:'',pos:'',nick:'',mobile:'',offDow:-1,days:{}}));
+    const base=p=>({code:p.code,name:p.name,pos:p.pos,nick:p.nick,mobile:p.mobile,off:p.offDow>=0?DOWN[(p.offDow+1)%7]:'',offDow:p.offDow>=0?(p.offDow+1)%7:-1});
+    const sheets=[{name:MON[m]+yy(y),title:`Work shift schedule of O2O_${MON[m]} ${y}`,m,y,nd,prevLast:linked?src.nd:0,hol:hl,fillOff:$('tplOff').checked,validate:true,
+      note:'วิธีใช้: กรอก AL / ลาป่วย / ลากิจ / CDO หรือรหัสกะที่ต้องการล็อกไว้ · ช่องว่าง = ให้ระบบจัด · OFF ลงตามวันหยุดประจำไว้แล้ว (แก้ได้)'+(linked?' · คอลัมน์ "ก่อน" = กะวันสุดท้ายของเดือนก่อน':''),
+      note2:'แถวที่ 2: CDO-ชื่อวันหยุด เหนือวันนักขัต (ระบบอ่านวันนักขัตจากแถวนี้) · คอลัมน์ OFF = วันหยุดประจำ (MON…SUN) · เสร็จแล้วอัปไฟล์นี้เข้าหน้าจัดกะ',
+      people:ppl.map(p=>Object.assign(base(p),{day0:linked?(p.days[src.nd]||''):'',days:{}}))}];
+    if(linked)sheets.push({name:MON[pm]+yy(py),title:`Work shift schedule of O2O_${MON[pm]} ${py}`,m:pm,y:py,nd:src.nd,prevLast:0,hol:Object.fromEntries((src.hol||[]).map(d=>[d,'CDO'])),fillOff:false,validate:false,
+      note:`ตารางเดือน ${MTH[pm]} ${py} (${src.label}) · ใช้นับวันทำงานต่อเนื่องข้ามเดือน ไม่ต้องแก้`,people:ppl.map(p=>Object.assign(base(p),{day0:'',days:p.days}))});
+    const blob=await TPL.build({sheets});const name=`Template_ตารางกะ_O2O_${MON[m]}${yy(y)}.xlsx`;
+    await dlNS.save({filename:name,data:blob});msg.textContent='ดาวน์โหลดแล้ว: '+name}
+  catch(e){msg.textContent='สร้าง Template ไม่สำเร็จ: '+e.message;console.error(e)}}
+$('tplM').innerHTML=MTH.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+['tplM','tplY'].forEach(id=>$(id).addEventListener('change',()=>{tplTouched=true;tplInfo()}));
+$('tplBox').addEventListener('toggle',()=>{if($('tplBox').open)tplInfo()});
+$('tplBtn').addEventListener('click',makeTemplate);
+tplInfo();
+
+function rosFilter(){const q=($('rosQ').value||'').trim().toLowerCase();const rows=[...document.querySelectorAll('#ros tr[data-q]')];let n=0;
+  const terms=q.split(/\s+/).filter(Boolean);
+  rows.forEach(tr=>{const ok=!terms.length||terms.every(t=>tr.dataset.q.includes(t));tr.classList.toggle('qhide',!ok);tr.classList.toggle('qhit',ok&&terms.length>0);if(ok)n++});
+  $('rosQn').textContent=terms.length?(n?`พบ ${n} คน`:'ไม่พบชื่อหรือรหัสนี้'):''}
+$('rosQ').addEventListener('input',rosFilter);
+$('rosQ').addEventListener('keydown',e=>{if(e.key==='Escape'){$('rosQ').value='';rosFilter()}});
+
+/* ---- ไฮไลท์วันนี้ / วันที่เลือก ---- */
+function todayDay(){const t=new Date();return (S.m===t.getMonth()&&S.y===t.getFullYear())?t.getDate():0}
+function hlDays(){if(!S.res||!S.nd)return;const nd=S.nd,T=todayDay();
+  if(S.selKey!==`${S.m}|${S.y}`){S.selKey=`${S.m}|${S.y}`;S.selDay=T||0}
+  const sel=S.selDay;const sd=$('rosD');
+  sd.innerHTML='<option value="0">— ไม่เลือก —</option>'+Array.from({length:nd},(_,k)=>{const d=k+1,w=(S.dow1+k)%7;return `<option value="${d}"${d===sel?' selected':''}>${d} ${DTH[w]}${d===T?' (วันนี้)':''}</option>`}).join('');
+  $('rosToday').disabled=!T;
+  const mark=(tbl,off)=>{if(!tbl)return;[...tbl.rows].forEach((tr,ri)=>{const cells=tr.cells;for(let d=1;d<=nd;d++){const c=cells[d+off];if(!c)continue;c.classList.toggle('cT',d===T);c.classList.toggle('cS',d===sel);if(ri===0||c.tagName==='TH')c.dataset.dd=d}})};
+  mark($('ros'),2);mark($('cov'),0);
+  const inf=$('dayInfo');if(!sel){inf.textContent=T?'':'';return}
+  const cnt={};let work=0,off=0,lv=0;S.res.g.forEach(a=>{const v=a[sel]||'';if(ENG.isShift(v)){cnt[v]=(cnt[v]||0)+1;work++}else if(/^off|cdo/i.test(v))off++;else if(v)lv++});
+  inf.innerHTML=`<b>วันที่ ${sel} ${MTH[S.m]}${sel===T?' (วันนี้)':''}</b> · มาทำงาน ${work} คน (${Object.keys(cnt).sort().map(k=>`กะ ${k}: ${cnt[k]}`).join(', ')}) · หยุด ${off} · ลา ${lv}`}
+function selDay(d,scroll){S.selDay=d;hlDays();if(scroll&&d){const sc=$('ros').closest('.scroll');const c=$('ros').rows[0]&&$('ros').rows[0].cells[d+2];if(sc&&c){const fc=$('ros').rows[0].cells[0].offsetWidth;sc.scrollLeft=Math.max(0,c.offsetLeft-fc-c.offsetWidth*3)}}}
+$('rosD').addEventListener('change',e=>selDay(+e.target.value,true));
+$('rosToday').addEventListener('click',()=>selDay(todayDay(),true));
+['ros','cov'].forEach(id=>$(id).addEventListener('click',e=>{const th=e.target.closest('th[data-dd]');if(!th)return;const d=+th.dataset.dd;selDay(S.selDay===d?0:d,false)}));
+{const _r=render;render=function(){_r.apply(this,arguments);try{hlDays()}catch(e){}}}
+
+/* ---- เลือกโหมดก่อนเข้า: Picker (ดูตารางกะอย่างเดียว) / Operation (ใส่รหัส ดูได้ทั้งหมด) ---- */
+function setRole(r){document.body.classList.toggle('pk',r==='pk');$('roleGate').classList.add('hide');$('rgSwitch').classList.remove('hide');
+  try{localStorage.setItem('ocs.role',r)}catch(e){}
+  const h1=document.querySelector('header h1'),tg=document.querySelector('header .tab');if(!S.h1o&&h1)S.h1o=[h1.textContent,tg?tg.textContent:''];
+  if(h1){h1.textContent=r==='pk'?'ตารางกะ O2O Salaya':S.h1o[0];if(tg)tg.textContent=r==='pk'?'O2O · Staff':S.h1o[1]}
+  if(r==='pk'){$('outTitle').textContent='ตารางกะ';if(!S.res){const l=monthGroups();if(l.length)viewSave(l[0].latest.id,{noScroll:true})}if(S.res)$('out').classList.remove('hide');
+    const t=$('savedHint');if(t)t.textContent='เลือกเดือนเพื่อดูตารางกะ';renderMonths()}
+  else{$('outTitle').textContent='ผลการจัดกะ'}}
+function showGate(){if(typeof PG!=='undefined'&&PG){PG.o2oGate();return}$('rgMsg').textContent='';document.body.classList.remove('pk');$('roleGate').classList.remove('hide');$('rgSwitch').classList.add('hide');setTimeout(()=>$('rgPk').focus(),50)}
+$('rgPk').addEventListener('click',()=>setRole('pk'));
+$('rgOp').addEventListener('click',async()=>{if(SRV.pw){const ok=await srvCheck(SRV.pw);if(ok!==false){setRole('op');return}lockOut()}
+  $('rgMsg').textContent='';const ok=await unlock();if(ok)setRole('op');else $('rgMsg').textContent='รหัสไม่ถูกต้องหรือยกเลิก · เลือก Staff เพื่อดูตารางกะได้'});
+$('rgSwitch').addEventListener('click',showGate);
+const PG=(()=>{try{return window.parent!==window&&window.parent.o2oGate?window.parent:null}catch(e){return null}})();
+if(SRV.on){let r=null;try{r=localStorage.getItem('ocs.role')}catch(e){}
+  if(PG){setRole(r==='op'?'op':'pk');$('rgSwitch').classList.add('hide')}
+  else if(r==='pk')setRole('pk');else if(r==='op'&&SRV.pw)setRole('op');else showGate()}
+
+/* ---- บันทึกรูป ส่ง LINE ---- */
+function h2c(){return new Promise((ok,no)=>{if(window.html2canvas)return ok(window.html2canvas);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=()=>ok(window.html2canvas);s.onerror=()=>no(new Error('โหลดตัวช่วยบันทึกรูปไม่ได้ (ต้องออนไลน์)'));document.head.appendChild(s)})}
+function imgSend(c,fn){let P=null;try{if(window.parent!==window&&window.parent.imgOut)P=window.parent}catch(e){}
+  if(P){P.imgOut(c,fn);return}
+  c.toBlob(async b=>{const f=new File([b],fn,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:fn});return}catch(e){}}
+    await dlNS.save({filename:fn,data:b});$('imgMsg').textContent='บันทึกรูปแล้ว: '+fn},'image/png')}
+const SHC={'47':'#ede9fe','01':'#fde68a','03':'#fef3c7','05':'#fef3c7','07':'#cffafe','09':'#e0f2fe','11':'#e0f2fe','13':'#dbeafe','15':'#dcfce7','19':'#fce7f3','31':'#c7d2fe','33':'#c7d2fe'};
+async function shotDay(){const msg=$('imgMsg');if(!S.res)return;let d=S.selDay||todayDay();if(!d){msg.textContent='เลือกวันที่ก่อน (ช่อง "วันที่")';return}
+  msg.textContent='กำลังสร้างรูป…';
+  try{const H=await h2c();const by={},rest={off:[],cdo:[],lv:[]};
+    S.P.forEach((p,i)=>{if(typeof stfLeft==='function'&&stfLeft(p))return;const v=(S.res.g[i][d]||'').trim();const full=String(p.name||'').trim(),th=/[\u0E00-\u0E7F]/.test(full),fn=th?full.split(/\s+/)[0]:full.replace(/\s*-\s*$/,''),nm=p.nick&&fn&&p.nick!==fn?`${esc(fn)} (${esc(p.nick)})`:esc(fn||p.nick||'');const g=grpOf(p);const tag=g&&g!=='Picker'?` <span class="sd-t">${esc(g)}</span>`:'';
+      if(ENG.isShift(v))(by[v]=by[v]||[]).push(nm+tag);else if(/^cdo/i.test(v))rest.cdo.push(nm);else if(/^off/i.test(v))rest.off.push(nm);else if(v)rest.lv.push(nm+` <span class="sd-t">${esc(v)}</span>`)});
+    const st=c=>{const t=SHIFT[c];return t?parseInt(t):99};const codes=Object.keys(by).sort((a,b)=>((st(a)+20)%24)-((st(b)+20)%24));
+    const w=(S.dow1+d-1)%7;const tot=codes.reduce((s,c)=>s+by[c].length,0);
+    const card=(title,sub,arr,bg)=>`<div class="sd-c"><div class="sd-h" style="background:${bg}"><span>${title}</span><small>${sub} · ${arr.length} คน</small></div><ol>${arr.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+    let el=$('shotDay');if(!el){el=document.createElement('div');el.id='shotDay';document.body.appendChild(el)}
+    el.innerHTML=`<h3>ตารางกะ O2O Salaya</h3><div class="sd-sub">${DTH[w]} ${d} ${MTH[S.m]} ${S.y+543} · มาทำงาน ${tot} คน</div><div class="sd-g">${codes.map(c=>card('กะ '+c,SHIFT[c]||'',by[c],SHC[c]||'#f1f5f9')).join('')}${rest.cdo.length?card('CDO','วันหยุดพิเศษ',rest.cdo,'#fecdd3'):''}${rest.off.length?card('OFF','วันหยุดประจำ',rest.off,'#e5e7eb'):''}${rest.lv.length?card('ลา / AL','',rest.lv,'#ede9fe'):''}</div><div class="sd-f">อัปเดต ${fmtT(Date.now())}</div>`;
+    const c=await H(el,{backgroundColor:'#ffffff',scale:2});msg.textContent='';imgSend(c,`ตารางกะ_${S.y}-${String(S.m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}.png`)}
+  catch(e){msg.textContent='สร้างรูปไม่สำเร็จ: '+e.message}}
+async function shotMon(){const msg=$('imgMsg');if(!S.res)return;msg.textContent='กำลังสร้างรูป…';
+  try{const H=await h2c();const t=$('ros');const sc=t.closest('.scroll');const q=$('rosQ').value;
+    const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;background:#fff;padding:16px;font-family:inherit;color:#0f172a';box.className='shotbox';
+    box.innerHTML=`<h3 style="margin:0 0 4px;font-size:22px">ตารางกะ O2O Salaya · ${MTH[S.m]} ${S.y+543}</h3><div style="color:#475569;font-size:13px;margin-bottom:10px">${q?'ค้นหา: '+esc(q)+' · ':''}อัปเดต ${fmtT(Date.now())} · <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f59e0b;vertical-align:middle"></span> = มีการเปลี่ยนแปลง · <b style="color:#ff4d4f;background:#0b0b0c;padding:0 4px;border-radius:3px;font-size:11px">OFF</b> = OFF ที่ถูกย้าย</div>`;
+    const cl=t.cloneNode(true);cl.querySelectorAll('tr.qhide').forEach(r=>r.remove());cl.querySelectorAll('.cS,.cT,.err').forEach(x=>x.classList.remove('cS','cT','err'));cl.querySelectorAll('td.man').forEach(x=>{x.classList.remove('man');x.dataset.dot='1'});cl.querySelectorAll('td.nm').forEach(x=>{x.style.maxWidth='none';x.style.overflow='visible';x.style.textOverflow='clip'});cl.style.width='auto';box.appendChild(cl);document.body.appendChild(box);
+    const br=box.getBoundingClientRect(),DOT=[...box.querySelectorAll('td[data-dot]')].map(x=>{const r=x.getBoundingClientRect();return [r.right-br.left-5,r.top-br.top+5]});const c=await H(box,{backgroundColor:'#ffffff',scale:1.5,width:box.scrollWidth,height:box.scrollHeight,windowWidth:box.scrollWidth+40});box.remove();{const cx=c.getContext('2d'),k=1.5;cx.save();cx.setTransform(1,0,0,1,0,0);DOT.forEach(([x,y])=>{cx.beginPath();cx.arc(x*k,y*k,5*k/1.5,0,Math.PI*2);cx.fillStyle='#ffffff';cx.fill();cx.beginPath();cx.arc(x*k,y*k,3.8*k/1.5,0,Math.PI*2);cx.fillStyle='#f59e0b';cx.fill()});cx.restore()}msg.textContent='';
+    imgSend(c,`ตารางกะ_${MON[S.m]}${String(S.y).slice(2)}.png`)}
+  catch(e){msg.textContent='สร้างรูปไม่สำเร็จ: '+e.message}}
+$('imgDay').addEventListener('click',shotDay);$('imgMon').addEventListener('click',shotMon);
+
+/* ---- เช็กคนมาทำงาน (เทียบ iWMS: pick-task + loadingResult) ---- */
+const ATT={pk:null,ld:null,t:0,busy:false};
+const isoD=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
+const zid=s=>String(s||'').trim().replace(/^0+/,'');
+async function attLoad(force){if(!SRV.on||ATT.busy)return;if(!force&&Date.now()-ATT.t<60000)return;ATT.busy=true;
+  try{const [a,b]=await Promise.all([fetch('/api/data?k=prodrt',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('/api/data?k=load',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+    ATT.pk={};if(a&&a.days)for(const k in a.days){const m={};a.days[k].forEach(x=>{m[zid(x[0])]={n:x[1],o:x[2],f:x[8],l:x[9]}});ATT.pk[k]=m}
+    ATT.ld={};if(b&&b.days)for(const k in b.days){const m={};for(const id in b.days[k]){const x=b.days[k][id];m[zid(id)]={n:x[0],o:x[1],f:x[2],l:x[3]}}ATT.ld[k]=m}
+    ATT.t=Date.now();ATT.at={pk:a&&a.updatedAt,ld:b&&b.updatedAt}}finally{ATT.busy=false}attRender()}
+function attExp(v,y,m,d){if(!ENG.isShift(v))return[];if(v==='31'||v==='33')return[isoD(y,m,d+1)];if(v==='19')return[isoD(y,m,d),isoD(y,m,d+1)];return[isoD(y,m,d)]}
+function attRender(){const box=$('attBox');if(!box)return;const on=SRV.on&&S.res&&S.P;box.classList.toggle('hide',!on);if(!on)return;
+  if(!ATT.pk){$('attOut').innerHTML='<p class="hint">กำลังโหลดข้อมูล iWMS…</p>';attLoad(true);return}
+  const d=S.selDay||todayDay()||1,y=S.y,m=S.m;$('attDay').innerHTML=`<label>วันที่ <select id="attD">${Array.from({length:S.nd},(_,k)=>{const dd=k+1,w=(S.dow1+k)%7;return `<option value="${dd}"${dd===d?' selected':''}>${dd} ${DTH[w]} ${MTH[m]} ${y+543}${dd===todayDay()?' (วันนี้)':''}</option>`}).join('')}</select></label> <button class="btn ghost sm" id="attPrev" aria-label="วันก่อนหน้า">◀</button><button class="btn ghost sm" id="attNext" aria-label="วันถัดไป">▶</button>`;
+  const act=k=>({pk:(ATT.pk[k]||{}),ld:(ATT.ld[k]||{})});
+  const rows=[],abs=[],ok=[],wait=[];let unk=0;
+  const dataT=g=>{const u=ATT.at&&ATT.at[g==='Picker'?'pk':'ld'];const t=u?Date.parse(u):NaN;return isNaN(t)?Date.now():Math.min(t,Date.now())};
+  const stT=v=>{const h=parseInt(SHIFT[v]);return isNaN(h)?null:Date.UTC(y,m,d,h)-7*36e5};
+  document.querySelectorAll('#ros td.nowork').forEach(x=>x.classList.remove('nowork'));
+  S.P.forEach((p,i)=>{if(typeof stfLeft==='function'&&stfLeft(p))return;const g=grpOf(p);if(g!=='Picker'&&g!=='Loader')return;const v=(S.res.g[i][d]||'').trim();if(!ENG.isShift(v))return;
+    const ks=attExp(v,y,m,d),id=zid(p.code);const t0=stT(v);
+    let wp0=null,wl0=null;ks.forEach(k=>{const A=act(k);if(A.pk[id])wp0=wp0||A.pk[id];if(A.ld[id])wl0=wl0||A.ld[id]});
+    if(!wp0&&!wl0&&t0!=null&&dataT(g)<t0+60*6e4){wait.push({p,i,g,v});return}
+    const has=ks.some(k=>ATT[g==='Picker'?'pk':'ld'][k]);if(!has){unk++;return}
+    let wp=null,wl=null;ks.forEach(k=>{const A=act(k);if(A.pk[id])wp=wp||A.pk[id];if(A.ld[id])wl=wl||A.ld[id]});
+    const r={p,i,g,v,wp,wl};if(wp||wl)ok.push(r);else{abs.push(r);const td=document.querySelector(`#ros td[data-i="${i}"][data-d="${d}"]`);if(td)td.classList.add('nowork')}});
+  // มีงานแต่ตารางไม่ได้ลงกะ (วันจัดส่ง = วันที่เลือก)
+  const D=isoD(y,m,d),A=act(D),byId={};S.P.forEach((p,i)=>byId[zid(p.code)]={p,i});const extra=[];
+  new Set([...Object.keys(A.pk),...Object.keys(A.ld)]).forEach(id=>{const x=byId[id],wp=A.pk[id],wl=A.ld[id];
+    if(!x){extra.push({nm:(wp&&wp.n)||(wl&&wl.n)||id,cell:'ไม่อยู่ในตาราง',wp,wl});return}
+    const g=S.res.g[x.i],today=(g[d]||'').trim(),prev=(g[d-1]||'').trim();const exp=(ENG.isShift(today)&&!['31','33'].includes(today))||['31','33','19'].includes(prev)||(d===1&&['31','33','19'].includes(String(x.p.day0||'')))||today==='19';
+    if(!exp)extra.push({nm:x.p.label||x.p.name,cell:today||'(ว่าง)',wp,wl})});
+  const w=r=>[r.wp?`จัด ${r.wp.o} ออเดอร์ ${r.wp.f||''}–${r.wp.l||''}`:'',r.wl?`โหลด ${r.wl.o} ออเดอร์ ${r.wl.f||''}–${r.wl.l||''}`:''].filter(Boolean).join(' · ');
+  const nm=p=>{const full=String(p.name||'').trim(),th=/[฀-๿]/.test(full),fn=th?full.split(/\s+/)[0]:full.replace(/\s*-\s*$/,'');return esc(p.nick&&fn&&p.nick!==fn?`${fn} (${p.nick})`:fn||p.nick||'')};
+  const cP=abs.filter(r=>r.g==='Picker').length,cL=abs.length-cP;
+  let h=`<div class="att-k"><div>มีงานตามกะ<b style="color:var(--ok,#16a34a)">${ok.length}</b></div><div>ไม่มีงานในระบบ<b style="color:#d97706">${abs.length}</b><span class="hint">Picker ${cP} · Loader ${cL}</span></div><div>มีงานแต่ตารางไม่ได้ลงกะ<b>${extra.length}</b></div>${wait.length?`<div>ยังไม่ถึงเวลากะ / รอข้อมูล<b style="color:#64748b">${wait.length}</b><span class="hint">ข้อมูล iWMS ล่าสุดยังไม่ถึงเวลาเข้ากะ + 1 ชม.</span></div>`:''}${unk?`<div>ยังไม่มีข้อมูล iWMS<b>${unk}</b><span class="hint">ไฟล์ยังไม่ครอบคลุมวันนี้</span></div>`:''}</div>`;
+  {const st=c=>{const t=SHIFT[c];return t?((parseInt(t)+20)%24):99};const sh={};
+    ok.forEach(r=>{const x=sh[r.v]||(sh[r.v]={P:0,L:0,aP:0,aL:0});x[r.g==='Picker'?'P':'L']++});abs.forEach(r=>{const x=sh[r.v]||(sh[r.v]={P:0,L:0,aP:0,aL:0});x[r.g==='Picker'?'aP':'aL']++});wait.forEach(r=>{const x=sh[r.v]||(sh[r.v]={P:0,L:0,aP:0,aL:0});x.w=(x.w||0)+1});
+    const cs=Object.keys(sh).sort((a,b)=>st(a)-st(b));
+    if(cs.length)h+=`<h3>แยกตามกะ</h3><table class="att-t"><thead><tr><th>กะ</th><th>เวลา</th><th>มีงาน · Picker</th><th>มีงาน · Loader</th><th>มีงานรวม</th><th>ไม่มีงานในระบบ</th><th>ยังไม่ถึงกะ</th></tr></thead><tbody>${cs.map(c=>{const x=sh[c],na=x.aP+x.aL;return`<tr><td><b>${esc(c)}</b></td><td class="hint">${esc(SHIFT[c]||'')}</td><td style="text-align:center">${x.P||'–'}</td><td style="text-align:center">${x.L||'–'}</td><td style="text-align:center"><b>${x.P+x.L}</b></td><td style="text-align:center;color:${na?'#d97706':'inherit'}">${na?`<b>${na}</b> <span class="hint">(P ${x.aP} · L ${x.aL})</span>`:'–'}</td><td style="text-align:center;color:#64748b">${x.w?`🕒 ${x.w}`:'–'}</td></tr>`}).join('')}<tr><td colspan="2"><b>รวม</b></td><td style="text-align:center"><b>${ok.filter(r=>r.g==='Picker').length}</b></td><td style="text-align:center"><b>${ok.filter(r=>r.g==='Loader').length}</b></td><td style="text-align:center"><b>${ok.length}</b></td><td style="text-align:center"><b>${abs.length}</b></td><td style="text-align:center"><b>${wait.length||'–'}</b></td></tr></tbody></table>`}
+  if(abs.length)h+=`<h3>⚠️ ไม่มีงานในระบบ (อาจไม่มาทำงาน · ให้หัวหน้ายืนยัน)</h3><table class="att-t"><thead><tr><th>ชื่อ</th><th>ตำแหน่ง</th><th>กะในตาราง</th></tr></thead><tbody>${abs.sort((x,y)=>String(x.v).localeCompare(String(y.v))).map(r=>`<tr><td>${nm(r.p)}</td><td>${esc(r.g)}${/aec/i.test(r.p.pos||'')?' · AEC':''}</td><td>${esc(r.v)} <span class="hint">${esc(SHIFT[r.v]||'')}</span></td></tr>`).join('')}</tbody></table>`;
+  if(extra.length)h+=`<h3>🔄 มีงานในระบบ แต่ตารางไม่ได้ลงกะวันนี้</h3><table class="att-t"><thead><tr><th>ชื่อ</th><th>ตารางลงว่า</th><th>งานใน iWMS</th></tr></thead><tbody>${extra.map(r=>`<tr><td>${esc(r.nm)}</td><td>${esc(r.cell)}</td><td>${esc(w(r))}</td></tr>`).join('')}</tbody></table>`;
+  if(ok.length){const st2=c=>{const t=SHIFT[c];return t?((parseInt(t)+20)%24):99};ok.sort((x,y)=>st2(x.v)-st2(y.v)||x.g.localeCompare(y.g))}
+  if(ok.length){const G={};ok.forEach(r=>(G[r.v]=G[r.v]||[]).push(r));h+=`<details><summary class="hint" style="cursor:pointer">✅ รายชื่อมีงานตามกะ ${ok.length} คน (แยกตามกะ)</summary>${Object.keys(G).map(c=>`<h4 style="margin:10px 0 4px">กะ ${esc(c)} <span class="hint">${esc(SHIFT[c]||'')}</span> · ${G[c].length} คน</h4><table class="att-t"><tbody>${G[c].map(r=>`<tr><td>${nm(r.p)}</td><td>${esc(r.g)}${/aec/i.test(r.p.pos||'')?' · AEC':''}</td><td>${esc(w(r))}</td></tr>`).join('')}</tbody></table>`).join('')}</details>`}
+  if(wait.length){const st3=c=>{const t=SHIFT[c];return t?((parseInt(t)+20)%24):99};h+=`<details><summary class="hint" style="cursor:pointer">🕒 ยังไม่ถึงเวลากะ / รอข้อมูล ${wait.length} คน</summary><table class="att-t"><tbody>${wait.sort((a,b)=>st3(a.v)-st3(b.v)).map(r=>`<tr><td>${nm(r.p)}</td><td>${esc(r.g)}</td><td>${esc(r.v)} <span class="hint">${esc(SHIFT[r.v]||'')}</span></td></tr>`).join('')}</tbody></table></details>`}
+  const src=[`pick-task: ${Object.keys(ATT.pk).sort().slice(-3).join(', ')||'ยังไม่มี'}`,`loading: ${Object.keys(ATT.ld).sort().slice(-3).join(', ')||'ยังไม่มี'}`];
+  h+=`<p class="hint">วันจัดส่งที่มีข้อมูลล่าสุด · ${esc(src.join(' · '))} · กะดึก 31/33 นับงานของวันจัดส่งถัดไป (ตัดรอบ 19:00)</p>`;
+  $('attOut').innerHTML=h}
+async function ldUpload(f){const msg=$('attMsg');msg.textContent='กำลังอ่านไฟล์…';
+  try{const zip=await JSZip.loadAsync(await f.arrayBuffer());const bk=await ENG.openBook(zip);const sh=bk.sheets[0];const vals=ENG.readVals(await zip.file(sh.path).async('string'),bk.sst);
+    const H={};Object.keys(vals).forEach(k=>{const mm=/^([A-Z]+)1$/.exec(k);if(mm)H[vals[k]]=mm[1]});
+    const need=['Loader Employee ID','Loader name'];if(!need.every(k=>H[k]))throw new Error('ไม่ใช่ไฟล์ loadingResult (ไม่พบคอลัมน์ Loader Employee ID)');
+    const cS=H['Loading Start Time'],cF=H['Loading Finish Time'];let max=1;Object.keys(vals).forEach(k=>{const r=+k.replace(/^[A-Z]+/,'');if(r>max)max=r});
+    const days={};let n=0;
+    for(let r=2;r<=max;r++){const id=zid(vals[H['Loader Employee ID']+r]);if(!id)continue;const ts=(vals[cS+r]||vals[cF+r]||'').match(/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/);if(!ts)continue;
+      let yy=+ts[1];if(yy>2400)yy-=543;const t=Date.UTC(yy,+ts[2]-1,+ts[3],+ts[4],+ts[5]);const k=new Date(t+5*36e5).toISOString().slice(0,10),hm=ts[4]+':'+ts[5];
+      const D=days[k]||(days[k]={});const x=D[id]||(D[id]=[vals[H['Loader name']+r]||'',0,hm,hm,t,t]);x[1]++;if(t<x[4]){x[4]=t;x[2]=hm}if(t>x[5]){x[5]=t;x[3]=hm}n++}
+    Object.values(days).forEach(D=>Object.keys(D).forEach(id=>D[id]=D[id].slice(0,4)));
+    if(!n)throw new Error('ไม่พบรายการโหลดในไฟล์');
+    msg.textContent='กำลังส่งขึ้นเว็บ…';const x=await (async()=>{const pw=srvPw();if(!pw)return{loc:true};const r=await fetch('/api/data?k=load',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,fileName:f.name,days})});return{ok:r.ok}})();
+    msg.textContent=x.ok?`อัปแล้ว ${n.toLocaleString()} รายการ · ${Object.keys(days).sort().join(', ')}`:'ส่งขึ้นเว็บไม่สำเร็จ (ต้องอยู่ในโหมด Operation)';await attLoad(true)}
+  catch(e){msg.textContent='อัปไม่สำเร็จ: '+e.message}}
+if($('ldFile'))$('ldFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)ldUpload(f)});
+$('attRe').addEventListener('click',()=>attLoad(true));
+{const _r2=render;render=function(){_r2.apply(this,arguments);try{attRender()}catch(e){console.error(e)}}}
+{const _s=selDay;selDay=function(){_s.apply(this,arguments);try{attRender()}catch(e){}}}
+
+document.addEventListener('change',e=>{if(e.target.id==='attD')selDay(+e.target.value,true)});
+document.addEventListener('click',e=>{const id=e.target.id;if(id!=='attPrev'&&id!=='attNext')return;const d=(S.selDay||todayDay()||1)+(id==='attNext'?1:-1);if(d>=1&&d<=S.nd)selDay(d,true)});
+
+
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('hcbox'))S.hcOpen=e.target.open},true);
+
+document.addEventListener('click',e=>{if(e.target.id==='rosFit'){S.fit=S.fit===false;render()}});
+// ---- ทะเบียนพนักงาน (เข้าใหม่ / ลาออก) ----
+var STF={L:null,at:null,msg:'',form:null,q:'',showOut:false,busy:false};
+const DOWTH=['จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์','อาทิตย์'];
+function stfIso(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+const stfFmt=s=>s?`${+s.slice(8,10)} ${MAB[+s.slice(5,7)-1]} ${(+s.slice(0,4)+543)%100}`:'';
+function stfLeft(p){const c=String(p&&p.code||'').trim(),t=stfToday();const r=((typeof STF!=='undefined'&&STF&&STF.L)||[]).find(x=>String(x.code).trim()===c);const e=(r&&r.end)||(p&&p.end)||'';if(e)return e<t?e:'';
+  if(typeof S!=='undefined'&&S&&S.res&&S.P){const i=S.P.indexOf(p);if(i>=0){const g=S.res.g[i]||[],nd=S.nd||0,ti=t.slice(0,7)===stfIso(S.y,S.m,1).slice(0,7)?+t.slice(8):(t>stfIso(S.y,S.m,nd)?nd+1:1);let out=0,ok=true;for(let d=1;d<=nd;d++){const v=String(g[d]||'').trim();if(v==='ออก'){out=out||d;continue}if(out&&v&&v!=='–'){ok=false;break}}if(ok&&out&&out<=ti)return stfIso(S.y,S.m,out-1>0?out-1:1)}}return ''}
+function stfDmy(iso){const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+'/'+(+m[2])+'/'+m[1]:String(iso||'')}
+function stfToday(){const t=new Date();return stfIso(t.getFullYear(),t.getMonth(),t.getDate())}
+function stfStat(r){const t=stfToday();if(r.end&&r.end<t)return['ออกแล้ว','#6b7280','#f3f4f6'];if(r.start&&r.start>t)return['ยังไม่เริ่มงาน','#1d4ed8','#dbeafe'];if(r.end)return['จะออก '+stfFmt(r.end),'#b45309','#fef3c7'];return['ทำงานอยู่','#166534','#dcfce7']}
+async function stfLoad(){
+  if(!SRV.on){STF.L=store.get('staff',null);stfRR();return}
+  try{const r=await fetch('/api/data?k=staff',{cache:'no-store'});if(r.ok){const j=await r.json();STF.L=Array.isArray(j.list)&&j.list.length?j.list:null;STF.at=j.updatedAt||null}}catch(e){STF.msg='โหลดทะเบียนจากเซิร์ฟเวอร์ไม่ได้'}
+  stfRR()}
+function stfRR(){if(S.res&&S.P&&typeof render==='function')render();else stfRender()}
+async function stfSave(L,msg){
+  if(SRV.on&&!SRV.pw){const ok=await unlock();if(!ok)return false}
+  STF.busy=true;STF.msg='กำลังบันทึก…';stfRender();
+  if(!SRV.on){store.set('staff',L);STF.L=L;STF.at=new Date().toISOString();STF.busy=false;STF.msg=msg||'บันทึกแล้ว';stfRR();return true}
+  try{const r=await fetch('/api/data?k=staff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:SRV.pw,list:L})});const j=await r.json().catch(()=>({}));
+    if(r.status===401){lockOut();STF.msg='รหัสไม่ถูกต้อง · ยังไม่ได้บันทึก';STF.busy=false;stfRender();return false}
+    if(!r.ok){STF.msg='บันทึกไม่สำเร็จ: '+(j.error||r.status);STF.busy=false;stfRender();return false}
+    STF.L=L;STF.at=j.updatedAt;STF.msg=msg||'บันทึกแล้ว · ทุกเครื่องเห็นทะเบียนชุดนี้';STF.busy=false;stfRR();return true}
+  catch(e){STF.msg='เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ · ยังไม่ได้บันทึก';STF.busy=false;stfRender();return false}}
+function stfSeedSrc(){
+  if(S.res&&S.P&&S.P.length)return{label:`ตาราง ${MTH[S.m]} ${S.y} ที่เปิดอยู่`,P:S.P};
+  const gs=monthGroups();if(gs.length){const sv=loadPayload(gs[0].latest.id);if(sv)return{label:`ตาราง ${MTH[sv.m]} ${sv.y} ที่บันทึกไว้`,P:sv.P}}
+  return null}
+function stfFromP(p){return{code:String(p.code||'').trim(),name:p.name||'',nick:p.nick||'',pos:p.pos||'',thai:p.thai!==false,offDow:p.offDow==null?-1:p.offDow,mobile:'',start:'',end:''}}
+// ---- ตารางที่เปิดอยู่: คนที่ต้องเพิ่ม / ต้องลงวันออก
+function stfMonth(){if(!S.res||!S.P)return null;return{a:stfIso(S.y,S.m,1),b:stfIso(S.y,S.m,S.nd)}}
+function stfDiff(){const M=stfMonth();if(!M||!STF.L)return{add:[],out:[],pre:[],rm:[],pos:[]};const inP=new Map(S.P.map((p,i)=>[String(p.code).trim(),i]));
+  const add=[],out=[],pre=[],rm=[],pos=[];
+  STF.L.forEach(r=>{const act=(!r.start||r.start<=M.b)&&(!r.end||r.end>=M.a);const i=inP.get(String(r.code).trim());
+    if(i==null){if(act)add.push(r);return}
+    const g=S.res.g[i],pp=S.P[i];if(pp&&((r.pos&&pp.pos!==r.pos)||(r.name&&pp.name!==r.name)||(r.nick||'')!==(pp.nick||'')))pos.push({r,i,old:pp.pos||''});
+    if(r.end&&r.end<M.a){rm.push({r,i});return}
+    if(r.end&&r.end<M.b){const d0=r.end<M.a?1:+r.end.slice(8,10)+1;let need=false;for(let d=d0;d<=S.nd;d++)if(g[d]!=='ออก')need=true;if(need)out.push({r,i,d0})}
+    if(r.start&&r.start>M.a){const d1=r.start>M.b?S.nd:+r.start.slice(8,10)-1;let need=false;for(let d=1;d<=d1;d++)if(g[d]!=='–')need=true;if(need)pre.push({r,i,d1})}});
+  return{add,out,pre,rm,pos}}
+function stfSuggest(r){const role=typeof OTH!=='undefined'&&OTH.role?OTH.role({pos:r.pos}):null;if(role)return'01';
+  const ev=S.res&&S.res.ev,pr=S.ctx&&S.ctx.prm;if(!ev||!pr)return'01';let n=0,s=0,t=0;const d0=r.start&&r.start>stfIso(S.y,S.m,1)?+r.start.slice(8,10):1;
+  for(let d=d0;d<=S.nd;d++){const c=ev.days[d-1];if(!c)continue;n+=Math.max(0,pr.night-c.n);s+=Math.max(0,pr.s07-c.s);if(r.thai!==false)t+=Math.max(0,pr.thai07-c.t)}
+  return n>=Math.max(s,t)&&n>0?'31':(s>0||t>0)?'07':'01'}
+async function stfEnsureEdit(){if(!S.res)return false;if(SRV.on&&!SRV.pw){const ok=await unlock();if(!ok)return false}
+  if(S.viewOnly){if(!S.saveId)return false;editOffline(S.saveId)}return true}
+function stfRebuild(){S.ctx=ENG.makeCtx(S.P,S.nd,S.dow1,[...S.ctx.H],S.ctx.prm);S.res.holCdo={};S.ctx.H.forEach(h=>S.res.holCdo[h]=S.P.map((_,i)=>i).filter(i=>S.res.g[i][h]==='CDO'));S.res.moves=[];S.dirty=true;recheck();saveNow()}
+function stfShort(fromD){const ev=S.res.ev,pr=S.ctx.prm,o=[];for(let d=fromD;d<=S.nd;d++){const c=ev.days[d-1];if(!c)continue;const k=[];if(c.n<pr.night)k.push('31 ขาด '+(pr.night-c.n));if(c.s<pr.s07)k.push('07 ขาด '+(pr.s07-c.s));if(c.t<pr.thai07)k.push('07 คนไทยขาด '+(pr.thai07-c.t));if(k.length)o.push(d+': '+k.join(', '))}return o}
+async function stfAddOne(code,sh){const r=STF.L.find(x=>String(x.code)===String(code));if(!r)return;if(!(await stfEnsureEdit()))return;
+  if(S.P.some(p=>String(p.code).trim()===String(r.code).trim()))return;
+  const p=Object.assign({fixed:{},sheetOff:{},orig:{},tail:null,day0:'',alt:false},{code:r.code,name:r.name,nick:r.nick,label:r.nick||r.name,pos:r.pos,thai:r.thai!==false,offDow:r.offDow==null?-1:+r.offDow});
+  const g=[''];const sd=r.start&&r.start>stfIso(S.y,S.m,1)?+r.start.slice(8,10):1,ed=r.end&&r.end<stfIso(S.y,S.m,S.nd)?+r.end.slice(8,10):S.nd;
+  for(let d=1;d<=S.nd;d++){g[d]=d<sd?'–':d>ed?'ออก':(p.offDow>=0&&S.ctx.dow(d)===p.offDow)?'OFF':sh}
+  let at=-1;S.P.forEach((q,i)=>{if((q.pos||'').toLowerCase()===(p.pos||'').toLowerCase())at=i});at=at<0?S.P.length:at+1;
+  S.P.splice(at,0,p);S.res.g.splice(at,0,g);(S.manual[p.code]=S.manual[p.code]||{});for(let d=1;d<=S.nd;d++)S.manual[p.code][d]=g[d];
+  stfRebuild();const sh2=stfShort(sd);STF.msg=`เพิ่ม ${r.name} เข้าตาราง ${MTH[S.m]} แล้ว (กะ ${sh} ตั้งแต่วันที่ ${sd}, OFF ทุก${p.offDow>=0?DOWTH[p.offDow]:' — ไม่มีวันหยุดประจำ'}) · แก้รายวันได้ที่ตารางด้านล่าง`+(sh2.length?` · ยังขาด: ${sh2.slice(0,6).join(' | ')}${sh2.length>6?' …':''}`:'');stfRender()}
+async function stfOutOne(code){const x=stfDiff().out.find(o=>String(o.r.code)===String(code));if(!x)return;if(!(await stfEnsureEdit()))return;
+  const i=S.P.findIndex(p=>String(p.code).trim()===String(code).trim());if(i<0)return;
+  for(let d=x.d0;d<=S.nd;d++){S.res.g[i][d]='ออก';(S.manual[code]=S.manual[code]||{})[d]='ออก'}
+  if(x.r.end)S.P[i].end=x.r.end;stfRebuild();const sh=stfShort(x.d0);STF.msg=`ลงวันออกของ ${x.r.name} แล้ว (ตั้งแต่วันที่ ${x.d0} เป็น "ออก")`+(sh.length?` · ⚠️ กะที่ขาดหลังจากนี้ — ${sh.slice(0,8).join(' | ')}${sh.length>8?' …':''} · คลิกช่องในตารางเพื่อเปลี่ยนกะคนอื่นมาแทน`:' · ไม่มีกะ Picker ที่ต่ำกว่าเกณฑ์');stfRender()}
+async function stfRm(codes){if(!codes.length)return;if(!(await stfEnsureEdit()))return;const C=new Set(codes.map(c=>String(c).trim()));const names=[];
+  for(let i=S.P.length-1;i>=0;i--){const c=String(S.P[i].code).trim();if(C.has(c)){names.push(S.P[i].name||S.P[i].label);S.P.splice(i,1);S.res.g.splice(i,1);delete S.manual[c]}}
+  stfRebuild();STF.msg=`เอาออกจากตาราง ${MTH[S.m]} แล้ว ${names.length} คน: ${names.reverse().join(', ')} · หน้าอื่น (เช็กคนมาทำงาน, ไฟล์ส่ง HR, ตารางในรายงาน) จะไม่นับคนเหล่านี้`;stfRender()}
+async function stfPreOne(code){const x=stfDiff().pre.find(o=>String(o.r.code)===String(code));if(!x)return;if(!(await stfEnsureEdit()))return;
+  const i=S.P.findIndex(p=>String(p.code).trim()===String(code).trim());if(i<0)return;
+  for(let d=1;d<=x.d1;d++){S.res.g[i][d]='–';(S.manual[code]=S.manual[code]||{})[d]='–'}stfRebuild();STF.msg=`ล้างกะก่อนวันเริ่มงานของ ${x.r.name} แล้ว`;stfRender()}
+// ---- template: ใช้ทะเบียนปรับรายชื่อเดือนที่จะจัด
+function stfAdjust(ppl,m,y){if(!STF.L||!STF.L.length)return ppl;const a=stfIso(y,m,1),b=stfIso(y,m,new Date(y,m+1,0).getDate());const R=new Map(STF.L.map(r=>[String(r.code).trim(),r]));
+  const out=ppl.filter(p=>{const r=R.get(String(p.code).trim());return !r||((!r.end||r.end>=a)&&(!r.start||r.start<=b))}).map(p=>{const r=R.get(String(p.code).trim());return r?Object.assign({},p,{name:r.name||p.name,nick:r.nick||p.nick,pos:r.pos||p.pos,offDow:r.offDow==null?p.offDow:+r.offDow,mobile:r.mobile||p.mobile}):p});
+  const have=new Set(out.map(p=>String(p.code).trim()));
+  STF.L.forEach(r=>{if(have.has(String(r.code).trim()))return;if((r.end&&r.end<a)||(r.start&&r.start>b))return;out.push({code:r.code,name:r.name,pos:r.pos,nick:r.nick,mobile:r.mobile||'',offDow:r.offDow==null?-1:+r.offDow,days:{}})});
+  return out}
+// ---- UI
+function stfRender(){const box=$('stfIn');if(!box)return;const L=STF.L;let h='';
+  if(STF.msg)h+=`<p class="stf-msg">${esc(STF.msg)}</p>`;
+  if(!L){const src=stfSeedSrc();h+=`<p class="hint">ยังไม่มีทะเบียน · เริ่มจากรายชื่อใน${src?esc(src.label)+` (${src.P.length} คน)`:'ตารางกะ (ยังไม่มีตารางที่บันทึกไว้)'} แล้วค่อยแก้</p>`+(src?`<button class="btn red" data-stf="seed">สร้างทะเบียนจากตารางนี้</button>`:'');box.innerHTML=h;return}
+  const D=stfDiff(),M=stfMonth();
+  if(M&&(D.add.length||D.out.length||D.pre.length||D.rm.length||D.pos.length)){
+    h+=`<div class="stf-todo"><b>ต้องปรับตาราง ${MTH[S.m]} ${S.y} ที่เปิดอยู่</b>`+(S.viewOnly?' <span class="hint">(กดแล้วระบบเปิดโหมดแก้ให้)</span>':'');
+    D.add.forEach(r=>{const sg=stfSuggest(r);h+=`<div class="stf-row">➕ <b>${esc(r.name)}${r.nick?' ('+esc(r.nick)+')':''}</b> <span class="hint">${esc(r.pos)} · เริ่ม ${r.start?stfFmt(r.start):'ต้นเดือน'}</span> <label>กะ <select data-stfsh="${esc(r.code)}">${Object.keys(SHIFT).sort((x,y)=>parseFloat(SHIFT[x])-parseFloat(SHIFT[y])).map(c=>`<option value="${c}"${c===sg?' selected':''}>${c} ${SHIFT[c]}</option>`).join('')}</select></label> <button class="btn sm" data-stf="add" data-code="${esc(r.code)}">เพิ่มเข้าตาราง</button> <span class="hint">แนะนำกะ ${sg} ตามกะที่ยังขาด</span></div>`});
+    if(D.rm.length)h+=`<div class="stf-row">🚫 <b>ลาออกก่อนเดือนนี้ ${D.rm.length} คน</b> <span class="hint">${D.rm.map(o=>esc(o.r.name)+' (วันสุดท้าย '+stfFmt(o.r.end)+')').join(', ')}</span> <button class="btn sm" data-stf="rm">เอาออกจากตารางเดือนนี้</button></div>`;
+    if(D.pos.length)h+=`<div class="stf-row">✏️ <b>ตำแหน่ง/ชื่อในตารางไม่ตรงทะเบียน ${D.pos.length} คน</b> <span class="hint">${D.pos.map(o=>esc(o.r.name)+(o.old!==o.r.pos?' ('+esc(o.old||'-')+' → '+esc(o.r.pos)+')':'')).join(', ')}</span> <button class="btn sm" data-stf="pos">อัปเดตตามทะเบียน</button></div>`;
+    D.out.forEach(o=>{h+=`<div class="stf-row">➖ <b>${esc(o.r.name)}</b> <span class="hint">วันสุดท้าย ${stfFmt(o.r.end)}</span> <button class="btn sm" data-stf="out" data-code="${esc(o.r.code)}">ลงวันออกในตาราง (ตั้งแต่วันที่ ${o.d0})</button></div>`});
+    D.pre.forEach(o=>{h+=`<div class="stf-row">🕒 <b>${esc(o.r.name)}</b> <span class="hint">เริ่มงาน ${stfFmt(o.r.start)} แต่ตารางมีกะก่อนหน้านั้น</span> <button class="btn sm" data-stf="pre" data-code="${esc(o.r.code)}">ล้างกะก่อนวันเริ่ม</button></div>`});
+    h+='</div>'}
+  else if(M)h+=`<p class="hint">✅ ตาราง ${MTH[S.m]} ${S.y} ที่เปิดอยู่ตรงกับทะเบียนแล้ว</p>`;
+  h+=`<div class="row" style="gap:8px;margin:8px 0"><button class="btn red sm" data-stf="new">➕ พนักงานใหม่</button><input type="search" id="stfQ" placeholder="ค้นหาชื่อ / รหัส" value="${esc(STF.q)}" style="flex:1;min-width:160px"><label class="chip"><input type="checkbox" id="stfOut"${STF.showOut?' checked':''}> แสดงคนที่ออกแล้ว</label></div>`;
+  if(STF.form){const f=STF.form,pos=[...new Set(L.map(r=>r.pos).filter(Boolean))].sort();
+    h+=`<div class="stf-form"><b>${f._new?'เพิ่มพนักงานใหม่':'แก้ไข '+esc(f.name)}</b><div class="nums">
+      <div><label>รหัสพนักงาน</label><input id="sf_code" value="${esc(f.code)}"${f._new?'':' readonly'}></div>
+      <div><label>ชื่อ-นามสกุล</label><input id="sf_name" value="${esc(f.name)}"></div>
+      <div><label>ชื่อเล่น</label><input id="sf_nick" value="${esc(f.nick)}"></div>
+      <div><label>ตำแหน่ง</label><input id="sf_pos" list="sf_posl" value="${esc(f.pos)}"><datalist id="sf_posl">${pos.map(p=>`<option value="${esc(p)}">`).join('')}</datalist></div>
+      <div><label>สัญชาติ</label><select id="sf_thai"><option value="1"${f.thai!==false?' selected':''}>ไทย</option><option value="0"${f.thai===false?' selected':''}>AEC (ต่างชาติ)</option></select></div>
+      <div><label>วันหยุดประจำ</label><select id="sf_off"><option value="-1">— ไม่มี —</option>${DOWTH.map((t,i)=>`<option value="${i}"${+f.offDow===i?' selected':''}>${t}</option>`).join('')}</select></div>
+      <div><label>เบอร์โทร</label><input id="sf_mob" value="${esc(f.mobile||'')}"></div>
+      <div><label>วันเริ่มงาน</label><input type="date" id="sf_start" value="${esc(f.start||'')}"></div>
+      <div><label>วันสุดท้าย (ลาออก/ย้าย)</label><input type="date" id="sf_end" value="${esc(f.end||'')}"></div></div>
+      <div class="row" style="gap:8px;margin-top:8px"><button class="btn red sm" data-stf="fsave">บันทึก</button><button class="btn ghost sm" data-stf="fcancel">ยกเลิก</button>${f._new?'':`<button class="btn ghost sm" data-stf="fdel" style="margin-left:auto;color:#b91c1c">ลบออกจากทะเบียน</button>`}</div>
+      <p class="hint">ตำแหน่งที่มีคำว่า AEC จะนับเป็นต่างชาติอัตโนมัติ · ลาออก = ใส่วันสุดท้าย ชื่อยังอยู่ในตารางเดือนเก่า</p></div>`}
+  const q=STF.q.trim().toLowerCase(),t=stfToday();
+  const V=L.filter(r=>(STF.showOut||!(r.end&&r.end<t))&&(!q||(r.code+' '+r.name+' '+r.nick+' '+r.pos).toLowerCase().includes(q)));
+  const inP=new Set(S.P?S.P.map(p=>String(p.code).trim()):[]);
+  h+=`<div class="tblw" style="max-height:520px;overflow:auto"><table class="stf-t"><thead><tr><th>รหัส</th><th>ชื่อ</th><th>ตำแหน่ง</th><th>OFF</th><th>สถานะ</th>${S.P?`<th>ใน ${MAB[S.m]}</th>`:''}<th></th></tr></thead><tbody>`+
+    V.map(r=>{const s=stfStat(r);return`<tr><td style="font-size:12px;color:var(--muted,#64748b)">${esc(r.code)}</td><td><b>${esc(r.name)}</b>${r.nick?' <span class="hint">('+esc(r.nick)+')</span>':''}</td><td>${esc(r.pos)}</td><td>${r.offDow>=0?DOWTH[r.offDow]:'–'}</td><td><span class="stf-b" style="color:${s[1]};background:${s[2]}">${s[0]}</span>${r.start?`<div class="hint" style="font-size:12px">เริ่ม ${stfFmt(r.start)}</div>`:''}</td>${S.P?`<td style="text-align:center">${inP.has(String(r.code).trim())?'✓':'–'}</td>`:''}<td style="white-space:nowrap"><button class="btn ghost sm" data-stf="edit" data-code="${esc(r.code)}">แก้</button>${r.end?'':` <button class="btn ghost sm" data-stf="quit" data-code="${esc(r.code)}">ลาออก</button>`}</td></tr>`}).join('')+`</tbody></table></div>`;
+  {const HX=L.filter(r=>r.end).sort((a,b)=>String(b.end).localeCompare(String(a.end)));if(HX.length){const dur=(a,b)=>{if(!a||!b)return '–';const d=Math.round((Date.parse(b)-Date.parse(a))/864e5)+1;if(!(d>0))return '–';const y=Math.floor(d/365),m=Math.floor(d%365/30);return y?y+' ปี '+(m?m+' เดือน':''):m?m+' เดือน':d+' วัน'};
+    h+=`<details class="stf-hist" style="margin:10px 0"${STF.hOpen?' open':''}><summary style="cursor:pointer;font-weight:700">📜 ประวัติพนักงานออก (${HX.length} คน)</summary><div class="tblw" style="max-height:360px;overflow:auto;margin-top:6px"><table class="stf-t"><thead><tr><th>วันสุดท้าย</th><th>รหัส</th><th>ชื่อ</th><th>ตำแหน่ง</th><th>เริ่มงาน</th><th>อายุงาน</th><th>สถานะ</th></tr></thead><tbody>`+HX.map(r=>`<tr><td><b style="color:#dc2626">${stfFmt(r.end)}</b></td><td style="font-size:12px">${esc(r.code)}</td><td><b>${esc(r.name)}</b>${r.nick?' <span class="hint">('+esc(r.nick)+')</span>':''}</td><td>${esc(r.pos)}</td><td>${r.start?stfFmt(r.start):'–'}</td><td>${dur(r.start,r.end)}</td><td>${r.end<t?'ออกแล้ว':'แจ้งออก (ยังทำงาน)'}</td></tr>`).join('')+`</tbody></table></div><p class="hint">คนที่ออกแล้วไม่แสดงและไม่ถูกนับในหน้าตารางกะ แต่ยังอยู่ในไฟล์ส่ง HR ของเดือนที่ออก</p></details>`}}
+  h+=`<p class="hint">${L.length} คนในทะเบียน · ${L.filter(r=>!(r.end&&r.end<t)).length} คนยังทำงาน${STF.at?' · แก้ไขล่าสุด '+fmtT(Date.parse(STF.at)):''}${SRV.on?' · ทุกเครื่องเห็นทะเบียนชุดเดียวกัน':' · เก็บในเครื่องนี้'} · Template เดือนถัดไปใช้รายชื่อจากทะเบียนนี้</p>`;
+  box.innerHTML=h}
+$('stfBox').addEventListener('toggle',()=>{if($('stfBox').open&&!STF.L)stfLoad();else stfRender()});
+$('stfBox').addEventListener('input',e=>{if(e.target.id==='stfQ'){STF.q=e.target.value;const c=e.target.selectionStart;stfRender();const n=$('stfQ');n.focus();n.setSelectionRange(c,c)}});
+$('stfBox').addEventListener('change',e=>{if(e.target.id==='stfOut'){STF.showOut=e.target.checked;stfRender()}});
+$('stfBox').addEventListener('click',async e=>{const b=e.target.closest('[data-stf]');if(!b||STF.busy)return;const a=b.dataset.stf,code=b.dataset.code;
+  if(a==='seed'){const src=stfSeedSrc();if(!src)return;const seen=new Set(),L=[];src.P.forEach(p=>{const r=stfFromP(p);if(r.code&&!seen.has(r.code)){seen.add(r.code);L.push(r)}});await stfSave(L,`สร้างทะเบียนจาก${src.label}แล้ว ${L.length} คน`);return}
+  if(a==='new'){STF.form={_new:true,code:'',name:'',nick:'',pos:'',thai:true,offDow:-1,mobile:'',start:stfToday(),end:''};STF.msg='';stfRender();$('sf_code').focus();return}
+  if(a==='edit'){const r=STF.L.find(x=>String(x.code)===code);if(r){STF.form=Object.assign({},r);stfRender();$('stfBox').scrollIntoView({block:'start'})}return}
+  if(a==='quit'){const r=STF.L.find(x=>String(x.code)===code);if(r){STF.form=Object.assign({},r,{end:stfToday()});STF.msg='ใส่วันสุดท้ายที่มาทำงาน แล้วกดบันทึก';stfRender();$('sf_end').focus()}return}
+  if(a==='fcancel'){STF.form=null;STF.msg='';stfRender();return}
+  if(a==='fdel'){if(!b.dataset.s){b.dataset.s=1;b.textContent='กดอีกครั้งเพื่อยืนยันลบ';return}const L=STF.L.filter(x=>String(x.code)!==String(STF.form.code));if(await stfSave(L,'ลบออกจากทะเบียนแล้ว (ตารางเดือนเก่าไม่เปลี่ยน)'))STF.form=null;stfRender();return}
+  if(a==='fsave'){const v=id=>($(id).value||'').trim();const f={code:v('sf_code'),name:v('sf_name'),nick:v('sf_nick'),pos:v('sf_pos'),thai:v('sf_thai')==='1'&&!/aec/i.test(v('sf_pos')),offDow:+v('sf_off'),mobile:v('sf_mob'),start:v('sf_start'),end:v('sf_end')};
+    if(!f.code||!f.name){STF.msg='ใส่รหัสพนักงานและชื่อก่อน';stfRender();return}if(f.start&&f.end&&f.end<f.start){STF.msg='วันสุดท้ายต้องไม่ก่อนวันเริ่มงาน';stfRender();return}
+    const L=STF.L.slice(),i=L.findIndex(x=>String(x.code)===f.code);if(STF.form._new&&i>=0){STF.msg='รหัส '+f.code+' มีในทะเบียนแล้ว';stfRender();return}
+    if(i>=0)L[i]=f;else L.push(f);if(await stfSave(L,(STF.form._new?'เพิ่ม ':'บันทึก ')+f.name+' แล้ว'+(S.res?' · ดูกล่อง "ต้องปรับตาราง" ด้านบนเพื่อใส่ในตารางเดือนนี้':''))){STF.form=null;let synced=0;if(S.P&&S.res){S.P.forEach(p=>{if(String(p.code||'').trim()!==f.code)return;const ch=p.pos!==f.pos||p.name!==f.name||(p.nick||'')!==f.nick||p.thai!==f.thai||(p.end||'')!==(f.end||'');if(!ch)return;p.pos=f.pos;p.name=f.name;p.nick=f.nick;p.label=f.nick||f.name;p.thai=f.thai;p.end=f.end||'';synced++})}if(synced){stfRebuild();STF.msg+=' · อัปเดตตำแหน่ง/ชื่อในตารางเดือนนี้แล้ว'}}stfRender();return}
+  if(a==='add'){const sel=$('stfBox').querySelector(`select[data-stfsh="${CSS.escape(code)}"]`);await stfAddOne(code,sel?sel.value:'01');return}
+  if(a==='out'){await stfOutOne(code);return}
+  if(a==='pre'){await stfPreOne(code);return}
+  if(a==='pos'){if(!(await stfEnsureEdit()))return;const D=stfDiff();D.pos.forEach(o=>{const p=S.P[o.i],r=o.r;p.pos=r.pos||p.pos;p.name=r.name||p.name;p.nick=r.nick||'';p.label=r.nick||r.name||p.label;p.thai=r.thai!==false&&!/aec/i.test(r.pos||'')});stfRebuild();STF.msg='อัปเดตตำแหน่ง/ชื่อในตารางเดือนนี้ตามทะเบียนแล้ว '+D.pos.length+' คน';stfRender();return}
+  if(a==='rm'){await stfRm(stfDiff().rm.map(o=>o.r.code));return}});
+
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('stf-hist'))STF.hOpen=e.target.open},true);
+// ---- ส่ง HR: ไฟล์โหลด (.xls) + ตารางกะ A3 สำหรับเซ็น (.xlsx) ----
+const HRX={};
+function hrCode(v){v=String(v||'').trim();if(!v||v==='–'||v==='-'||v==='ออก')return '';if(/^\d{1,2}$/.test(v))return v.padStart(2,'0');if(/^off/i.test(v))return '07-OFF';return '07'}
+function hrIsSM(p){return /section|manager/i.test(hrPos(p))}
+function hrReg(code){return (typeof STF!=='undefined'&&STF.L)?STF.L.find(r=>String(r.code).trim()===String(code).trim()):null}
+function hrDmy(s){return s?`${+s.slice(8,10)}/${+s.slice(5,7)}/${s.slice(0,4)}`:''}
+function hrName(p){const r=hrReg(p.code);let n=(p.name||p.label||'').trim();if(r){const a=stfIso(S.y,S.m,1),b=stfIso(S.y,S.m,S.nd);if(r.end&&r.end>=a&&r.end<b)n+=' อยู่ถึง '+hrDmy(r.end);if(r.start&&r.start>a&&r.start<=b)n+=' เริ่ม '+hrDmy(r.start)}return n}
+function hrPos(p){const r=hrReg(p.code);return (r&&r.pos)||p.pos||''}
+function hrMobile(p){const r=hrReg(p.code);if(r&&r.mobile)return r.mobile;try{return (tplMobiles()[p.code])||''}catch(e){return ''}}
+function hrLoadXLSX(){return new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>window.XLSX?ok(window.XLSX):no(new Error('โหลดตัวสร้าง Excel ไม่ได้'));s.onerror=()=>no(new Error('โหลดตัวสร้าง Excel ไม่ได้ (ต้องต่ออินเทอร์เน็ต)'));document.head.appendChild(s)})}
+async function hrLoadFile(){const msg=$('hrMsg');
+  try{if(!S.res||!S.P)throw new Error('ยังไม่ได้เปิดตารางกะ');const X=await hrLoadXLSX();const nd=S.nd,DW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+    const h1=['','','','','',''].concat(Array.from({length:31},(_,k)=>String(k+1)));
+    const h2=['No.','ID No.','','','Year','Month'].concat(Array.from({length:31},(_,k)=>k<nd?DW[new Date(S.y,S.m,k+1).getDay()]:''));
+    const mk=list=>{const a=[h1,h2];list.forEach((i,n)=>{const p=S.P[i];const row=[String(n+1),String(p.code||'').trim(),hrName(p),hrPos(p),String(S.y),String(S.m+1)];for(let d=1;d<=31;d++)row.push(d<=nd?hrCode(S.res.g[i][d]):'');a.push(row)});
+      a.push([]);a.push(['','คำอธิบาย: รหัสกะ 2 หลัก · วันหยุดประจำสัปดาห์ = 07-OFF · วันลา / AL / CDO = 07 · ข้อมูลในไฟล์โหลดต้องตรงกับกระดาษที่เซ็น']);
+      const ws=X.utils.aoa_to_sheet(a);ws['!cols']=[{wch:5},{wch:11},{wch:30},{wch:30},{wch:6},{wch:6}].concat(Array.from({length:31},()=>({wch:7})));
+      // ทุกช่องเป็นข้อความ (กัน 01 กลายเป็น 1)
+      Object.keys(ws).forEach(k=>{if(k[0]!=='!'&&ws[k].t==='n'){ws[k].t='s';ws[k].v=String(ws[k].v)}});return ws};
+    const idxAll=S.P.map((_,i)=>i).filter(i=>String(S.P[i].code||'').trim());
+    const sm=idxAll.filter(i=>hrIsSM(S.P[i])),rest=idxAll.filter(i=>!hrIsSM(S.P[i]));
+    const wb=X.utils.book_new();X.utils.book_append_sheet(wb,mk(rest),'O2O');if(sm.length)X.utils.book_append_sheet(wb,mk(sm),'SM.');
+    const out=X.write(wb,{bookType:'biff8',type:'array'});const name=`ไฟล์โหลดตารางกะ_HR_O2O_${MON[S.m]}${String(S.y).slice(2)}.xls`;
+    await dlNS.save({filename:name,data:new Blob([out],{type:'application/vnd.ms-excel'})});
+    const bad=[];idxAll.forEach(i=>{for(let d=1;d<=nd;d++){const v=S.res.g[i][d];if(!v&&!hrReg(S.P[i].code))bad.push(S.P[i].label+' วันที่ '+d)}});
+    msg.textContent=`ดาวน์โหลดแล้ว: ${name} · ชีท O2O ${rest.length} คน${sm.length?` · ชีท SM. ${sm.length} คน`:''}`+(bad.length?` · ⚠️ มีช่องว่าง ${bad.length} ช่อง เช่น ${bad.slice(0,3).join(', ')}`:'')}
+  catch(e){msg.textContent='สร้างไฟล์โหลดไม่สำเร็จ: '+e.message;console.error(e)}}
+async function hrA3(){const msg=$('hrMsg');
+  try{if(!S.res||!S.P)throw new Error('ยังไม่ได้เปิดตารางกะ');const nd=S.nd,P=S.P,g=S.res.g;
+    const mkr=($('hrMk').value||'').trim(),apv=($('hrAp').value||'').trim(),dept=($('hrDept').value||'').trim();store.set('hr.mk',mkr);store.set('hr.ap',apv);store.set('hr.dept',dept);
+    const x=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const col=n=>{let s='';while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-1-m)/26}return s};
+    const t=(r,c,v,s)=>`<c r="${col(c)}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+    const n=(r,c,v,s)=>`<c r="${col(c)}${r}" s="${s}"><v>${v}</v></c>`;const e=(r,c,s)=>`<c r="${col(c)}${r}" s="${s}"/>`;
+    const DW=['SUN','MON','TUE','WED','THU','FRI','SAT'],DS=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+    const F0=9,LC=F0+nd-1,SW=LC+1,SO=LC+2,SA=LC+3,LAST=SA;const rows=[],mg=[];
+    // styles: 1 title,2 hdr,3 cell center,4 cell left,5 OFF,6 CDO,7 AL/ลา,8 hdr weekend,9 sub-title,10 sum label,11 sum num,12 sign text,13 holiday hdr,14 small
+    const ths=`${MTH[S.m]} ${S.y+543}`;
+    rows.push(`<row r="1" ht="30" customHeight="1">${t(1,1,`แบบรายงานกะทำงานพนักงาน ประจำเดือน ${ths}`,1)}</row>`);mg.push(`A1:${col(LAST)}1`);
+    rows.push(`<row r="2" ht="22" customHeight="1">${t(2,1,`Department >> ${dept}`,9)}${t(2,F0+Math.max(0,nd-12),`วันที่มีผลบังคับใช้ 1-${nd} ${ths}`,9)}</row>`);mg.push(`A2:${col(F0-1)}2`);mg.push(`${col(F0+Math.max(0,nd-12))}2:${col(LAST)}2`);
+    const H1=4,H2=5;const hd=[t(H1,1,'ลำดับ',2),t(H1,2,'รหัส',2),t(H1,3,'ชื่อ-นามสกุล',2),t(H1,4,'ตำแหน่ง',2),t(H1,5,'ชื่อเล่น',2),t(H1,6,'เบอร์โทร',2),t(H1,7,'DAY OFF',2),t(H1,8,'ก่อน',2)];
+    const hd2=[1,2,3,4,5,6,7].map(c=>e(H2,c,2)).concat([t(H2,8,'วันสุดท้าย',2)]);[1,2,3,4,5,6,7].forEach(c=>mg.push(`${col(c)}${H1}:${col(c)}${H2}`));
+    for(let d=1;d<=nd;d++){const w=new Date(S.y,S.m,d).getDay(),hol=S.ctx&&S.ctx.H.has(d);hd.push(t(H1,F0+d-1,DW[w],hol?13:(w===0||w===6)?8:2));hd2.push(t(H2,F0+d-1,String(d),hol?13:(w===0||w===6)?8:2))}
+    hd.push(t(H1,SW,'สรุป (วัน)',2));mg.push(`${col(SW)}${H1}:${col(SA)}${H1}`);hd.push(e(H1,SO,2),e(H1,SA,2));hd2.push(t(H2,SW,'ทำงาน',2),t(H2,SO,'OFF/CDO',2),t(H2,SA,'ลา/AL',2));
+    rows.push(`<row r="${H1}" ht="20" customHeight="1">${hd.join('')}</row>`);rows.push(`<row r="${H2}" ht="20" customHeight="1">${hd2.join('')}</row>`);
+    const st=v=>/^off/i.test(v)?5:/^cdo/i.test(v)?6:(v&&!/^\d{1,2}$/.test(v)&&v!=='–'&&v!=='ออก')?7:3;
+    let r=H2+1;const r0=r;
+    P.forEach((p,i)=>{if(!String(p.code||'').trim())return;const cs=[n(r,1,r-r0+1,3),t(r,2,p.code,3),t(r,3,hrName(p),4),t(r,4,hrPos(p),4),t(r,5,p.nick||'',3),t(r,6,hrMobile(p),3),t(r,7,p.offDow>=0?DS[p.offDow]:'',3),t(r,8,day0Of(p)||'',3)];
+      let w=0,o=0,a=0;for(let d=1;d<=nd;d++){const v=g[i][d]||'';cs.push(t(r,F0+d-1,v,st(v)));if(/^\d{1,2}$/.test(v))w++;else if(/^off|^cdo/i.test(v))o++;else if(v&&v!=='–'&&v!=='ออก')a++}
+      cs.push(n(r,SW,w,3),n(r,SO,o,3),n(r,SA,a,3));rows.push(`<row r="${r}" ht="19" customHeight="1">${cs.join('')}</row>`);r++});
+    const rN=r-1;
+    const sum=(lab,f)=>{const cs=[t(r,1,lab,10)];for(let c=2;c<F0;c++)cs.push(e(r,c,10));mg.push(`A${r}:${col(F0-1)}${r}`);for(let d=1;d<=nd;d++)cs.push(n(r,F0+d-1,P.reduce((s,_,i)=>s+(String(P[i].code||'').trim()&&f(g[i][d]||'')?1:0),0),11));rows.push(`<row r="${r}" ht="19" customHeight="1">${cs.join('')}</row>`);r++};
+    sum('มาทำงาน (Work)',v=>/^\d{1,2}$/.test(v));sum('OFF / CDO / ลา / AL',v=>!!v&&!/^\d{1,2}$/.test(v)&&v!=='–'&&v!=='ออก');
+    r++;const leg='รหัสกะ: '+Object.keys(SHIFT).sort((a,b)=>parseFloat(SHIFT[a])-parseFloat(SHIFT[b])).filter(c=>g.some(a=>a.slice(1,nd+1).includes(c))).map(c=>`${c} = ${SHIFT[c]}`).join(' · ')+' · OFF = หยุดประจำสัปดาห์ · CDO = หยุดชดเชยวันนักขัต · AL = พักร้อน';
+    rows.push(`<row r="${r}" ht="18" customHeight="1">${t(r,1,leg,14)}</row>`);mg.push(`A${r}:${col(LAST)}${r}`);r+=2;
+    const c1=3,c2=F0+Math.max(4,nd-12);
+    rows.push(`<row r="${r}" ht="22" customHeight="1">${t(r,c1,'ผู้จัดทำ',12)}${t(r,c2,'ผู้อนุมัติ',12)}</row>`);mg.push(`${col(c1)}${r}:${col(c1+3)}${r}`,`${col(c2)}${r}:${col(c2+10)}${r}`);r+=2;
+    rows.push(`<row r="${r}" ht="22" customHeight="1">${t(r,c1,'ลงชื่อ ………………………………………………',12)}${t(r,c2,'ลงชื่อ ………………………………………………',12)}</row>`);mg.push(`${col(c1)}${r}:${col(c1+3)}${r}`,`${col(c2)}${r}:${col(c2+10)}${r}`);r++;
+    rows.push(`<row r="${r}" ht="22" customHeight="1">${t(r,c1,mkr?`( ${mkr} )`:'(                                        )',12)}${t(r,c2,apv?`( ${apv} )`:'(                                        )',12)}</row>`);mg.push(`${col(c1)}${r}:${col(c1+3)}${r}`,`${col(c2)}${r}:${col(c2+10)}${r}`);r++;
+    rows.push(`<row r="${r}" ht="22" customHeight="1">${t(r,c1,'วันที่ ……… / ……… / ………',12)}${t(r,c2,'วันที่ ……… / ……… / ………',12)}</row>`);mg.push(`${col(c1)}${r}:${col(c1+3)}${r}`,`${col(c2)}${r}:${col(c2+10)}${r}`);
+    const cols=`<cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="10" customWidth="1"/><col min="3" max="3" width="26" customWidth="1"/><col min="4" max="4" width="24" customWidth="1"/><col min="5" max="5" width="9" customWidth="1"/><col min="6" max="6" width="12" customWidth="1"/><col min="7" max="7" width="6.5" customWidth="1"/><col min="8" max="8" width="5.5" customWidth="1"/><col min="${F0}" max="${LC}" width="4.6" customWidth="1"/><col min="${SW}" max="${SA}" width="7" customWidth="1"/></cols>`;
+    const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${col(LAST)}${r}"/><sheetViews><sheetView workbookViewId="0" zoomScale="80" zoomScaleNormal="80"><pane xSplit="3" ySplit="${H2}" topLeftCell="D${H2+1}" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="19"/>${cols}<sheetData>${rows.join('')}</sheetData><mergeCells count="${mg.length}">${mg.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells><printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="8" orientation="landscape" fitToWidth="1" fitToHeight="1"/></worksheet>`;
+    const font=(b,sz,c)=>`<font>${b?'<b/>':''}<sz val="${sz}"/>${c?`<color rgb="FF${c}"/>`:''}<name val="Tahoma"/></font>`;
+    const fonts=[font(0,10),font(1,16),font(1,10),font(0,10),font(1,10,'DC2626'),font(1,12),font(0,9,'475569'),font(1,11)];
+    const fill=c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+    const fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>',fill('D9E1F2'),fill('BFBFBF'),fill('FFF2CC'),fill('FCE4D6'),fill('E2EFDA'),fill('F2F2F2'),fill('F8CBAD')];
+    const B='<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>';
+    const ac='<alignment horizontal="center" vertical="center" shrinkToFit="1"/>',al='<alignment horizontal="left" vertical="center" shrinkToFit="1"/>',acw='<alignment horizontal="center" vertical="center" wrapText="1"/>';
+    const xf=(f,fi,b,a)=>`<xf numFmtId="0" fontId="${f}" fillId="${fi}" borderId="${b}" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${a}</xf>`;
+    const xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>',xf(1,0,0,'<alignment horizontal="center" vertical="center"/>'),xf(2,2,1,acw),xf(3,0,1,ac),xf(3,0,1,al),xf(2,3,1,ac),xf(2,6,1,ac),xf(4,4,1,ac),xf(2,7,1,acw),xf(5,0,0,'<alignment horizontal="left" vertical="center"/>'),xf(2,7,1,'<alignment horizontal="right" vertical="center"/>'),xf(2,7,1,ac),xf(7,0,0,'<alignment horizontal="center" vertical="center"/>'),xf(4,8,1,acw),xf(6,0,0,'<alignment horizontal="left" vertical="center" wrapText="1"/>')];
+    const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${B}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    const sn=`${MON[S.m]}${String(S.y).slice(2)}`;const z=new JSZip();
+    z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+    z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+    z.file('xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${sn}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">'${sn}'!$A$1:$${col(LAST)}$${r}</definedName></definedNames><calcPr calcId="191029"/></workbook>`);
+    z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+    z.file('xl/styles.xml',styles);z.file('xl/worksheets/sheet1.xml',sheet);
+    const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'});const name=`ตารางกะ_A3_เซ็นส่งHR_O2O_${sn}.xlsx`;
+    await dlNS.save({filename:name,data:blob});msg.textContent=`ดาวน์โหลดแล้ว: ${name} · ตั้งหน้า A3 แนวนอน 1 หน้า พร้อมช่องเซ็น — เปิดแล้วสั่งพิมพ์ได้เลย`}
+  catch(e){msg.textContent='สร้างไฟล์ A3 ไม่สำเร็จ: '+e.message;console.error(e)}}
+$('hrMk').value=store.get('hr.mk','สมชาย แท่งทอง SM. O2O ST.68');$('hrAp').value=store.get('hr.ap','คุณ สมเกียรติ ขันทะชา SGM.');$('hrDept').value=store.get('hr.dept','Omni Channel Sales - O2O ST.68');
+$('hrLoad').addEventListener('click',hrLoadFile);$('hrA3').addEventListener('click',hrA3);
+stfLoad();
+
 }</script></body></html>
