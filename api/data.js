@@ -34,6 +34,8 @@ async function getBig(r, key) {
 }
 
 // แจ้งงาน / จัดงาน: เก็บแยกทีละงานใน hash o2o-job (คนแจ้งไม่ต้องใส่รหัส / จัดคน แก้ไข ลบ ต้องใส่รหัส)
+const VCODE = 'o2o-vcode';
+const vtok = (c) => require('crypto').createHmac('sha256', String(process.env.UPLOAD_PASSWORD)).update('view:' + String(c).toLowerCase()).digest('hex');
 const JOB = 'o2o-job';
 const JID = /^[\w-]{4,20}$/;
 const JTYPE = ['reefer', 'repair', 'move', 'other', 'gm'];
@@ -62,7 +64,7 @@ function hideCust(x) {
   if (!x || typeof x !== 'object') return x;
   for (const k of Object.keys(x)) {
     const v = x[k];
-    if ((k === 'cn' || k === 'mc' || k === 'vf') && v && typeof v === 'object') { delete x[k]; continue; }
+    if ((k === 'cn' || k === 'ph' || k === 'mc' || k === 'vf') && v && typeof v === 'object') { delete x[k]; continue; }
     if (k === 'cust' && v) { x[k] = HID; continue; }
     if (k === 'tel' || k === 'rm' || k === 'rem' || k === 'rk') { x[k] = ''; continue; }
     if ((k === 'pd' || k === 'cc') && Array.isArray(v)) { v.forEach((p) => { if (p && typeof p === 'object' && p.c) p.c = HID; }); }
@@ -115,6 +117,13 @@ module.exports = async (req, res) => {
         return res.status(401).json({ error: 'รหัสผ่านไม่ถูกต้อง' });
       }
       const updatedAt = new Date().toISOString();
+      if (q.k === 'vcode') {
+        const c = String(b.code || '').trim();
+        if (c && (c.length < 6 || c.length > 40)) return res.status(400).json({ error: 'code ต้องยาว 6–40 ตัว' });
+        if (c && c === process.env.UPLOAD_PASSWORD) return res.status(400).json({ error: 'ห้ามใช้ซ้ำกับรหัส Operation' });
+        if (c) await r.set(VCODE, c); else await r.del(VCODE);
+        return res.status(200).json({ ok: true, code: c });
+      }
       if (q.k === 'job') {
         const id = String(b.upd || b.del || (b.put && b.put.id) || '');
         if (!JID.test(id)) return res.status(400).json({ error: 'ไม่พบเลขที่ใบแจ้ง' });
@@ -354,10 +363,29 @@ module.exports = async (req, res) => {
       return res.status(200).json({ jobs });
     }
     const OPEN_READ = new Set(['shift', 'oj', 'tpin']);
-    const okOp = !!process.env.UPLOAD_PASSWORD && req.headers['x-o2o-pw'] === process.env.UPLOAD_PASSWORD;
-    if (!okOp && DT_READ.has(String(q.k || ''))) {
+    // Code ดูข้อมูลลูกค้า: Opr. ตั้งเองในหน้าอัปโหลด · ใส่ถูก = ได้ token สำหรับอ่านชุดติดตามงานแบบเห็นชื่อ/เบอร์ (อัปโหลด แก้ไข ลบ ไม่ได้)
+    const hp = String(req.headers['x-o2o-pw'] || '');
+    const isOp = !!hp && hp === process.env.UPLOAD_PASSWORD;
+    const vcode = hp && !isOp ? await r.get(VCODE) : null;
+    const okOp = isOp || (!!vcode && hp === vtok(vcode));
+    if (q.k === 'vcode') {
+      if (!isOp) return res.status(401).json({ error: 'ต้องเข้าแบบ Operation' });
+      return res.status(200).json({ code: (await r.get(VCODE)) || '' });
+    }
+    if (q.k === 'vok') return res.status(okOp ? 200 : 401).json({ ok: okOp });
+    if (q.k === 'vpw') {
+      const rk = 'o2o-vrl:' + String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      if (Number(await r.get(rk)) >= 20) return res.status(429).json({ error: 'ลองหลายครั้งเกินไป' });
+      const c = await r.get(VCODE);
+      let given = '';
+      try { given = decodeURIComponent(String(req.headers['x-o2o-code'] || '')).trim(); } catch (e) { given = ''; }
+      if (c && given && given.toLowerCase() === c.toLowerCase()) return res.status(200).json({ ok: true, token: vtok(c) });
+      if ((await r.incr(rk)) === 1) await r.expire(rk, 600);
+      return res.status(401).json({ error: c ? 'code ไม่ถูกต้อง' : 'ยังไม่ได้ตั้ง code ให้ Opr. ตั้งในหน้าอัปโหลดไฟล์ก่อน' });
+    }
+    if (DT_READ.has(String(q.k || ''))) {
       const send = res.send.bind(res);
-      res.send = (v) => {
+      if (!okOp) res.send = (v) => {
         if (typeof v !== 'string' || res.statusCode !== 200) return send(v);
         res.send = send;
         return send(maskDt(String(q.k), v));
