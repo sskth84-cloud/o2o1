@@ -36,9 +36,9 @@ async function getBig(r, key) {
 // แจ้งงาน / จัดงาน: เก็บแยกทีละงานใน hash o2o-job (คนแจ้งไม่ต้องใส่รหัส / จัดคน แก้ไข ลบ ต้องใส่รหัส)
 const JOB = 'o2o-job';
 const JID = /^[\w-]{4,20}$/;
-const JTYPE = ['reefer', 'repair', 'move', 'other'];
+const JTYPE = ['reefer', 'repair', 'move', 'other', 'gm'];
 const JST = ['รอจัดคน', 'มอบหมายแล้ว', 'กำลังทำ', 'เสร็จแล้ว', 'ยกเลิก', 'ไม่รับงาน'];
-const JTXT = ['temp', 'deg', 'from', 'to', 'goods', 'qty', 'serial', 'bill', 'symptom', 'warranty', 'title', 'urgent', 'detail', 'by', 'dept', 'tel'];
+const JTXT = ['temp', 'deg', 'from', 'to', 'goods', 'qty', 'serial', 'bill', 'symptom', 'warranty', 'title', 'why', 'budget', 'urgent', 'detail', 'by', 'dept', 'tel'];
 function jobClean(x, full) {
   const o = {};
   if (!x || typeof x !== 'object') return o;
@@ -67,17 +67,20 @@ module.exports = async (req, res) => {
     if (req.method === 'POST') {
       const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
       if (q.k === 'job' && b.add) {
-        const id = String(b.add.id || '');
         const j = jobClean(b.add, false);
-        if (!JID.test(id) || !j.type || !j.date || !j.start || !j.by) return res.status(400).json({ error: 'ข้อมูลใบแจ้งไม่ครบ' });
+        if (!j.type || !j.date || !j.start || !j.by) return res.status(400).json({ error: 'ข้อมูลใบแจ้งไม่ครบ' });
         // กันส่งรัว: ไม่เกิน 60 ใบต่อ 10 นาทีต่อเครือข่าย
         const rk = 'o2o-jobrl:' + String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
         const n = await r.incr(rk);
         if (n === 1) await r.expire(rk, 600);
         if (n > 60) return res.status(429).json({ error: 'ส่งถี่เกินไป รอสักครู่แล้วลองใหม่' });
         if ((await r.hlen(JOB)) >= 5000) return res.status(507).json({ error: 'ใบแจ้งเต็ม 5,000 ใบ กรุณาแจ้งผู้ดูแลให้ลบงานเก่า' });
-        const job = Object.assign(j, { id, status: JST[0], who: [], created: new Date().toISOString() });
-        if (!(await r.hsetnx(JOB, id, JSON.stringify(job)))) return res.status(409).json({ error: 'เลขที่ใบแจ้งซ้ำ ลองส่งอีกครั้ง' });
+        // เลขที่งาน: ปีเดือน-ลำดับ (เวลาไทย) เช่น 2612-0001 รันใหม่ทุกเดือน ลบแล้วไม่ใช้เลขซ้ำ
+        const ym = new Date(Date.now() + 7 * 3600000).toISOString().slice(2, 7).replace('-', '');
+        const job = Object.assign(j, { status: JST[0], who: [], created: new Date().toISOString() });
+        do {
+          job.id = ym + '-' + String(await r.incr('o2o-jobno:' + ym)).padStart(4, '0');
+        } while (!(await r.hsetnx(JOB, job.id, JSON.stringify(job))));
         return res.status(200).json({ ok: true, job });
       }
       if (!process.env.UPLOAD_PASSWORD || b.password !== process.env.UPLOAD_PASSWORD) {
