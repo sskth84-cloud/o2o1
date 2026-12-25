@@ -37,7 +37,7 @@ async function getBig(r, key) {
 const JOB = 'o2o-job';
 const JID = /^[\w-]{4,20}$/;
 const JTYPE = ['reefer', 'repair', 'move', 'other'];
-const JST = ['รอจัดคน', 'มอบหมายแล้ว', 'กำลังทำ', 'เสร็จแล้ว', 'ยกเลิก'];
+const JST = ['รอจัดคน', 'มอบหมายแล้ว', 'กำลังทำ', 'เสร็จแล้ว', 'ยกเลิก', 'ไม่รับงาน'];
 const JTXT = ['temp', 'deg', 'from', 'to', 'goods', 'qty', 'serial', 'bill', 'symptom', 'warranty', 'title', 'urgent', 'detail', 'by', 'dept', 'tel'];
 function jobClean(x, full) {
   const o = {};
@@ -47,7 +47,7 @@ function jobClean(x, full) {
   if (DATE.test(String(x.date || ''))) o.date = String(x.date);
   ['start', 'end'].forEach((k) => { if (x[k] != null) o[k] = /^\d{2}:\d{2}$/.test(String(x[k])) ? String(x[k]) : ''; });
   if (full) {
-    ['car', 'memo'].forEach((k) => { if (x[k] != null) o[k] = String(x[k]).slice(0, 300); });
+    ['car', 'memo', 'reason'].forEach((k) => { if (x[k] != null) o[k] = String(x[k]).slice(0, 300); });
     if (JST.includes(x.status)) o.status = x.status;
     if (Array.isArray(x.who)) o.who = x.who.slice(0, 30).map((w) => ({ c: String((w && w.c) || '').slice(0, 80), n: String((w && w.n) || '').slice(0, 80) })).filter((w) => w.c && w.n);
   }
@@ -91,6 +91,8 @@ module.exports = async (req, res) => {
         const old = b.upd ? JSON.parse((await r.hget(JOB, id)) || 'null') : { id, created: String(b.put.created || updatedAt).slice(0, 30) };
         if (!old) return res.status(404).json({ error: 'งานนี้ถูกลบไปแล้ว' });
         const job = Object.assign(old, jobClean(b.upd ? b.set : b.put, true), { updatedAt });
+        if (job.status === 'ไม่รับงาน' && !String(job.reason || '').trim()) return res.status(400).json({ error: 'กรุณาใส่เหตุผลที่ไม่รับงาน' });
+        if (job.status !== 'ไม่รับงาน') delete job.reason;
         await r.hset(JOB, id, JSON.stringify(job));
         return res.status(200).json({ ok: true, job });
       }
