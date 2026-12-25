@@ -33,6 +33,27 @@ async function getBig(r, key) {
   return await r.get(key);
 }
 
+// แจ้งงาน / จัดงาน: เก็บแยกทีละงานใน hash o2o-job (คนแจ้งไม่ต้องใส่รหัส / จัดคน แก้ไข ลบ ต้องใส่รหัส)
+const JOB = 'o2o-job';
+const JID = /^[\w-]{4,20}$/;
+const JTYPE = ['reefer', 'repair', 'move', 'other'];
+const JST = ['รอจัดคน', 'มอบหมายแล้ว', 'กำลังทำ', 'เสร็จแล้ว', 'ยกเลิก'];
+const JTXT = ['temp', 'deg', 'from', 'to', 'goods', 'qty', 'serial', 'bill', 'symptom', 'warranty', 'title', 'urgent', 'detail', 'by', 'dept', 'tel'];
+function jobClean(x, full) {
+  const o = {};
+  if (!x || typeof x !== 'object') return o;
+  JTXT.forEach((k) => { if (x[k] != null) o[k] = String(x[k]).slice(0, 1000); });
+  if (JTYPE.includes(x.type)) o.type = x.type;
+  if (DATE.test(String(x.date || ''))) o.date = String(x.date);
+  ['start', 'end'].forEach((k) => { if (x[k] != null) o[k] = /^\d{2}:\d{2}$/.test(String(x[k])) ? String(x[k]) : ''; });
+  if (full) {
+    ['car', 'memo'].forEach((k) => { if (x[k] != null) o[k] = String(x[k]).slice(0, 300); });
+    if (JST.includes(x.status)) o.status = x.status;
+    if (Array.isArray(x.who)) o.who = x.who.slice(0, 30).map((w) => ({ c: String((w && w.c) || '').slice(0, 80), n: String((w && w.n) || '').slice(0, 80) })).filter((w) => w.c && w.n);
+  }
+  return o;
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   let url = process.env.REDIS_URL;
@@ -45,10 +66,34 @@ module.exports = async (req, res) => {
   try {
     if (req.method === 'POST') {
       const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+      if (q.k === 'job' && b.add) {
+        const id = String(b.add.id || '');
+        const j = jobClean(b.add, false);
+        if (!JID.test(id) || !j.type || !j.date || !j.start || !j.by) return res.status(400).json({ error: 'ข้อมูลใบแจ้งไม่ครบ' });
+        // กันส่งรัว: ไม่เกิน 60 ใบต่อ 10 นาทีต่อเครือข่าย
+        const rk = 'o2o-jobrl:' + String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+        const n = await r.incr(rk);
+        if (n === 1) await r.expire(rk, 600);
+        if (n > 60) return res.status(429).json({ error: 'ส่งถี่เกินไป รอสักครู่แล้วลองใหม่' });
+        if ((await r.hlen(JOB)) >= 5000) return res.status(507).json({ error: 'ใบแจ้งเต็ม 5,000 ใบ กรุณาแจ้งผู้ดูแลให้ลบงานเก่า' });
+        const job = Object.assign(j, { id, status: JST[0], who: [], created: new Date().toISOString() });
+        if (!(await r.hsetnx(JOB, id, JSON.stringify(job)))) return res.status(409).json({ error: 'เลขที่ใบแจ้งซ้ำ ลองส่งอีกครั้ง' });
+        return res.status(200).json({ ok: true, job });
+      }
       if (!process.env.UPLOAD_PASSWORD || b.password !== process.env.UPLOAD_PASSWORD) {
         return res.status(401).json({ error: 'รหัสผ่านไม่ถูกต้อง' });
       }
       const updatedAt = new Date().toISOString();
+      if (q.k === 'job') {
+        const id = String(b.upd || b.del || (b.put && b.put.id) || '');
+        if (!JID.test(id)) return res.status(400).json({ error: 'ไม่พบเลขที่ใบแจ้ง' });
+        if (b.del) { await r.hdel(JOB, id); return res.status(200).json({ ok: true, deleted: true, job: { id } }); }
+        const old = b.upd ? JSON.parse((await r.hget(JOB, id)) || 'null') : { id, created: String(b.put.created || updatedAt).slice(0, 30) };
+        if (!old) return res.status(404).json({ error: 'งานนี้ถูกลบไปแล้ว' });
+        const job = Object.assign(old, jobClean(b.upd ? b.set : b.put, true), { updatedAt });
+        await r.hset(JOB, id, JSON.stringify(job));
+        return res.status(200).json({ ok: true, job });
+      }
       if (q.k === 'oos') {
         // OOS Export (Close by CN): เก็บชุดเดียว อัปโหลดใหม่ = แทนที่ทั้งหมด
         if (!Array.isArray(b.rows)) return res.status(400).json({ error: 'ไม่พบข้อมูล OOS' });
@@ -269,6 +314,12 @@ module.exports = async (req, res) => {
     }
     // อ่านข้อมูล: เปิดให้ดูได้โดยไม่ใส่รหัสเฉพาะตารางกะ (Staff), Order Journey และลำดับ Trip
     // ที่เหลือ (ทะเบียนพนักงาน, VIP, รายชื่อลูกค้า, Productivity ฯลฯ) ต้องส่งรหัส Operation มาใน header x-o2o-pw
+    if (q.k === 'job') {
+      const okPw = process.env.UPLOAD_PASSWORD && req.headers['x-o2o-pw'] === process.env.UPLOAD_PASSWORD;
+      const jobs = Object.values(await r.hgetall(JOB)).map((v) => JSON.parse(v));
+      if (!okPw) jobs.forEach((j) => { delete j.tel; }); // Staff ไม่เห็นเบอร์โทร
+      return res.status(200).json({ jobs });
+    }
     const OPEN_READ = new Set(['shift', 'oj', 'tpin']);
     if (!OPEN_READ.has(String(q.k || ''))) {
       const pw = req.headers['x-o2o-pw'];
