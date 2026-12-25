@@ -1346,14 +1346,14 @@ function shIx(){var sig=[OS.meta&&OS.meta.updatedAt,(OS.rows||[]).length,PT.at,O
  var M={},G={},S={},a='',put=function(o,d,st,f){o=String(o).toUpperCase();var x=M[o];f=st>=2?f:0;if(!x)M[o]={d:d,g:st,f:f};else{if(f&&(!x.f||f<x.f))x.f=f;if(st===-1||x.g!==-1&&st>x.g)x.g=st;if(d>x.d)x.d=d}};
  Object.keys(DX.h).forEach(function(d){var h=DX.h[d]||{},t=(h.fd&&h.fd.t)||[],u=tkUp(d)+252e5;(h.tp||[]).forEach(function(q){put(q[0],d,tkSt(t[q[3]])[0],u)});(h.tq||[]).forEach(function(q){put(q[0],d,tkSt(q[3])[0],u)})});
  Object.keys(DY.h).forEach(function(d){var h=DY.h[d]||{},x=h.lx,d0=Date.parse(d+'T00:00:00Z');Object.keys(h.lo||{}).forEach(function(o){var q=h.lo[o];put(o,d,tkNs({st:x[q[0]],sub:x[q[1]],pk:q[12]})[0],d0+(q[7]||(h.snap!=null?h.snap:1440))*6e4)})});
- (OS.rows||[]).forEach(function(v){var o=String(v.o).toUpperCase(),k=o+'|'+v.it,p=G[k],c=v.st==='Closed by CN',d=String(v.ct).slice(0,10);if(/^\d{4}-/.test(d)&&(!a||d<a))a=d;if(!p||c&&p.st!=='Closed by CN'||c===(p.st==='Closed by CN')&&String(v.ct)>String(p.ct))G[k]=v});
+ (OS.rows||[]).forEach(function(v){var o=String(v.o).toUpperCase(),k=o+'|'+v.it,p=G[k],c=v.st==='Closed by CN',d=String(v.ct).slice(0,10);if(+d.slice(0,4)>2400)d=(+d.slice(0,4)-543)+d.slice(4);if(/^\d{4}-/.test(d)&&(!a||d<a))a=d;if(!p||c&&p.st!=='Closed by CN'||c===(p.st==='Closed by CN')&&String(v.ct)>String(p.ct))G[k]=v});
  Object.keys(G).forEach(function(k){var v=G[k],o=k.slice(0,k.lastIndexOf('|'));S[o]=S[o]||0;if(!/RPK/i.test(v.st))S[o]++});
  var m=OS.meta||{},z=m.snap?Date.parse(String(m.snap).replace(' ','T')+'Z'):m.updatedAt?Date.parse(m.updatedAt)+252e5:0;SHX={sig:sig,o:M,s:S,a:a,z:z||0};return SHX}
 function shOf(o){o=String(o).trim().toUpperCase();var X=shIx(),x=X.o[o],n=X.s[o]||0,p=PT.m?ptGet(o):null;if(n)return{k:'s',t:'ขาด '+n+' รายการ',l:'มีของขาด '+n+' รายการ'};if(!x)return null;if(x.g===-1)return null;
  if(p&&/short/i.test(p[0]))return{k:'m',t:'อาจมีของขาด',l:'อาจมีของขาด',w:'คนจัดแจ้ง Short แต่ยังไม่มีรายการใน OOS Export'};
  if(x.g<2&&!(p&&/complete/i.test(p[0])))return{k:'w',t:'ยังจัดไม่เสร็จ',l:'ยังจัดไม่เสร็จ',w:'ยังบอกไม่ได้ว่าของครบไหม'};
  var zd=X.z?new Date(X.z+864e5).toISOString().slice(0,10):'';if(!X.z||x.d>zd||X.a&&x.d<X.a||Math.min(x.f||9e15,p&&/complete/i.test(p[0])?+p[6]:9e15)>X.z+27e5)return{k:'u',t:'ยังไม่ทราบของครบ',l:'ยังไม่ทราบว่าของครบไหม',w:'OOS Export ที่อัปไว้เก่ากว่าเวลาที่ออเดอร์นี้จัดเสร็จ ให้ Opr. อัปรอบล่าสุด'};
- return{k:'o',t:'ของครบ',l:'ของครบ',w:'ไม่มีรายการขาดใน OOS Export'}}
+ return{k:'o',t:'ของครบ',l:'ของครบ',w:X.s[o]===0?'เคยขาด แต่หยิบซ้ำแล้ว ไม่มีรายการขาดค้างใน OOS Export':'ไม่มีรายการขาดใน OOS Export'}}
 function shTag(o){var x=shOf(o);return x?'<i class="sh sh-'+x.k+'">'+E(x.t)+'</i>':''}
 function shBig(o){var x=shOf(o);return x?'<p class="shb sh-'+x.k+'"><b>'+(x.k==='o'?'✅ ':x.k==='s'?'🔴 ':x.k==='m'?'⚠️ ':'')+E(x.l)+'</b>'+(x.w?'<span>'+E(x.w)+'</span>':'')+'</p>':''}
 /* ติดป้ายข้างเลขออเดอร์ทุกตาราง ใช้ ::after จึงไม่ปนตอนคัดลอกเลขหรือดาวน์โหลด Excel */
