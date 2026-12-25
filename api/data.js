@@ -54,6 +54,34 @@ function jobClean(x, full) {
   return o;
 }
 
+// ติดตามงานประจำวัน: ผู้ที่ไม่ได้ใส่รหัสดูได้ แต่ซ่อนชื่อ เบอร์ เลขสมาชิก และหมายเหตุของลูกค้า
+const DT_READ = new Set(['daily', 'ontime', 'oos', 'prodrt', 'drv', 'load', 'ptk', 'odsz', 'otr']);
+const HID = 'ลูกค้า (ซ่อนชื่อ)';
+function hideCust(x) {
+  if (Array.isArray(x)) { x.forEach(hideCust); return x; }
+  if (!x || typeof x !== 'object') return x;
+  for (const k of Object.keys(x)) {
+    const v = x[k];
+    if ((k === 'cn' || k === 'mc' || k === 'vf') && v && typeof v === 'object') { delete x[k]; continue; }
+    if (k === 'cust' && v) { x[k] = HID; continue; }
+    if (k === 'tel' || k === 'rm' || k === 'rem' || k === 'rk') { x[k] = ''; continue; }
+    if ((k === 'pd' || k === 'cc') && Array.isArray(v)) { v.forEach((p) => { if (p && typeof p === 'object' && p.c) p.c = HID; }); }
+    if (k === 'so' && v && Array.isArray(v.r)) { v.r.forEach((p) => { if (Array.isArray(p) && p[4]) p[4] = HID; }); }
+    hideCust(v);
+  }
+  return x;
+}
+function maskDt(k, text) {
+  const j = JSON.parse(text);
+  if (k === 'oos') { // ชื่อ/เบอร์อยู่ใน names และ info[0]
+    j.names = {};
+    if (j.info) for (const o of Object.keys(j.info)) if (Array.isArray(j.info[o])) j.info[o][0] = '';
+  }
+  hideCust(j);
+  j.masked = true;
+  return JSON.stringify(j);
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   let url = process.env.REDIS_URL;
@@ -326,7 +354,15 @@ module.exports = async (req, res) => {
       return res.status(200).json({ jobs });
     }
     const OPEN_READ = new Set(['shift', 'oj', 'tpin']);
-    if (!OPEN_READ.has(String(q.k || ''))) {
+    const okOp = !!process.env.UPLOAD_PASSWORD && req.headers['x-o2o-pw'] === process.env.UPLOAD_PASSWORD;
+    if (!okOp && DT_READ.has(String(q.k || ''))) {
+      const send = res.send.bind(res);
+      res.send = (v) => {
+        if (typeof v !== 'string' || res.statusCode !== 200) return send(v);
+        res.send = send;
+        return send(maskDt(String(q.k), v));
+      };
+    } else if (!OPEN_READ.has(String(q.k || ''))) {
       const pw = req.headers['x-o2o-pw'];
       if (!process.env.UPLOAD_PASSWORD || !pw || pw !== process.env.UPLOAD_PASSWORD) {
         return res.status(401).json({ error: 'ต้องเข้าแบบ Operation (ใส่รหัส) ก่อนดูข้อมูลนี้', locked: true });
